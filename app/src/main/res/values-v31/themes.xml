@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Android 12+ system splash screen in the brand color. -->
+	<style name="Theme.ApkInfo.Starting">
+		<item name="android:windowBackground">@drawable/start_bg</item>
+		<item name="android:windowSplashScreenBackground">@color/colorPrimary</item>
+		<item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_new_foreground</item>
+	</style>
+
+</resources>

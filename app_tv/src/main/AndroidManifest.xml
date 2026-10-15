@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission
+		android:name="android.permission.QUERY_ALL_PACKAGES"
+		tools:ignore="QueryAllPackagesPermission" />
+	<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+	<uses-permission
+		android:name="com.google.android.gms.permission.AD_ID"
+		tools:node="remove" />
+
+	<uses-feature
+		android:name="android.software.leanback"
+		android:required="true" />
+	<uses-feature
+		android:name="android.hardware.touchscreen"
+		android:required="false" />
+	<uses-feature
+		android:name="android.hardware.microphone"
+		android:required="false" />
+	<uses-feature
+		android:name="android.hardware.wifi"
+		android:required="false" />
+
+	<application
+		android:name=".TvApp"
+		android:allowBackup="false"
+		android:banner="@drawable/banner"
+		android:dataExtractionRules="@xml/data_extraction_rules"
+		android:fullBackupContent="false"
+		android:icon="@mipmap/ic_launcher_new"
+		android:label="@string/app_name"
+		android:localeConfig="@xml/locales_config"
+		android:networkSecurityConfig="@xml/network_security_config"
+		android:roundIcon="@mipmap/ic_launcher_new_round"
+		android:supportsRtl="true"
+		android:theme="@style/Theme.ApkInfoTv.Starting"
+		tools:ignore="UnusedAttribute">
+
+		<meta-data
+			android:name="com.bugsnag.android.API_KEY"
+			android:value="130913250a8a29c2e9d0855f7d522227" />
+
+		<activity
+			android:name=".TvActivity"
+			android:exported="false" />
+
+		<!-- Keeps the v2 launcher component name (pinned channels / shortcuts). -->
+		<activity-alias
+			android:name="com.wt.apkinfo.activities.StartActivity"
+			android:exported="true"
+			android:targetActivity=".TvActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+
+	</application>
+
+</manifest>
