@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Quay lại</string>
+	<string name="common_clear">Xóa</string>
+	<string name="common_copy">Sao chép</string>
+	<string name="common_loading">Đang tải…</string>
+	<string name="common_search">Tìm kiếm</string>
+	<string name="common_share">Chia sẻ</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Tìm ứng dụng</string>
+	<string name="list_filters_header">Bộ lọc và sắp xếp</string>
+	<string name="list_apps_header">Ứng dụng</string>
+	<string name="list_empty">Không có kết quả</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sắp xếp</string>
+	<string name="filter_sort_name">Tên</string>
+	<string name="filter_sort_date">Ngày</string>
+	<string name="filter_sort_package">Gói</string>
+	<string name="filter_type">Loại</string>
+	<string name="filter_type_all">Tất cả</string>
+	<string name="filter_type_user">Người dùng</string>
+	<string name="filter_type_debug">Gỡ lỗi</string>
+	<string name="filter_type_system">Hệ thống</string>
+	<string name="filter_installer">Trình cài đặt</string>
+	<string name="filter_installer_all">Tất cả</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Không có</string>
+	<string name="filter_target_sdk">SDK mục tiêu</string>
+	<string name="filter_target_sdk_all">Tất cả</string>
+
+	<!-- App details -->
+	<string name="details_title">Chi tiết ứng dụng</string>
+	<string name="details_badge_system">Hệ thống</string>
+	<string name="details_badge_debug">Gỡ lỗi</string>
+	<string name="details_action_launch">Mở</string>
+	<string name="details_action_uninstall">Gỡ cài đặt</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Thông tin thêm</string>
+	<string name="details_action_find_in_store">Tìm trên cửa hàng</string>
+	<string name="details_properties_header">Thuộc tính</string>
+	<string name="details_version_code">Mã phiên bản</string>
+	<string name="details_sdk_value">Tối thiểu: %1$d, Mục tiêu: %2$d</string>
+	<string name="details_time">Thời gian</string>
+	<string name="details_time_value">Cài đặt: %1$s\nCập nhật: %2$s</string>
+	<string name="details_installer">Gói trình cài đặt</string>
+	<string name="details_installer_not_set">Chưa đặt</string>
+	<string name="details_more_info_header">Thông tin thêm</string>
+	<string name="details_section_metadata">Siêu dữ liệu (%d)</string>
+	<string name="details_section_permissions">Quyền (%d)</string>
+	<string name="details_section_activities">Activity (%d)</string>
+	<string name="details_section_services">Dịch vụ (%d)</string>
+	<string name="details_section_providers">Provider (%d)</string>
+	<string name="details_section_receivers">Receiver (%d)</string>
+	<string name="details_section_other_properties">Thuộc tính khác</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Tệp APK</string>
+	<string name="apk_files_share_zip">Chia sẻ tất cả dưới dạng ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Giao diện</string>
+	<string name="theme_system">Mặc định của hệ thống</string>
+	<string name="theme_light">Sáng</string>
+	<string name="theme_dark">Tối</string>
+	<string name="about_menu">Giới thiệu</string>
+	<string name="about_title">Giới thiệu ứng dụng</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Đã sao chép vào bộ nhớ tạm</string>
+	<string name="error_start_failed">Lỗi khi mở: %s</string>
+
+</resources>

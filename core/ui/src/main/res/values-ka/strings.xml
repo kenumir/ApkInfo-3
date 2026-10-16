@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">უკან</string>
+	<string name="common_clear">გასუფთავება</string>
+	<string name="common_copy">კოპირება</string>
+	<string name="common_loading">იტვირთება…</string>
+	<string name="common_search">ძიება</string>
+	<string name="common_share">გაზიარება</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">აპების ძიება</string>
+	<string name="list_filters_header">ფილტრები და დალაგება</string>
+	<string name="list_apps_header">აპლიკაციები</string>
+	<string name="list_empty">შედეგები არ არის</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">დალაგება</string>
+	<string name="filter_sort_name">სახელი</string>
+	<string name="filter_sort_date">თარიღი</string>
+	<string name="filter_sort_package">პაკეტი</string>
+	<string name="filter_type">ტიპი</string>
+	<string name="filter_type_all">ყველა</string>
+	<string name="filter_type_user">მომხმარებლის</string>
+	<string name="filter_type_debug">გამართვა</string>
+	<string name="filter_type_system">სისტემური</string>
+	<string name="filter_installer">ინსტალერი</string>
+	<string name="filter_installer_all">ყველა</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">არცერთი</string>
+	<string name="filter_target_sdk">სამიზნე SDK</string>
+	<string name="filter_target_sdk_all">ყველა</string>
+
+	<!-- App details -->
+	<string name="details_title">აპის დეტალები</string>
+	<string name="details_badge_system">სისტემური</string>
+	<string name="details_badge_debug">გამართვა</string>
+	<string name="details_action_launch">გაშვება</string>
+	<string name="details_action_uninstall">დეინსტალაცია</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">მეტი ინფორმაცია</string>
+	<string name="details_action_find_in_store">მაღაზიაში მოძებნა</string>
+	<string name="details_properties_header">თვისებები</string>
+	<string name="details_version_code">ვერსიის კოდი</string>
+	<string name="details_sdk_value">მინ.: %1$d, სამიზნე: %2$d</string>
+	<string name="details_time">დრო</string>
+	<string name="details_time_value">დაინსტალირდა: %1$s\nგანახლდა: %2$s</string>
+	<string name="details_installer">ინსტალერის პაკეტი</string>
+	<string name="details_installer_not_set">არ არის დაყენებული</string>
+	<string name="details_more_info_header">მეტი ინფორმაცია</string>
+	<string name="details_section_metadata">მეტამონაცემები (%d)</string>
+	<string name="details_section_permissions">ნებართვები (%d)</string>
+	<string name="details_section_activities">აქტივობები (%d)</string>
+	<string name="details_section_services">სერვისები (%d)</string>
+	<string name="details_section_providers">პროვაიდერები (%d)</string>
+	<string name="details_section_receivers">მიმღებები (%d)</string>
+	<string name="details_section_other_properties">სხვა თვისებები</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ფაილები</string>
+	<string name="apk_files_share_zip">ყველას ZIP-ად გაზიარება</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">თემა</string>
+	<string name="theme_system">სისტემის ნაგულისხმევი</string>
+	<string name="theme_light">ღია</string>
+	<string name="theme_dark">მუქი</string>
+	<string name="about_menu">შესახებ</string>
+	<string name="about_title">აპის შესახებ</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">დაკოპირდა ბუფერში</string>
+	<string name="error_start_failed">გაშვების შეცდომა: %s</string>
+
+</resources>

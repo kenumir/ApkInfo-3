@@ -119,10 +119,10 @@ fun AppDetailsContent(
 		containerColor = MaterialTheme.colorScheme.background,
 		topBar = {
 			TopAppBar(
-				title = { Text(stringResource(R.string.app_details)) },
+				title = { Text(stringResource(R.string.details_title)) },
 				navigationIcon = {
 					IconButton(onClick = onBack) {
-						Icon(painterResource(R.drawable.ic_arrow_back_white_24dp), stringResource(R.string.back))
+						Icon(painterResource(R.drawable.ic_arrow_back_white_24dp), stringResource(R.string.common_back))
 					}
 				},
 				actions = {
@@ -163,9 +163,9 @@ fun AppDetailsContent(
 					onUninstall = { onUninstall(details.packageName) },
 					onInfo = { onSystemDetails(details.packageName) },
 				)
-				ListHeader(stringResource(R.string.properties))
+				ListHeader(stringResource(R.string.details_properties_header))
 				details.properties.forEach { Property(it, onCopy) }
-				ListHeader(stringResource(R.string.more_info))
+				ListHeader(stringResource(R.string.details_more_info_header))
 				details.sections.forEach { section ->
 					SectionRow(title = section.title.asString(), onClick = { openSectionId = section.id })
 				}
@@ -189,14 +189,14 @@ private fun DetailsMenu(onFindInMarket: () -> Unit, onCopy: () -> Unit, onShare:
 		}
 		DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
 			DropdownMenuItem(
-				text = { Text(stringResource(R.string.find_in_market)) },
+				text = { Text(stringResource(R.string.details_action_find_in_store)) },
 				onClick = {
 					expanded = false
 					onFindInMarket()
 				},
 			)
 			DropdownMenuItem(
-				text = { Text(stringResource(R.string.copy)) },
+				text = { Text(stringResource(R.string.common_copy)) },
 				onClick = {
 					expanded = false
 					onCopy()
@@ -204,7 +204,7 @@ private fun DetailsMenu(onFindInMarket: () -> Unit, onCopy: () -> Unit, onShare:
 			)
 			if (onShare != null) {
 				DropdownMenuItem(
-					text = { Text(stringResource(R.string.share)) },
+					text = { Text(stringResource(R.string.common_share)) },
 					onClick = {
 						expanded = false
 						onShare()
@@ -274,12 +274,12 @@ private fun ActionsCard(canLaunch: Boolean, onLaunch: () -> Unit, onUninstall: (
 	) {
 		Row(Modifier.height(IntrinsicSize.Min)) {
 			if (canLaunch) {
-				MainAction(R.drawable.ic_launch_action, stringResource(R.string.launch), onLaunch)
+				MainAction(R.drawable.ic_launch_action, stringResource(R.string.details_action_launch), onLaunch)
 				ActionDivider()
 			}
-			MainAction(R.drawable.outline_delete, stringResource(R.string.action_uninstall), onUninstall)
+			MainAction(R.drawable.outline_delete, stringResource(R.string.details_action_uninstall), onUninstall)
 			ActionDivider()
-			MainAction(R.drawable.ic_info_outline_action, stringResource(R.string.more_info), onInfo)
+			MainAction(R.drawable.ic_info_outline_action, stringResource(R.string.details_action_app_info), onInfo)
 		}
 	}
 }

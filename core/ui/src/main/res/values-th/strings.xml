@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">กลับ</string>
+	<string name="common_clear">ล้าง</string>
+	<string name="common_copy">คัดลอก</string>
+	<string name="common_loading">กำลังโหลด…</string>
+	<string name="common_search">ค้นหา</string>
+	<string name="common_share">แชร์</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ค้นหาแอป</string>
+	<string name="list_filters_header">ตัวกรองและการจัดเรียง</string>
+	<string name="list_apps_header">แอปพลิเคชัน</string>
+	<string name="list_empty">ไม่พบผลลัพธ์</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">เรียงลำดับ</string>
+	<string name="filter_sort_name">ชื่อ</string>
+	<string name="filter_sort_date">วันที่</string>
+	<string name="filter_sort_package">แพ็กเกจ</string>
+	<string name="filter_type">ประเภท</string>
+	<string name="filter_type_all">ทั้งหมด</string>
+	<string name="filter_type_user">ผู้ใช้</string>
+	<string name="filter_type_debug">ดีบัก</string>
+	<string name="filter_type_system">ระบบ</string>
+	<string name="filter_installer">ผู้ติดตั้ง</string>
+	<string name="filter_installer_all">ทั้งหมด</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">ไม่มี</string>
+	<string name="filter_target_sdk">SDK เป้าหมาย</string>
+	<string name="filter_target_sdk_all">ทั้งหมด</string>
+
+	<!-- App details -->
+	<string name="details_title">รายละเอียดแอป</string>
+	<string name="details_badge_system">ระบบ</string>
+	<string name="details_badge_debug">ดีบัก</string>
+	<string name="details_action_launch">เปิด</string>
+	<string name="details_action_uninstall">ถอนการติดตั้ง</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">ข้อมูลเพิ่มเติม</string>
+	<string name="details_action_find_in_store">ค้นหาใน Store</string>
+	<string name="details_properties_header">คุณสมบัติ</string>
+	<string name="details_version_code">รหัสเวอร์ชัน</string>
+	<string name="details_sdk_value">ต่ำสุด: %1$d, เป้าหมาย: %2$d</string>
+	<string name="details_time">เวลา</string>
+	<string name="details_time_value">ติดตั้ง: %1$s\nอัปเดต: %2$s</string>
+	<string name="details_installer">แพ็กเกจผู้ติดตั้ง</string>
+	<string name="details_installer_not_set">ไม่ได้ตั้งค่า</string>
+	<string name="details_more_info_header">ข้อมูลเพิ่มเติม</string>
+	<string name="details_section_metadata">เมตาดาต้า (%d)</string>
+	<string name="details_section_permissions">สิทธิ์ (%d)</string>
+	<string name="details_section_activities">Activity (%d)</string>
+	<string name="details_section_services">บริการ (%d)</string>
+	<string name="details_section_providers">Provider (%d)</string>
+	<string name="details_section_receivers">Receiver (%d)</string>
+	<string name="details_section_other_properties">คุณสมบัติอื่นๆ</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">ไฟล์ APK</string>
+	<string name="apk_files_share_zip">แชร์ทั้งหมดเป็น ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">ธีม</string>
+	<string name="theme_system">ค่าเริ่มต้นของระบบ</string>
+	<string name="theme_light">สว่าง</string>
+	<string name="theme_dark">มืด</string>
+	<string name="about_menu">เกี่ยวกับ</string>
+	<string name="about_title">เกี่ยวกับแอป</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
+	<string name="error_start_failed">เกิดข้อผิดพลาดในการเปิด: %s</string>
+
+</resources>

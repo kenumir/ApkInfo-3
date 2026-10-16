@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Rudi</string>
+	<string name="common_clear">Futa</string>
+	<string name="common_copy">Nakili</string>
+	<string name="common_loading">Inapakia…</string>
+	<string name="common_search">Tafuta</string>
+	<string name="common_share">Shiriki</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Tafuta programu</string>
+	<string name="list_filters_header">Vichujio na upangaji</string>
+	<string name="list_apps_header">Programu</string>
+	<string name="list_empty">Hakuna matokeo</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Panga</string>
+	<string name="filter_sort_name">Jina</string>
+	<string name="filter_sort_date">Tarehe</string>
+	<string name="filter_sort_package">Kifurushi</string>
+	<string name="filter_type">Aina</string>
+	<string name="filter_type_all">Zote</string>
+	<string name="filter_type_user">Mtumiaji</string>
+	<string name="filter_type_debug">Utatuzi</string>
+	<string name="filter_type_system">Mfumo</string>
+	<string name="filter_installer">Kisakinishi</string>
+	<string name="filter_installer_all">Zote</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Hakuna</string>
+	<string name="filter_target_sdk">SDK lengwa</string>
+	<string name="filter_target_sdk_all">Zote</string>
+
+	<!-- App details -->
+	<string name="details_title">Maelezo ya Programu</string>
+	<string name="details_badge_system">Mfumo</string>
+	<string name="details_badge_debug">Utatuzi</string>
+	<string name="details_action_launch">Fungua</string>
+	<string name="details_action_uninstall">Ondoa</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Maelezo zaidi</string>
+	<string name="details_action_find_in_store">Tafuta dukani</string>
+	<string name="details_properties_header">Sifa</string>
+	<string name="details_version_code">Msimbo wa toleo</string>
+	<string name="details_sdk_value">Kima cha chini: %1$d, Lengo: %2$d</string>
+	<string name="details_time">Muda</string>
+	<string name="details_time_value">Kusakinishwa: %1$s\nKusasishwa: %2$s</string>
+	<string name="details_installer">Kifurushi cha kisakinishi</string>
+	<string name="details_installer_not_set">Haijawekwa</string>
+	<string name="details_more_info_header">Maelezo zaidi</string>
+	<string name="details_section_metadata">Metadata (%d)</string>
+	<string name="details_section_permissions">Ruhusa (%d)</string>
+	<string name="details_section_activities">Shughuli (%d)</string>
+	<string name="details_section_services">Huduma (%d)</string>
+	<string name="details_section_providers">Watoa huduma (%d)</string>
+	<string name="details_section_receivers">Vipokezi (%d)</string>
+	<string name="details_section_other_properties">Sifa nyingine</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Faili za APK</string>
+	<string name="apk_files_share_zip">Shiriki zote kama ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Mandhari</string>
+	<string name="theme_system">Chaguo-msingi la mfumo</string>
+	<string name="theme_light">Nyepesi</string>
+	<string name="theme_dark">Nyeusi</string>
+	<string name="about_menu">Kuhusu</string>
+	<string name="about_title">Kuhusu programu</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Imenakiliwa kwenye ubao wa kunakili</string>
+	<string name="error_start_failed">Hitilafu ya kufungua: %s</string>
+
+</resources>

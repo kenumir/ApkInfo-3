@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">חזרה</string>
+	<string name="common_clear">ניקוי</string>
+	<string name="common_copy">העתקה</string>
+	<string name="common_loading">טוען…</string>
+	<string name="common_search">חיפוש</string>
+	<string name="common_share">שיתוף</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">חיפוש אפליקציות</string>
+	<string name="list_filters_header">מסננים ומיון</string>
+	<string name="list_apps_header">אפליקציות</string>
+	<string name="list_empty">אין תוצאות</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">מיון</string>
+	<string name="filter_sort_name">שם</string>
+	<string name="filter_sort_date">תאריך</string>
+	<string name="filter_sort_package">חבילה</string>
+	<string name="filter_type">סוג</string>
+	<string name="filter_type_all">הכול</string>
+	<string name="filter_type_user">משתמש</string>
+	<string name="filter_type_debug">ניפוי באגים</string>
+	<string name="filter_type_system">מערכת</string>
+	<string name="filter_installer">מתקין</string>
+	<string name="filter_installer_all">הכול</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">ללא</string>
+	<string name="filter_target_sdk">SDK יעד</string>
+	<string name="filter_target_sdk_all">הכול</string>
+
+	<!-- App details -->
+	<string name="details_title">פרטי האפליקציה</string>
+	<string name="details_badge_system">מערכת</string>
+	<string name="details_badge_debug">ניפוי באגים</string>
+	<string name="details_action_launch">הפעלה</string>
+	<string name="details_action_uninstall">הסרת התקנה</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">מידע נוסף</string>
+	<string name="details_action_find_in_store">חיפוש בחנות</string>
+	<string name="details_properties_header">מאפיינים</string>
+	<string name="details_version_code">קוד גרסה</string>
+	<string name="details_sdk_value">מינימום: %1$d, יעד: %2$d</string>
+	<string name="details_time">זמן</string>
+	<string name="details_time_value">התקנה: %1$s\nעדכון: %2$s</string>
+	<string name="details_installer">חבילת המתקין</string>
+	<string name="details_installer_not_set">לא מוגדר</string>
+	<string name="details_more_info_header">מידע נוסף</string>
+	<string name="details_section_metadata">מטא-נתונים (%d)</string>
+	<string name="details_section_permissions">הרשאות (%d)</string>
+	<string name="details_section_activities">פעילויות (%d)</string>
+	<string name="details_section_services">שירותים (%d)</string>
+	<string name="details_section_providers">ספקים (%d)</string>
+	<string name="details_section_receivers">מקלטים (%d)</string>
+	<string name="details_section_other_properties">מאפיינים נוספים</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">קובצי APK</string>
+	<string name="apk_files_share_zip">שיתוף הכול כ-ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">ערכת נושא</string>
+	<string name="theme_system">ברירת המחדל של המערכת</string>
+	<string name="theme_light">בהיר</string>
+	<string name="theme_dark">כהה</string>
+	<string name="about_menu">מידע</string>
+	<string name="about_title">אודות האפליקציה</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">הועתק ללוח</string>
+	<string name="error_start_failed">שגיאה בהפעלה: %s</string>
+
+</resources>

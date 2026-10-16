@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">ተመለስ</string>
+	<string name="common_clear">አጽዳ</string>
+	<string name="common_copy">ቅዳ</string>
+	<string name="common_loading">በመጫን ላይ…</string>
+	<string name="common_search">ፈልግ</string>
+	<string name="common_share">አጋራ</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">መተግበሪያዎችን ፈልግ</string>
+	<string name="list_filters_header">ማጣሪያዎች እና ደርድር</string>
+	<string name="list_apps_header">መተግበሪያዎች</string>
+	<string name="list_empty">ምንም ውጤት የለም</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">ደርድር</string>
+	<string name="filter_sort_name">ስም</string>
+	<string name="filter_sort_date">ቀን</string>
+	<string name="filter_sort_package">ጥቅል</string>
+	<string name="filter_type">ዓይነት</string>
+	<string name="filter_type_all">ሁሉም</string>
+	<string name="filter_type_user">ተጠቃሚ</string>
+	<string name="filter_type_debug">ማረሚያ</string>
+	<string name="filter_type_system">ስርዓት</string>
+	<string name="filter_installer">ጫኝ</string>
+	<string name="filter_installer_all">ሁሉም</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">የለም</string>
+	<string name="filter_target_sdk">ዒላማ SDK</string>
+	<string name="filter_target_sdk_all">ሁሉም</string>
+
+	<!-- App details -->
+	<string name="details_title">የመተግበሪያ ዝርዝሮች</string>
+	<string name="details_badge_system">ስርዓት</string>
+	<string name="details_badge_debug">ማረሚያ</string>
+	<string name="details_action_launch">ክፈት</string>
+	<string name="details_action_uninstall">አራግፍ</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">ተጨማሪ መረጃ</string>
+	<string name="details_action_find_in_store">በመደብር ውስጥ ፈልግ</string>
+	<string name="details_properties_header">ባሕሪያት</string>
+	<string name="details_version_code">የስሪት ኮድ</string>
+	<string name="details_sdk_value">ዝቅተኛ፦ %1$d፣ ዒላማ፦ %2$d</string>
+	<string name="details_time">ጊዜ</string>
+	<string name="details_time_value">ተጭኗል፦ %1$s\nተዘምኗል፦ %2$s</string>
+	<string name="details_installer">የጫኝ ጥቅል</string>
+	<string name="details_installer_not_set">አልተዘጋጀም</string>
+	<string name="details_more_info_header">ተጨማሪ መረጃ</string>
+	<string name="details_section_metadata">ሜታዳታ (%d)</string>
+	<string name="details_section_permissions">ፈቃዶች (%d)</string>
+	<string name="details_section_activities">እንቅስቃሴዎች (%d)</string>
+	<string name="details_section_services">አገልግሎቶች (%d)</string>
+	<string name="details_section_providers">አቅራቢዎች (%d)</string>
+	<string name="details_section_receivers">ተቀባዮች (%d)</string>
+	<string name="details_section_other_properties">ሌሎች ባሕሪያት</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">የAPK ፋይሎች</string>
+	<string name="apk_files_share_zip">ሁሉንም እንደ ZIP አጋራ</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">ገጽታ</string>
+	<string name="theme_system">የስርዓት ነባሪ</string>
+	<string name="theme_light">ብሩህ</string>
+	<string name="theme_dark">ጨለማ</string>
+	<string name="about_menu">ስለ</string>
+	<string name="about_title">ስለ መተግበሪያው</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">ወደ ቅንጥብ ሰሌዳ ተቀድቷል</string>
+	<string name="error_start_failed">የመክፈት ስህተት፦ %s</string>
+
+</resources>

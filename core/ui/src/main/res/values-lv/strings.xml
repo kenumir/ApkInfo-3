@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Atpakaļ</string>
+	<string name="common_clear">Notīrīt</string>
+	<string name="common_copy">Kopēt</string>
+	<string name="common_loading">Notiek ielāde…</string>
+	<string name="common_search">Meklēt</string>
+	<string name="common_share">Kopīgot</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Meklēt lietotnes</string>
+	<string name="list_filters_header">Filtri un kārtošana</string>
+	<string name="list_apps_header">Lietotnes</string>
+	<string name="list_empty">Nav rezultātu</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Kārtot</string>
+	<string name="filter_sort_name">Nosaukums</string>
+	<string name="filter_sort_date">Datums</string>
+	<string name="filter_sort_package">Pakotne</string>
+	<string name="filter_type">Veids</string>
+	<string name="filter_type_all">Visas</string>
+	<string name="filter_type_user">Lietotāja</string>
+	<string name="filter_type_debug">Atkļūdošana</string>
+	<string name="filter_type_system">Sistēmas</string>
+	<string name="filter_installer">Instalētājs</string>
+	<string name="filter_installer_all">Visi</string>
+	<string name="filter_installer_play_store">Play veikals</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Nav</string>
+	<string name="filter_target_sdk">Mērķa SDK</string>
+	<string name="filter_target_sdk_all">Visi</string>
+
+	<!-- App details -->
+	<string name="details_title">Lietotnes informācija</string>
+	<string name="details_badge_system">Sistēma</string>
+	<string name="details_badge_debug">Atkļūdošana</string>
+	<string name="details_action_launch">Palaist</string>
+	<string name="details_action_uninstall">Atinstalēt</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Vairāk informācijas</string>
+	<string name="details_action_find_in_store">Atrast veikalā</string>
+	<string name="details_properties_header">Rekvizīti</string>
+	<string name="details_version_code">Versijas kods</string>
+	<string name="details_sdk_value">Min.: %1$d, Mērķis: %2$d</string>
+	<string name="details_time">Laiks</string>
+	<string name="details_time_value">Instalēta: %1$s\nAtjaunināta: %2$s</string>
+	<string name="details_installer">Instalētāja pakotne</string>
+	<string name="details_installer_not_set">Nav iestatīts</string>
+	<string name="details_more_info_header">Vairāk informācijas</string>
+	<string name="details_section_metadata">Metadati (%d)</string>
+	<string name="details_section_permissions">Atļaujas (%d)</string>
+	<string name="details_section_activities">Darbības (%d)</string>
+	<string name="details_section_services">Pakalpojumi (%d)</string>
+	<string name="details_section_providers">Nodrošinātāji (%d)</string>
+	<string name="details_section_receivers">Uztvērēji (%d)</string>
+	<string name="details_section_other_properties">Citi rekvizīti</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK faili</string>
+	<string name="apk_files_share_zip">Kopīgot visu kā ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Motīvs</string>
+	<string name="theme_system">Sistēmas noklusējums</string>
+	<string name="theme_light">Gaišs</string>
+	<string name="theme_dark">Tumšs</string>
+	<string name="about_menu">Par</string>
+	<string name="about_title">Par lietotni</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Nokopēts starpliktuvē</string>
+	<string name="error_start_failed">Palaišanas kļūda: %s</string>
+
+</resources>

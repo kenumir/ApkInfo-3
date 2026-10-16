@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">واپس</string>
+	<string name="common_clear">صاف کریں</string>
+	<string name="common_copy">کاپی کریں</string>
+	<string name="common_loading">لوڈ ہو رہا ہے…</string>
+	<string name="common_search">تلاش کریں</string>
+	<string name="common_share">شیئر کریں</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ایپس تلاش کریں</string>
+	<string name="list_filters_header">فلٹرز اور ترتیب</string>
+	<string name="list_apps_header">ایپلیکیشنز</string>
+	<string name="list_empty">کوئی نتیجہ نہیں</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">ترتیب</string>
+	<string name="filter_sort_name">نام</string>
+	<string name="filter_sort_date">تاریخ</string>
+	<string name="filter_sort_package">پیکیج</string>
+	<string name="filter_type">قسم</string>
+	<string name="filter_type_all">تمام</string>
+	<string name="filter_type_user">صارف</string>
+	<string name="filter_type_debug">ڈیبگ</string>
+	<string name="filter_type_system">سسٹم</string>
+	<string name="filter_installer">انسٹالر</string>
+	<string name="filter_installer_all">تمام</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">کوئی نہیں</string>
+	<string name="filter_target_sdk">ہدف SDK</string>
+	<string name="filter_target_sdk_all">تمام</string>
+
+	<!-- App details -->
+	<string name="details_title">ایپ کی تفصیلات</string>
+	<string name="details_badge_system">سسٹم</string>
+	<string name="details_badge_debug">ڈیبگ</string>
+	<string name="details_action_launch">کھولیں</string>
+	<string name="details_action_uninstall">ان انسٹال کریں</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">مزید معلومات</string>
+	<string name="details_action_find_in_store">اسٹور میں تلاش کریں</string>
+	<string name="details_properties_header">خصوصیات</string>
+	<string name="details_version_code">ورژن کوڈ</string>
+	<string name="details_sdk_value">کم از کم: %1$d، ہدف: %2$d</string>
+	<string name="details_time">وقت</string>
+	<string name="details_time_value">انسٹال: %1$s\nاپ ڈیٹ: %2$s</string>
+	<string name="details_installer">انسٹالر پیکیج</string>
+	<string name="details_installer_not_set">سیٹ نہیں</string>
+	<string name="details_more_info_header">مزید معلومات</string>
+	<string name="details_section_metadata">میٹا ڈیٹا (%d)</string>
+	<string name="details_section_permissions">اجازتیں (%d)</string>
+	<string name="details_section_activities">ایکٹیویٹیز (%d)</string>
+	<string name="details_section_services">سروسز (%d)</string>
+	<string name="details_section_providers">پرووائیڈرز (%d)</string>
+	<string name="details_section_receivers">ریسیورز (%d)</string>
+	<string name="details_section_other_properties">دیگر خصوصیات</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK فائلیں</string>
+	<string name="apk_files_share_zip">سب کو ZIP کے طور پر شیئر کریں</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">تھیم</string>
+	<string name="theme_system">سسٹم ڈیفالٹ</string>
+	<string name="theme_light">روشن</string>
+	<string name="theme_dark">تاریک</string>
+	<string name="about_menu">متعلق</string>
+	<string name="about_title">ایپ کے بارے میں</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">کلپ بورڈ پر کاپی ہو گیا</string>
+	<string name="error_start_failed">کھولنے میں خرابی: %s</string>
+
+</resources>

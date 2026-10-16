@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Назад</string>
+	<string name="common_clear">Изчистване</string>
+	<string name="common_copy">Копиране</string>
+	<string name="common_loading">Зарежда се…</string>
+	<string name="common_search">Търсене</string>
+	<string name="common_share">Споделяне</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Търсене на приложения</string>
+	<string name="list_filters_header">Филтри и сортиране</string>
+	<string name="list_apps_header">Приложения</string>
+	<string name="list_empty">Няма резултати</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Сортиране</string>
+	<string name="filter_sort_name">Име</string>
+	<string name="filter_sort_date">Дата</string>
+	<string name="filter_sort_package">Пакет</string>
+	<string name="filter_type">Тип</string>
+	<string name="filter_type_all">Всички</string>
+	<string name="filter_type_user">Потребителски</string>
+	<string name="filter_type_debug">Отстраняване на грешки</string>
+	<string name="filter_type_system">Системни</string>
+	<string name="filter_installer">Инсталатор</string>
+	<string name="filter_installer_all">Всички</string>
+	<string name="filter_installer_play_store">Google Play</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Няма</string>
+	<string name="filter_target_sdk">Целеви SDK</string>
+	<string name="filter_target_sdk_all">Всички</string>
+
+	<!-- App details -->
+	<string name="details_title">Подробности за приложението</string>
+	<string name="details_badge_system">Системно</string>
+	<string name="details_badge_debug">Отстраняване на грешки</string>
+	<string name="details_action_launch">Стартиране</string>
+	<string name="details_action_uninstall">Деинсталиране</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Още информация</string>
+	<string name="details_action_find_in_store">Търсене в магазина</string>
+	<string name="details_properties_header">Свойства</string>
+	<string name="details_version_code">Код на версията</string>
+	<string name="details_sdk_value">Мин.: %1$d, Целева: %2$d</string>
+	<string name="details_time">Време</string>
+	<string name="details_time_value">Инсталиране: %1$s\nАктуализация: %2$s</string>
+	<string name="details_installer">Пакет на инсталатора</string>
+	<string name="details_installer_not_set">Не е зададено</string>
+	<string name="details_more_info_header">Още информация</string>
+	<string name="details_section_metadata">Метаданни (%d)</string>
+	<string name="details_section_permissions">Разрешения (%d)</string>
+	<string name="details_section_activities">Активности (%d)</string>
+	<string name="details_section_services">Услуги (%d)</string>
+	<string name="details_section_providers">Доставчици (%d)</string>
+	<string name="details_section_receivers">Приемници (%d)</string>
+	<string name="details_section_other_properties">Други свойства</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK файлове</string>
+	<string name="apk_files_share_zip">Споделяне на всички като ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Тема</string>
+	<string name="theme_system">Системна по подразбиране</string>
+	<string name="theme_light">Светла</string>
+	<string name="theme_dark">Тъмна</string>
+	<string name="about_menu">Информация</string>
+	<string name="about_title">За приложението</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Копирано в буферната памет</string>
+	<string name="error_start_failed">Грешка при стартиране: %s</string>
+
+</resources>

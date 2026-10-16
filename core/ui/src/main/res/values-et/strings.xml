@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Tagasi</string>
+	<string name="common_clear">Tühjenda</string>
+	<string name="common_copy">Kopeeri</string>
+	<string name="common_loading">Laadimine…</string>
+	<string name="common_search">Otsi</string>
+	<string name="common_share">Jaga</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Otsi rakendusi</string>
+	<string name="list_filters_header">Filtrid ja sortimine</string>
+	<string name="list_apps_header">Rakendused</string>
+	<string name="list_empty">Tulemusi pole</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sordi</string>
+	<string name="filter_sort_name">Nimi</string>
+	<string name="filter_sort_date">Kuupäev</string>
+	<string name="filter_sort_package">Pakett</string>
+	<string name="filter_type">Tüüp</string>
+	<string name="filter_type_all">Kõik</string>
+	<string name="filter_type_user">Kasutaja</string>
+	<string name="filter_type_debug">Silumine</string>
+	<string name="filter_type_system">Süsteem</string>
+	<string name="filter_installer">Installija</string>
+	<string name="filter_installer_all">Kõik</string>
+	<string name="filter_installer_play_store">Play pood</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Puudub</string>
+	<string name="filter_target_sdk">Siht-SDK</string>
+	<string name="filter_target_sdk_all">Kõik</string>
+
+	<!-- App details -->
+	<string name="details_title">Rakenduse üksikasjad</string>
+	<string name="details_badge_system">Süsteem</string>
+	<string name="details_badge_debug">Silumine</string>
+	<string name="details_action_launch">Käivita</string>
+	<string name="details_action_uninstall">Desinstalli</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Lisateave</string>
+	<string name="details_action_find_in_store">Leia poest</string>
+	<string name="details_properties_header">Atribuudid</string>
+	<string name="details_version_code">Versioonikood</string>
+	<string name="details_sdk_value">Min: %1$d, Siht: %2$d</string>
+	<string name="details_time">Aeg</string>
+	<string name="details_time_value">Installitud: %1$s\nVärskendatud: %2$s</string>
+	<string name="details_installer">Installija pakett</string>
+	<string name="details_installer_not_set">Pole määratud</string>
+	<string name="details_more_info_header">Lisateave</string>
+	<string name="details_section_metadata">Metaandmed (%d)</string>
+	<string name="details_section_permissions">Load (%d)</string>
+	<string name="details_section_activities">Tegevused (%d)</string>
+	<string name="details_section_services">Teenused (%d)</string>
+	<string name="details_section_providers">Pakkujad (%d)</string>
+	<string name="details_section_receivers">Vastuvõtjad (%d)</string>
+	<string name="details_section_other_properties">Muud atribuudid</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK-failid</string>
+	<string name="apk_files_share_zip">Jaga kõiki ZIP-ina</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Teema</string>
+	<string name="theme_system">Süsteemi vaikeseade</string>
+	<string name="theme_light">Hele</string>
+	<string name="theme_dark">Tume</string>
+	<string name="about_menu">Teave</string>
+	<string name="about_title">Teave rakenduse kohta</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Kopeeriti lõikelauale</string>
+	<string name="error_start_failed">Käivitusviga: %s</string>
+
+</resources>

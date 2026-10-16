@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Enrere</string>
+	<string name="common_clear">Esborra</string>
+	<string name="common_copy">Copia</string>
+	<string name="common_loading">S\'està carregant…</string>
+	<string name="common_search">Cerca</string>
+	<string name="common_share">Comparteix</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Cerca aplicacions</string>
+	<string name="list_filters_header">Filtres i ordenació</string>
+	<string name="list_apps_header">Aplicacions</string>
+	<string name="list_empty">No hi ha resultats</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Ordena</string>
+	<string name="filter_sort_name">Nom</string>
+	<string name="filter_sort_date">Data</string>
+	<string name="filter_sort_package">Paquet</string>
+	<string name="filter_type">Tipus</string>
+	<string name="filter_type_all">Totes</string>
+	<string name="filter_type_user">Usuari</string>
+	<string name="filter_type_debug">Depuració</string>
+	<string name="filter_type_system">Sistema</string>
+	<string name="filter_installer">Instal·lador</string>
+	<string name="filter_installer_all">Tots</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Cap</string>
+	<string name="filter_target_sdk">SDK objectiu</string>
+	<string name="filter_target_sdk_all">Tots</string>
+
+	<!-- App details -->
+	<string name="details_title">Detalls de l\'aplicació</string>
+	<string name="details_badge_system">Sistema</string>
+	<string name="details_badge_debug">Depuració</string>
+	<string name="details_action_launch">Obre</string>
+	<string name="details_action_uninstall">Desinstal·la</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Més informació</string>
+	<string name="details_action_find_in_store">Cerca a la botiga</string>
+	<string name="details_properties_header">Propietats</string>
+	<string name="details_version_code">Codi de versió</string>
+	<string name="details_sdk_value">Mín.: %1$d, Objectiu: %2$d</string>
+	<string name="details_time">Temps</string>
+	<string name="details_time_value">Instal·lació: %1$s\nActualització: %2$s</string>
+	<string name="details_installer">Paquet de l\'instal·lador</string>
+	<string name="details_installer_not_set">No definit</string>
+	<string name="details_more_info_header">Més informació</string>
+	<string name="details_section_metadata">Metadades (%d)</string>
+	<string name="details_section_permissions">Permisos (%d)</string>
+	<string name="details_section_activities">Activitats (%d)</string>
+	<string name="details_section_services">Serveis (%d)</string>
+	<string name="details_section_providers">Proveïdors (%d)</string>
+	<string name="details_section_receivers">Receptors (%d)</string>
+	<string name="details_section_other_properties">Altres propietats</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Fitxers APK</string>
+	<string name="apk_files_share_zip">Comparteix-ho tot com a ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Valor predeterminat del sistema</string>
+	<string name="theme_light">Clar</string>
+	<string name="theme_dark">Fosc</string>
+	<string name="about_menu">Quant a</string>
+	<string name="about_title">Quant a l\'aplicació</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">S\'ha copiat al porta-retalls</string>
+	<string name="error_start_failed">Error en obrir: %s</string>
+
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">பின்</string>
+	<string name="common_clear">அழி</string>
+	<string name="common_copy">நகலெடு</string>
+	<string name="common_loading">ஏற்றுகிறது…</string>
+	<string name="common_search">தேடு</string>
+	<string name="common_share">பகிர்</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ஆப்ஸைத் தேடு</string>
+	<string name="list_filters_header">வடிப்பான்கள் மற்றும் வரிசை</string>
+	<string name="list_apps_header">ஆப்ஸ்</string>
+	<string name="list_empty">முடிவுகள் இல்லை</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">வரிசைப்படுத்து</string>
+	<string name="filter_sort_name">பெயர்</string>
+	<string name="filter_sort_date">தேதி</string>
+	<string name="filter_sort_package">தொகுப்பு</string>
+	<string name="filter_type">வகை</string>
+	<string name="filter_type_all">அனைத்தும்</string>
+	<string name="filter_type_user">பயனர்</string>
+	<string name="filter_type_debug">பிழைத்திருத்தம்</string>
+	<string name="filter_type_system">சிஸ்டம்</string>
+	<string name="filter_installer">நிறுவி</string>
+	<string name="filter_installer_all">அனைத்தும்</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">இல்லை</string>
+	<string name="filter_target_sdk">இலக்கு SDK</string>
+	<string name="filter_target_sdk_all">அனைத்தும்</string>
+
+	<!-- App details -->
+	<string name="details_title">ஆப்ஸ் விவரங்கள்</string>
+	<string name="details_badge_system">சிஸ்டம்</string>
+	<string name="details_badge_debug">பிழைத்திருத்தம்</string>
+	<string name="details_action_launch">திற</string>
+	<string name="details_action_uninstall">நிறுவல் நீக்கு</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">மேலும் தகவல்</string>
+	<string name="details_action_find_in_store">ஸ்டோரில் தேடு</string>
+	<string name="details_properties_header">பண்புகள்</string>
+	<string name="details_version_code">பதிப்புக் குறியீடு</string>
+	<string name="details_sdk_value">குறைந்தபட்சம்: %1$d, இலக்கு: %2$d</string>
+	<string name="details_time">நேரம்</string>
+	<string name="details_time_value">நிறுவல்: %1$s\nபுதுப்பிப்பு: %2$s</string>
+	<string name="details_installer">நிறுவி தொகுப்பு</string>
+	<string name="details_installer_not_set">அமைக்கப்படவில்லை</string>
+	<string name="details_more_info_header">மேலும் தகவல்</string>
+	<string name="details_section_metadata">மீத்தரவு (%d)</string>
+	<string name="details_section_permissions">அனுமதிகள் (%d)</string>
+	<string name="details_section_activities">செயல்பாடுகள் (%d)</string>
+	<string name="details_section_services">சேவைகள் (%d)</string>
+	<string name="details_section_providers">வழங்குநர்கள் (%d)</string>
+	<string name="details_section_receivers">பெறுநர்கள் (%d)</string>
+	<string name="details_section_other_properties">பிற பண்புகள்</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK கோப்புகள்</string>
+	<string name="apk_files_share_zip">அனைத்தையும் ZIP ஆகப் பகிர்</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">தீம்</string>
+	<string name="theme_system">சிஸ்டம் இயல்பு</string>
+	<string name="theme_light">ஒளி</string>
+	<string name="theme_dark">இருள்</string>
+	<string name="about_menu">அறிமுகம்</string>
+	<string name="about_title">ஆப்ஸ் பற்றி</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
+	<string name="error_start_failed">திறப்பதில் பிழை: %s</string>
+
+</resources>

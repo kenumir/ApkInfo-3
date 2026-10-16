@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">İniş…</string>
-    <string name="clear">Açık</string>
-    <string name="search">Arama</string>
-    <string name="about">Bilgi</string>
-    <string name="app_details">Başvuru detayları</string>
-    <string name="apk_list">APK dosyaları</string>
-    <string name="copied_to_clipboard">Panoya kopyala</string>
-    <string name="back">Dönüş</string>
-    <string name="share">Paylaş</string>
-    <string name="share_as_zip">Tümünü ZIP olarak paylaş</string>
-    <string name="copy">Kopyala</string>
-    <string name="app_system_details">Sistem Ayrıntıları</string>
-    <string name="launch">Çalıştır</string>
-    <string name="properties">Özellikler</string>
-    <string name="version_code">Sürüm kodu</string>
-    <string name="signature">İmza</string>
-    <string name="time">Zaman</string>
-    <string name="installer_package">Yükleyici Paketi</string>
-    <string name="more_info">Daha fazla bilgi</string>
-    <string name="not_set">Ayarlanmadı</string>
-    <string name="app_type_system">Sistem</string>
-    <string name="app_type_debug">Hata ayıklama</string>
-    <string name="about_app">Uygulama hakkında</string>
-    <string name="details_metadata">Meta veri (%d)</string>
-    <string name="details_services">Hizmetler (%d)</string>
-    <string name="details_directories">Dizinler (%d)</string>
-    <string name="details_permissions">İzinler (%d)</string>
-    <string name="details_shared_libraries">Paylaşılan Kitaplıklar (%d)</string>
-    <string name="details_native_libraries">Yerel Kitaplıklar (%d)</string>
-    <string name="details_time">Kurulum: %1$s\nGüncelleme: %2$s</string>
-    <string name="details_sdk">Min: %1$d, Hedef: %2$d</string>
-    <string name="details_other_properties">Diğer özellikler</string>
-    <string name="data_directory">Veri dizini</string>
-    <string name="apk_directory">APK dizini</string>
-    <string name="native_lib_directory">Yerel kitaplık dizini</string>
-    <string name="protected_data_directory">"Korumalı veri" dizini</string>
-    <string name="app_run_error">Başlangıç ​​hatası: %s</string>
-    <string name="find_in_market">Mağazada ara</string>
-    <string name="show_all_apps">Bütün uygulamalar</string>
-    <string name="sort">Sıralama</string>
-    <string name="sort_name">Isim</string>
-    <string name="sort_date">Tarih</string>
-    <string name="sort_package">Paket</string>
-    <string name="type">Tür</string>
-    <string name="type_all">Tümü</string>
-    <string name="type_system">Sistem</string>
-    <string name="type_user">Kullanıcı</string>
-    <string name="type_debug">Hata Ayıklama</string>
-    <string name="installer">Yükleyici</string>
-    <string name="installer_all">Tümü</string>
-    <string name="installer_vending">Play Store</string>
-    <string name="installer_huawei">Uygulama Galerisi</string>
-    <string name="installer_empty">Boş</string>
-    <string name="no_results">Sonuç yok</string>
-    <string name="search_apps">Uygulamaları ara</string>
-    <string name="filters_and_sort">Filtreler ve sıralama</string>
-    <string name="applications">Uygulamalar</string>
-    <string name="app_theme">Tema</string>
-    <string name="app_theme_auto">Sistem varsayılanı</string>
-    <string name="app_theme_light">Hafif</string>
-    <string name="app_theme_dark">Koyu</string>
-    <string name="action_uninstall">Kaldır</string>
+
+	<!-- Common -->
+	<string name="common_back">Dönüş</string>
+	<string name="common_clear">Açık</string>
+	<string name="common_copy">Kopyala</string>
+	<string name="common_loading">İniş…</string>
+	<string name="common_search">Arama</string>
+	<string name="common_share">Paylaş</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Uygulamaları ara</string>
+	<string name="list_filters_header">Filtreler ve sıralama</string>
+	<string name="list_apps_header">Uygulamalar</string>
+	<string name="list_empty">Sonuç yok</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sıralama</string>
+	<string name="filter_sort_name">Isim</string>
+	<string name="filter_sort_date">Tarih</string>
+	<string name="filter_sort_package">Paket</string>
+	<string name="filter_type">Tür</string>
+	<string name="filter_type_all">Tümü</string>
+	<string name="filter_type_user">Kullanıcı</string>
+	<string name="filter_type_debug">Hata Ayıklama</string>
+	<string name="filter_type_system">Sistem</string>
+	<string name="filter_installer">Yükleyici</string>
+	<string name="filter_installer_all">Tümü</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">Uygulama Galerisi</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Boş</string>
+	<string name="filter_target_sdk">Hedef SDK</string>
+	<string name="filter_target_sdk_all">Tümü</string>
+
+	<!-- App details -->
+	<string name="details_title">Başvuru detayları</string>
+	<string name="details_badge_system">Sistem</string>
+	<string name="details_badge_debug">Hata ayıklama</string>
+	<string name="details_action_launch">Çalıştır</string>
+	<string name="details_action_uninstall">Kaldır</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Daha fazla bilgi</string>
+	<string name="details_action_find_in_store">Mağazada ara</string>
+	<string name="details_properties_header">Özellikler</string>
+	<string name="details_version_code">Sürüm kodu</string>
+	<string name="details_sdk_value">Min: %1$d, Hedef: %2$d</string>
+	<string name="details_time">Zaman</string>
+	<string name="details_time_value">Kurulum: %1$s\nGüncelleme: %2$s</string>
+	<string name="details_installer">Yükleyici Paketi</string>
+	<string name="details_installer_not_set">Ayarlanmadı</string>
+	<string name="details_more_info_header">Daha fazla bilgi</string>
+	<string name="details_section_metadata">Meta veri (%d)</string>
+	<string name="details_section_permissions">İzinler (%d)</string>
+	<string name="details_section_activities">Etkinlikler (%d)</string>
+	<string name="details_section_services">Hizmetler (%d)</string>
+	<string name="details_section_providers">Sağlayıcılar (%d)</string>
+	<string name="details_section_receivers">Alıcılar (%d)</string>
+	<string name="details_section_other_properties">Diğer özellikler</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK dosyaları</string>
+	<string name="apk_files_share_zip">Tümünü ZIP olarak paylaş</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Sistem varsayılanı</string>
+	<string name="theme_light">Hafif</string>
+	<string name="theme_dark">Koyu</string>
+	<string name="about_menu">Bilgi</string>
+	<string name="about_title">Uygulama hakkında</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Panoya kopyala</string>
+	<string name="error_start_failed">Başlangıç ​​hatası: %s</string>
+
 </resources>

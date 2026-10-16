@@ -108,19 +108,19 @@ private fun SearchBar(
 			IconButton(onClick = if (active) onClose else onActivate) {
 				Icon(
 					painter = painterResource(if (active) R.drawable.ic_arrow_back_white_24dp else R.drawable.ic_search_suggest),
-					contentDescription = stringResource(if (active) R.string.back else R.string.search),
+					contentDescription = stringResource(if (active) R.string.common_back else R.string.common_search),
 				)
 			}
 			if (active) {
 				SearchField(query = query, onQueryChange = onQueryChange, modifier = Modifier.weight(1f))
 				if (query.isNotEmpty()) {
 					IconButton(onClick = { onQueryChange("") }) {
-						Icon(painterResource(R.drawable.ic_clear_white_24dp), stringResource(R.string.clear))
+						Icon(painterResource(R.drawable.ic_clear_white_24dp), stringResource(R.string.common_clear))
 					}
 				}
 			} else {
 				Text(
-					text = stringResource(R.string.app_name) + " - " + stringResource(R.string.search_apps),
+					text = stringResource(R.string.app_name) + " - " + stringResource(R.string.list_search_hint),
 					fontSize = 16.sp,
 					maxLines = 1,
 					overflow = TextOverflow.Ellipsis,
@@ -157,7 +157,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, modifier
 			Box(contentAlignment = Alignment.CenterStart) {
 				if (query.isEmpty()) {
 					Text(
-						text = stringResource(R.string.search_apps),
+						text = stringResource(R.string.list_search_hint),
 						fontSize = 16.sp,
 						color = MaterialTheme.colorScheme.onSurfaceVariant,
 						maxLines = 1,
@@ -178,14 +178,14 @@ private fun OverflowMenu(onThemeClick: () -> Unit, onAboutClick: () -> Unit) {
 		}
 		DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
 			DropdownMenuItem(
-				text = { Text(stringResource(R.string.app_theme)) },
+				text = { Text(stringResource(R.string.theme_title)) },
 				onClick = {
 					expanded = false
 					onThemeClick()
 				},
 			)
 			DropdownMenuItem(
-				text = { Text(stringResource(R.string.about)) },
+				text = { Text(stringResource(R.string.about_menu)) },
 				onClick = {
 					expanded = false
 					onAboutClick()

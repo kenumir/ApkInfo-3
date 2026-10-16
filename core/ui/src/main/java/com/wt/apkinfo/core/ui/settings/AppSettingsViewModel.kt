@@ -32,9 +32,9 @@ class AppSettingsViewModel(
 	private val ThemeMode.label: UiText
 		get() = UiText.res(
 			when (this) {
-				ThemeMode.SYSTEM -> R.string.app_theme_auto
-				ThemeMode.LIGHT -> R.string.app_theme_light
-				ThemeMode.DARK -> R.string.app_theme_dark
+				ThemeMode.SYSTEM -> R.string.theme_system
+				ThemeMode.LIGHT -> R.string.theme_light
+				ThemeMode.DARK -> R.string.theme_dark
 			}
 		)
 

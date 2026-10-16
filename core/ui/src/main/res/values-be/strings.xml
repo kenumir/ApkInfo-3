@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Назад</string>
+	<string name="common_clear">Ачысціць</string>
+	<string name="common_copy">Капіраваць</string>
+	<string name="common_loading">Загрузка…</string>
+	<string name="common_search">Пошук</string>
+	<string name="common_share">Абагуліць</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Пошук праграм</string>
+	<string name="list_filters_header">Фільтры і сартаванне</string>
+	<string name="list_apps_header">Праграмы</string>
+	<string name="list_empty">Няма вынікаў</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Сартаванне</string>
+	<string name="filter_sort_name">Назва</string>
+	<string name="filter_sort_date">Дата</string>
+	<string name="filter_sort_package">Пакет</string>
+	<string name="filter_type">Тып</string>
+	<string name="filter_type_all">Усе</string>
+	<string name="filter_type_user">Карыстальніцкія</string>
+	<string name="filter_type_debug">Адладка</string>
+	<string name="filter_type_system">Сістэмныя</string>
+	<string name="filter_installer">Усталёўшчык</string>
+	<string name="filter_installer_all">Усе</string>
+	<string name="filter_installer_play_store">Play Маркет</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Няма</string>
+	<string name="filter_target_sdk">Мэтавы SDK</string>
+	<string name="filter_target_sdk_all">Усе</string>
+
+	<!-- App details -->
+	<string name="details_title">Звесткі пра праграму</string>
+	<string name="details_badge_system">Сістэмная</string>
+	<string name="details_badge_debug">Адладка</string>
+	<string name="details_action_launch">Запусціць</string>
+	<string name="details_action_uninstall">Выдаліць</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Больш інфармацыі</string>
+	<string name="details_action_find_in_store">Знайсці ў краме</string>
+	<string name="details_properties_header">Уласцівасці</string>
+	<string name="details_version_code">Код версіі</string>
+	<string name="details_sdk_value">Мін.: %1$d, Мэтавая: %2$d</string>
+	<string name="details_time">Час</string>
+	<string name="details_time_value">Усталявана: %1$s\nАбноўлена: %2$s</string>
+	<string name="details_installer">Пакет усталёўшчыка</string>
+	<string name="details_installer_not_set">Не зададзена</string>
+	<string name="details_more_info_header">Больш інфармацыі</string>
+	<string name="details_section_metadata">Метаданыя (%d)</string>
+	<string name="details_section_permissions">Дазволы (%d)</string>
+	<string name="details_section_activities">Актыўнасці (%d)</string>
+	<string name="details_section_services">Службы (%d)</string>
+	<string name="details_section_providers">Пастаўшчыкі (%d)</string>
+	<string name="details_section_receivers">Прымачы (%d)</string>
+	<string name="details_section_other_properties">Іншыя ўласцівасці</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Файлы APK</string>
+	<string name="apk_files_share_zip">Абагуліць усё як ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Тэма</string>
+	<string name="theme_system">Як у сістэме</string>
+	<string name="theme_light">Светлая</string>
+	<string name="theme_dark">Цёмная</string>
+	<string name="about_menu">Інфармацыя</string>
+	<string name="about_title">Пра праграму</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Скапіравана ў буфер абмену</string>
+	<string name="error_start_failed">Памылка запуску: %s</string>
+
+</resources>

@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 
 /**
  * Text prepared by a ViewModel without access to Android resources;
@@ -32,4 +32,4 @@ fun UiText.asString(resources: Resources): String = when (this) {
 
 @Composable
 @ReadOnlyComposable
-fun UiText.asString(): String = asString(LocalContext.current.resources)
+fun UiText.asString(): String = asString(LocalResources.current)

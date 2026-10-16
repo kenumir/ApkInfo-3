@@ -20,7 +20,7 @@ data class FilterUi(
 	val selected: FilterOptionUi get() = options.firstOrNull { it.selected } ?: options.first()
 
 	/** E.g. "Sort: Name". */
-	val chipLabel: UiText get() = UiText.res(R.string.filter_placeholder, title, selected.label)
+	val chipLabel: UiText get() = UiText.res(R.string.filter_chip_label, title, selected.label)
 }
 
 @Immutable
@@ -41,9 +41,9 @@ internal fun AppFilters.toFilterUi(): List<FilterUi> = FilterKind.entries.map { 
 private val FilterKind.title: UiText
 	get() = UiText.res(
 		when (this) {
-			FilterKind.SORT -> R.string.sort
-			FilterKind.TYPE -> R.string.type
-			FilterKind.INSTALLER -> R.string.installer
+			FilterKind.SORT -> R.string.filter_sort
+			FilterKind.TYPE -> R.string.filter_type
+			FilterKind.INSTALLER -> R.string.filter_installer
 			FilterKind.TARGET_SDK -> R.string.filter_target_sdk
 		}
 	)
@@ -52,25 +52,25 @@ private val FilterChoice.label: UiText
 	get() = when (this) {
 		is FilterChoice.Sort -> UiText.res(
 			when (order) {
-				SortOrder.NAME -> R.string.sort_name
-				SortOrder.DATE -> R.string.sort_date
-				SortOrder.PACKAGE -> R.string.sort_package
+				SortOrder.NAME -> R.string.filter_sort_name
+				SortOrder.DATE -> R.string.filter_sort_date
+				SortOrder.PACKAGE -> R.string.filter_sort_package
 			}
 		)
 		is FilterChoice.Type -> UiText.res(
 			when (type) {
-				AppTypeFilter.ALL -> R.string.type_all
-				AppTypeFilter.USER -> R.string.type_user
-				AppTypeFilter.DEBUG -> R.string.type_debug
-				AppTypeFilter.SYSTEM -> R.string.type_system
+				AppTypeFilter.ALL -> R.string.filter_type_all
+				AppTypeFilter.USER -> R.string.filter_type_user
+				AppTypeFilter.DEBUG -> R.string.filter_type_debug
+				AppTypeFilter.SYSTEM -> R.string.filter_type_system
 			}
 		)
 		is FilterChoice.Installer -> UiText.res(
 			when (installer) {
-				InstallerFilter.ALL -> R.string.installer_all
-				InstallerFilter.PLAY_STORE -> R.string.installer_vending
-				InstallerFilter.APP_GALLERY -> R.string.installer_huawei
-				InstallerFilter.EMPTY -> R.string.installer_empty
+				InstallerFilter.ALL -> R.string.filter_installer_all
+				InstallerFilter.PLAY_STORE -> R.string.filter_installer_play_store
+				InstallerFilter.APP_GALLERY -> R.string.filter_installer_app_gallery
+				InstallerFilter.EMPTY -> R.string.filter_installer_none
 			}
 		)
 		is FilterChoice.TargetSdk -> sdk?.let { UiText.Plain(it.toString()) } ?: UiText.res(R.string.filter_target_sdk_all)

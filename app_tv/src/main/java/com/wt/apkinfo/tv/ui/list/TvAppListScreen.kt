@@ -159,14 +159,14 @@ private fun SidePanel(
 				leadingContent = { Icon(painterResource(R.drawable.ic_search_suggest), contentDescription = null) },
 				headlineContent = {
 					Text(
-						text = query.ifEmpty { stringResource(R.string.search_apps) },
+						text = query.ifEmpty { stringResource(R.string.list_search_hint) },
 						maxLines = 1,
 						overflow = TextOverflow.Ellipsis,
 					)
 				},
 			)
 		}
-		item { TvSectionLabel(stringResource(R.string.filters_and_sort)) }
+		item { TvSectionLabel(stringResource(R.string.list_filters_header)) }
 		items(filters, key = { it.kind }) { filter ->
 			ListItem(
 				selected = false,
@@ -182,7 +182,7 @@ private fun SidePanel(
 				selected = false,
 				onClick = onAboutClick,
 				leadingContent = { Icon(painterResource(R.drawable.ic_info_outline_action), contentDescription = null) },
-				headlineContent = { Text(stringResource(R.string.about)) },
+				headlineContent = { Text(stringResource(R.string.about_menu)) },
 			)
 		}
 	}
@@ -212,13 +212,13 @@ private fun AppsColumn(state: AppListUiState, onAppClick: (String) -> Unit, modi
 
 	Column(modifier) {
 		Text(
-			text = stringResource(R.string.applications) + if (state.isLoading) "" else " (${state.apps.size})",
+			text = stringResource(R.string.list_apps_header) + if (state.isLoading) "" else " (${state.apps.size})",
 			style = MaterialTheme.typography.titleMedium,
 			modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 12.dp),
 		)
 		when {
-			state.isLoading -> CenteredMessage(stringResource(R.string.loading))
-			state.apps.isEmpty() -> CenteredMessage(stringResource(R.string.no_results))
+			state.isLoading -> CenteredMessage(stringResource(R.string.common_loading))
+			state.apps.isEmpty() -> CenteredMessage(stringResource(R.string.list_empty))
 			else -> LazyColumn(
 				state = listState,
 				verticalArrangement = Arrangement.spacedBy(4.dp),

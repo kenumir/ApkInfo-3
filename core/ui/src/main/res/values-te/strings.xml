@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">వెనుకకు</string>
+	<string name="common_clear">క్లియర్ చేయి</string>
+	<string name="common_copy">కాపీ చేయి</string>
+	<string name="common_loading">లోడ్ అవుతోంది…</string>
+	<string name="common_search">సెర్చ్ చేయి</string>
+	<string name="common_share">షేర్ చేయి</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">యాప్‌లను సెర్చ్ చేయండి</string>
+	<string name="list_filters_header">ఫిల్టర్‌లు మరియు క్రమం</string>
+	<string name="list_apps_header">అప్లికేషన్‌లు</string>
+	<string name="list_empty">ఫలితాలు లేవు</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">క్రమీకరించు</string>
+	<string name="filter_sort_name">పేరు</string>
+	<string name="filter_sort_date">తేదీ</string>
+	<string name="filter_sort_package">ప్యాకేజీ</string>
+	<string name="filter_type">రకం</string>
+	<string name="filter_type_all">అన్నీ</string>
+	<string name="filter_type_user">యూజర్</string>
+	<string name="filter_type_debug">డీబగ్</string>
+	<string name="filter_type_system">సిస్టమ్</string>
+	<string name="filter_installer">ఇన్‌స్టాలర్</string>
+	<string name="filter_installer_all">అన్నీ</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">ఏదీ లేదు</string>
+	<string name="filter_target_sdk">టార్గెట్ SDK</string>
+	<string name="filter_target_sdk_all">అన్నీ</string>
+
+	<!-- App details -->
+	<string name="details_title">యాప్ వివరాలు</string>
+	<string name="details_badge_system">సిస్టమ్</string>
+	<string name="details_badge_debug">డీబగ్</string>
+	<string name="details_action_launch">తెరువు</string>
+	<string name="details_action_uninstall">అన్‌ఇన్‌స్టాల్ చేయి</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">మరింత సమాచారం</string>
+	<string name="details_action_find_in_store">స్టోర్‌లో కనుగొను</string>
+	<string name="details_properties_header">లక్షణాలు</string>
+	<string name="details_version_code">వెర్షన్ కోడ్</string>
+	<string name="details_sdk_value">కనిష్ఠం: %1$d, టార్గెట్: %2$d</string>
+	<string name="details_time">సమయం</string>
+	<string name="details_time_value">ఇన్‌స్టాల్: %1$s\nఅప్‌డేట్: %2$s</string>
+	<string name="details_installer">ఇన్‌స్టాలర్ ప్యాకేజీ</string>
+	<string name="details_installer_not_set">సెట్ చేయలేదు</string>
+	<string name="details_more_info_header">మరింత సమాచారం</string>
+	<string name="details_section_metadata">మెటాడేటా (%d)</string>
+	<string name="details_section_permissions">అనుమతులు (%d)</string>
+	<string name="details_section_activities">యాక్టివిటీలు (%d)</string>
+	<string name="details_section_services">సర్వీస్‌లు (%d)</string>
+	<string name="details_section_providers">ప్రొవైడర్‌లు (%d)</string>
+	<string name="details_section_receivers">రిసీవర్‌లు (%d)</string>
+	<string name="details_section_other_properties">ఇతర లక్షణాలు</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ఫైల్‌లు</string>
+	<string name="apk_files_share_zip">అన్నింటినీ ZIPగా షేర్ చేయి</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">థీమ్</string>
+	<string name="theme_system">సిస్టమ్ ఆటోమేటిక్</string>
+	<string name="theme_light">లైట్</string>
+	<string name="theme_dark">డార్క్</string>
+	<string name="about_menu">పరిచయం</string>
+	<string name="about_title">యాప్ గురించి</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది</string>
+	<string name="error_start_failed">తెరవడంలో ఎర్రర్: %s</string>
+
+</resources>

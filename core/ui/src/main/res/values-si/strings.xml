@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">ආපසු</string>
+	<string name="common_clear">හිස් කරන්න</string>
+	<string name="common_copy">පිටපත් කරන්න</string>
+	<string name="common_loading">පූරණය වෙමින්…</string>
+	<string name="common_search">සොයන්න</string>
+	<string name="common_share">බෙදාගන්න</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">යෙදුම් සොයන්න</string>
+	<string name="list_filters_header">පෙරහන් සහ පිළිවෙළ</string>
+	<string name="list_apps_header">යෙදුම්</string>
+	<string name="list_empty">ප්‍රතිඵල නැත</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">පිළිවෙළ</string>
+	<string name="filter_sort_name">නම</string>
+	<string name="filter_sort_date">දිනය</string>
+	<string name="filter_sort_package">පැකේජය</string>
+	<string name="filter_type">වර්ගය</string>
+	<string name="filter_type_all">සියල්ල</string>
+	<string name="filter_type_user">පරිශීලක</string>
+	<string name="filter_type_debug">නිදොස්කරණ</string>
+	<string name="filter_type_system">පද්ධතිය</string>
+	<string name="filter_installer">ස්ථාපකය</string>
+	<string name="filter_installer_all">සියල්ල</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">නැත</string>
+	<string name="filter_target_sdk">ඉලක්ක SDK</string>
+	<string name="filter_target_sdk_all">සියල්ල</string>
+
+	<!-- App details -->
+	<string name="details_title">යෙදුම් විස්තර</string>
+	<string name="details_badge_system">පද්ධතිය</string>
+	<string name="details_badge_debug">නිදොස්කරණ</string>
+	<string name="details_action_launch">විවෘත කරන්න</string>
+	<string name="details_action_uninstall">අස්ථාපනය කරන්න</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">තවත් තොරතුරු</string>
+	<string name="details_action_find_in_store">වෙළඳසැලේ සොයන්න</string>
+	<string name="details_properties_header">ගුණාංග</string>
+	<string name="details_version_code">අනුවාද කේතය</string>
+	<string name="details_sdk_value">අවම: %1$d, ඉලක්කය: %2$d</string>
+	<string name="details_time">කාලය</string>
+	<string name="details_time_value">ස්ථාපනය: %1$s\nයාවත්කාලීන: %2$s</string>
+	<string name="details_installer">ස්ථාපක පැකේජය</string>
+	<string name="details_installer_not_set">සකසා නැත</string>
+	<string name="details_more_info_header">තවත් තොරතුරු</string>
+	<string name="details_section_metadata">පාරදත්ත (%d)</string>
+	<string name="details_section_permissions">අවසර (%d)</string>
+	<string name="details_section_activities">ක්‍රියාකාරකම් (%d)</string>
+	<string name="details_section_services">සේවා (%d)</string>
+	<string name="details_section_providers">සපයන්නන් (%d)</string>
+	<string name="details_section_receivers">ග්‍රාහක (%d)</string>
+	<string name="details_section_other_properties">වෙනත් ගුණාංග</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ගොනු</string>
+	<string name="apk_files_share_zip">සියල්ල ZIP ලෙස බෙදාගන්න</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">තේමාව</string>
+	<string name="theme_system">පද්ධති පෙරනිමිය</string>
+	<string name="theme_light">ආලෝක</string>
+	<string name="theme_dark">අඳුරු</string>
+	<string name="about_menu">පිළිබඳ</string>
+	<string name="about_title">යෙදුම පිළිබඳ</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">පසුරු පුවරුවට පිටපත් කළා</string>
+	<string name="error_start_failed">විවෘත කිරීමේ දෝෂය: %s</string>
+
+</resources>

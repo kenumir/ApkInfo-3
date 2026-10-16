@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Terug</string>
+	<string name="common_clear">Vee uit</string>
+	<string name="common_copy">Kopieer</string>
+	<string name="common_loading">Laai tans…</string>
+	<string name="common_search">Soek</string>
+	<string name="common_share">Deel</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Soek programme</string>
+	<string name="list_filters_header">Filters en sortering</string>
+	<string name="list_apps_header">Programme</string>
+	<string name="list_empty">Geen resultate nie</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sorteer</string>
+	<string name="filter_sort_name">Naam</string>
+	<string name="filter_sort_date">Datum</string>
+	<string name="filter_sort_package">Pakket</string>
+	<string name="filter_type">Tipe</string>
+	<string name="filter_type_all">Almal</string>
+	<string name="filter_type_user">Gebruiker</string>
+	<string name="filter_type_debug">Ontfout</string>
+	<string name="filter_type_system">Stelsel</string>
+	<string name="filter_installer">Installeerder</string>
+	<string name="filter_installer_all">Almal</string>
+	<string name="filter_installer_play_store">Play Winkel</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Geen</string>
+	<string name="filter_target_sdk">Teiken-SDK</string>
+	<string name="filter_target_sdk_all">Almal</string>
+
+	<!-- App details -->
+	<string name="details_title">Programbesonderhede</string>
+	<string name="details_badge_system">Stelsel</string>
+	<string name="details_badge_debug">Ontfout</string>
+	<string name="details_action_launch">Begin</string>
+	<string name="details_action_uninstall">Deïnstalleer</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Meer inligting</string>
+	<string name="details_action_find_in_store">Soek in winkel</string>
+	<string name="details_properties_header">Eienskappe</string>
+	<string name="details_version_code">Weergawekode</string>
+	<string name="details_sdk_value">Min: %1$d, Teiken: %2$d</string>
+	<string name="details_time">Tyd</string>
+	<string name="details_time_value">Geïnstalleer: %1$s\nOpgedateer: %2$s</string>
+	<string name="details_installer">Installeerderpakket</string>
+	<string name="details_installer_not_set">Nie gestel nie</string>
+	<string name="details_more_info_header">Meer inligting</string>
+	<string name="details_section_metadata">Metadata (%d)</string>
+	<string name="details_section_permissions">Toestemmings (%d)</string>
+	<string name="details_section_activities">Aktiwiteite (%d)</string>
+	<string name="details_section_services">Dienste (%d)</string>
+	<string name="details_section_providers">Verskaffers (%d)</string>
+	<string name="details_section_receivers">Ontvangers (%d)</string>
+	<string name="details_section_other_properties">Ander eienskappe</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK-lêers</string>
+	<string name="apk_files_share_zip">Deel almal as ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Stelselverstek</string>
+	<string name="theme_light">Lig</string>
+	<string name="theme_dark">Donker</string>
+	<string name="about_menu">Meer oor</string>
+	<string name="about_title">Meer oor die program</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Na knipbord gekopieer</string>
+	<string name="error_start_failed">Fout met begin: %s</string>
+
+</resources>

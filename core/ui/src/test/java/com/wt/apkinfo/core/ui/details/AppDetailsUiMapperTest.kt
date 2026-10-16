@@ -20,14 +20,14 @@ class AppDetailsUiMapperTest {
 		val ui = mapper.map(appDetails())
 		assertEquals("Example", ui.name)
 		assertEquals("1.2.3", ui.versionName)
-		assertEquals(UiText.res(R.string.app_type_system), ui.badge)
+		assertEquals(UiText.res(R.string.details_badge_system), ui.badge)
 		assertTrue(ui.canLaunch)
 		assertEquals(2L, ui.iconVersion)
 	}
 
 	@Test
 	fun `debuggable badge wins over system`() {
-		assertEquals(UiText.res(R.string.app_type_debug), mapper.map(appDetails().copy(isDebuggable = true)).badge)
+		assertEquals(UiText.res(R.string.details_badge_debug), mapper.map(appDetails().copy(isDebuggable = true)).badge)
 		assertNull(mapper.map(appDetails().copy(isSystem = false)).badge)
 	}
 
@@ -35,8 +35,8 @@ class AppDetailsUiMapperTest {
 	fun `properties are formatted with fallbacks`() {
 		val properties = mapper.map(appDetails()).properties
 		assertEquals(UiText.Plain("123"), properties[0].value)
-		assertEquals(UiText.res(R.string.details_time, "date-1", "date-2"), properties[2].value)
-		assertEquals(UiText.res(R.string.not_set), properties[3].value)
+		assertEquals(UiText.res(R.string.details_time_value, "date-1", "date-2"), properties[2].value)
+		assertEquals(UiText.res(R.string.details_installer_not_set), properties[3].value)
 	}
 
 	@Test
@@ -52,7 +52,7 @@ class AppDetailsUiMapperTest {
 			listOf(AppDetailsUiMapper.METADATA, AppDetailsUiMapper.PERMISSIONS, AppDetailsUiMapper.PROVIDERS, AppDetailsUiMapper.OTHER_PROPERTIES),
 			sections.map { it.id },
 		)
-		assertEquals(UiText.res(R.string.details_permissions, 2), sections[1].title)
+		assertEquals(UiText.res(R.string.details_section_permissions, 2), sections[1].title)
 		assertEquals(DetailRowUi(UiText.Plain("x.CUSTOM"), UiText.Plain("Custom")), sections[1].rows[1])
 		assertEquals(
 			DetailRowUi(UiText.Plain("Provider"), UiText.Plain("x.Provider"), UiText.Plain("x.authority")),

@@ -77,7 +77,7 @@ internal class AndroidClipboard(
 				.setPrimaryClip(ClipData.newPlainText("ApkInfo", text))
 			// Android 13+ shows its own clipboard confirmation.
 			if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-				Toast.makeText(context, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
+				Toast.makeText(context, R.string.toast_copied_to_clipboard, Toast.LENGTH_SHORT).show()
 			}
 		} catch (e: Exception) {
 			crashReporter.logException(e)
@@ -99,7 +99,7 @@ internal class AndroidFileSharer(
 				putExtra(Intent.EXTRA_STREAM, uri)
 				addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 			}
-			starter.start(Intent.createChooser(send, context.getString(R.string.share)))
+			starter.start(Intent.createChooser(send, context.getString(R.string.common_share)))
 		} catch (e: Exception) {
 			crashReporter.logException(e)
 			starter.showError(e)

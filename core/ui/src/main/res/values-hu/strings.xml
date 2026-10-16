@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">Betöltés…</string>
-    <string name="clear">Clear</string>
-    <string name="search">Keresés</string>
-    <string name="about">Rólunk</string>
-    <string name="app_details">Alkalmazás Részletek</string>
-    <string name="apk_list">APK Fájlok</string>
-    <string name="copied_to_clipboard">Vágólapra másolva</string>
-    <string name="back">Vissza</string>
-    <string name="share">Megosztás</string>
-    <string name="share_as_zip">Az összes megosztása ZIP-ként</string>
-    <string name="copy">Másolás</string>
-    <string name="app_system_details">Rendszer Részletek</string>
-    <string name="launch">Megnyítás</string>
-    <string name="properties">Tulajdonságok</string>
-    <string name="version_code">Verzió kód</string>
-    <string name="signature">Aláírás</string>
-    <string name="time">Idő</string>
-    <string name="installer_package">Telepítő csomag</string>
-    <string name="more_info">További információk</string>
-    <string name="not_set">Nincs beállítva</string>
-    <string name="app_type_system">Rendszer</string>
-    <string name="app_type_debug">Debug</string>
-    <string name="about_app">Alkalmazás részletek</string>
-    <string name="details_metadata">Metadata (%d)</string>
-    <string name="details_services">Szolgáltatások (%d)</string>
-    <string name="details_directories">Könyvtárak (%d)</string>
-    <string name="details_permissions">Engedélyek (%d)</string>
-    <string name="details_shared_libraries">Megosztott könyvtárak (%d)</string>
-    <string name="details_native_libraries">Natív könyvtárak (%d)</string>
-    <string name="details_time">Telepítve ekkor: %1$s\nFrissítve ekkor: %2$s</string>
-    <string name="details_sdk">Min: %1$d, Cél: %2$d</string>
-    <string name="details_other_properties">Egyéb tulajdonságok</string>
-    <string name="data_directory">Adatkönyvtár</string>
-    <string name="apk_directory">APK könyvtár</string>
-    <string name="native_lib_directory">Natív könyvtári könyvtár</string>
-    <string name="protected_data_directory">Védett adatkönyvtár</string>
-    <string name="app_run_error">Futtatási hiba: %s</string>
-    <string name="find_in_market">Keresse meg az áruházban</string>
-    <string name="show_all_apps">Összes alkalmazás mutatása</string>
-    <string name="sort">Fajta</string>
-    <string name="sort_name">Név</string>
-    <string name="sort_date">Dátum</string>
-    <string name="sort_package">Csomag</string>
-    <string name="type">Típus</string>
-    <string name="type_all">Összes</string>
-    <string name="type_system">Rendszer</string>
-    <string name="type_user">Felhasználó</string>
-    <string name="type_debug">Debug</string>
-    <string name="installer">Telepítő</string>
-    <string name="installer_all">Összes</string>
-    <string name="installer_vending">Play Áruház</string>
-    <string name="installer_huawei">App Gallery</string>
-    <string name="installer_empty">Üres</string>
-    <string name="no_results">Nincs találat</string>
-    <string name="search_apps">Alkalmazás keresése</string>
-    <string name="filters_and_sort">Szűrés és rendezés</string>
-    <string name="applications">Alkalmazások</string>
-    <string name="app_theme">Téma</string>
-    <string name="app_theme_auto">Alapértelmezett rendszer</string>
-    <string name="app_theme_light">Fény</string>
-    <string name="app_theme_dark">Sötét</string>
-    <string name="action_uninstall">Eltávolítás</string>
+
+	<!-- Common -->
+	<string name="common_back">Vissza</string>
+	<string name="common_clear">Törlés</string>
+	<string name="common_copy">Másolás</string>
+	<string name="common_loading">Betöltés…</string>
+	<string name="common_search">Keresés</string>
+	<string name="common_share">Megosztás</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Alkalmazás keresése</string>
+	<string name="list_filters_header">Szűrés és rendezés</string>
+	<string name="list_apps_header">Alkalmazások</string>
+	<string name="list_empty">Nincs találat</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Fajta</string>
+	<string name="filter_sort_name">Név</string>
+	<string name="filter_sort_date">Dátum</string>
+	<string name="filter_sort_package">Csomag</string>
+	<string name="filter_type">Típus</string>
+	<string name="filter_type_all">Összes</string>
+	<string name="filter_type_user">Felhasználó</string>
+	<string name="filter_type_debug">Debug</string>
+	<string name="filter_type_system">Rendszer</string>
+	<string name="filter_installer">Telepítő</string>
+	<string name="filter_installer_all">Összes</string>
+	<string name="filter_installer_play_store">Play Áruház</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Üres</string>
+	<string name="filter_target_sdk">Cél SDK</string>
+	<string name="filter_target_sdk_all">Összes</string>
+
+	<!-- App details -->
+	<string name="details_title">Alkalmazás Részletek</string>
+	<string name="details_badge_system">Rendszer</string>
+	<string name="details_badge_debug">Debug</string>
+	<string name="details_action_launch">Megnyítás</string>
+	<string name="details_action_uninstall">Eltávolítás</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">További információk</string>
+	<string name="details_action_find_in_store">Keresse meg az áruházban</string>
+	<string name="details_properties_header">Tulajdonságok</string>
+	<string name="details_version_code">Verzió kód</string>
+	<string name="details_sdk_value">Min: %1$d, Cél: %2$d</string>
+	<string name="details_time">Idő</string>
+	<string name="details_time_value">Telepítve ekkor: %1$s\nFrissítve ekkor: %2$s</string>
+	<string name="details_installer">Telepítő csomag</string>
+	<string name="details_installer_not_set">Nincs beállítva</string>
+	<string name="details_more_info_header">További információk</string>
+	<string name="details_section_metadata">Metaadatok (%d)</string>
+	<string name="details_section_permissions">Engedélyek (%d)</string>
+	<string name="details_section_activities">Tevékenységek (%d)</string>
+	<string name="details_section_services">Szolgáltatások (%d)</string>
+	<string name="details_section_providers">Szolgáltatók (%d)</string>
+	<string name="details_section_receivers">Fogadók (%d)</string>
+	<string name="details_section_other_properties">Egyéb tulajdonságok</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK Fájlok</string>
+	<string name="apk_files_share_zip">Az összes megosztása ZIP-ként</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Téma</string>
+	<string name="theme_system">Alapértelmezett rendszer</string>
+	<string name="theme_light">Fény</string>
+	<string name="theme_dark">Sötét</string>
+	<string name="about_menu">Rólunk</string>
+	<string name="about_title">Alkalmazás részletek</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Vágólapra másolva</string>
+	<string name="error_start_failed">Futtatási hiba: %s</string>
+
 </resources>

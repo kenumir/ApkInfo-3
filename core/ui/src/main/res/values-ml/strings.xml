@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">മടങ്ങുക</string>
+	<string name="common_clear">മായ്ക്കുക</string>
+	<string name="common_copy">പകർത്തുക</string>
+	<string name="common_loading">ലോഡ് ചെയ്യുന്നു…</string>
+	<string name="common_search">തിരയുക</string>
+	<string name="common_share">പങ്കിടുക</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ആപ്പുകൾ തിരയുക</string>
+	<string name="list_filters_header">ഫിൽട്ടറുകളും ക്രമീകരണവും</string>
+	<string name="list_apps_header">ആപ്ലിക്കേഷനുകൾ</string>
+	<string name="list_empty">ഫലങ്ങളൊന്നുമില്ല</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">അടുക്കുക</string>
+	<string name="filter_sort_name">പേര്</string>
+	<string name="filter_sort_date">തീയതി</string>
+	<string name="filter_sort_package">പാക്കേജ്</string>
+	<string name="filter_type">തരം</string>
+	<string name="filter_type_all">എല്ലാം</string>
+	<string name="filter_type_user">ഉപയോക്താവ്</string>
+	<string name="filter_type_debug">ഡീബഗ്</string>
+	<string name="filter_type_system">സിസ്റ്റം</string>
+	<string name="filter_installer">ഇൻസ്റ്റാളർ</string>
+	<string name="filter_installer_all">എല്ലാം</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">ഒന്നുമില്ല</string>
+	<string name="filter_target_sdk">ടാർഗെറ്റ് SDK</string>
+	<string name="filter_target_sdk_all">എല്ലാം</string>
+
+	<!-- App details -->
+	<string name="details_title">ആപ്പ് വിശദാംശങ്ങൾ</string>
+	<string name="details_badge_system">സിസ്റ്റം</string>
+	<string name="details_badge_debug">ഡീബഗ്</string>
+	<string name="details_action_launch">തുറക്കുക</string>
+	<string name="details_action_uninstall">അൺഇൻസ്റ്റാൾ ചെയ്യുക</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">കൂടുതൽ വിവരങ്ങൾ</string>
+	<string name="details_action_find_in_store">സ്റ്റോറിൽ കണ്ടെത്തുക</string>
+	<string name="details_properties_header">സവിശേഷതകൾ</string>
+	<string name="details_version_code">പതിപ്പ് കോഡ്</string>
+	<string name="details_sdk_value">കുറഞ്ഞത്: %1$d, ടാർഗെറ്റ്: %2$d</string>
+	<string name="details_time">സമയം</string>
+	<string name="details_time_value">ഇൻസ്റ്റാൾ: %1$s\nഅപ്ഡേറ്റ്: %2$s</string>
+	<string name="details_installer">ഇൻസ്റ്റാളർ പാക്കേജ്</string>
+	<string name="details_installer_not_set">സജ്ജമാക്കിയിട്ടില്ല</string>
+	<string name="details_more_info_header">കൂടുതൽ വിവരങ്ങൾ</string>
+	<string name="details_section_metadata">മെറ്റാഡാറ്റ (%d)</string>
+	<string name="details_section_permissions">അനുമതികൾ (%d)</string>
+	<string name="details_section_activities">ആക്റ്റിവിറ്റികൾ (%d)</string>
+	<string name="details_section_services">സേവനങ്ങൾ (%d)</string>
+	<string name="details_section_providers">പ്രൊവൈഡറുകൾ (%d)</string>
+	<string name="details_section_receivers">റിസീവറുകൾ (%d)</string>
+	<string name="details_section_other_properties">മറ്റ് സവിശേഷതകൾ</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ഫയലുകൾ</string>
+	<string name="apk_files_share_zip">എല്ലാം ZIP ആയി പങ്കിടുക</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">തീം</string>
+	<string name="theme_system">സിസ്റ്റം ഡിഫോൾട്ട്</string>
+	<string name="theme_light">ലൈറ്റ്</string>
+	<string name="theme_dark">ഡാർക്ക്</string>
+	<string name="about_menu">വിവരം</string>
+	<string name="about_title">ആപ്പിനെക്കുറിച്ച്</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി</string>
+	<string name="error_start_failed">തുറക്കുന്നതിൽ പിശക്: %s</string>
+
+</resources>

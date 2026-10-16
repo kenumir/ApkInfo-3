@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Takaisin</string>
+	<string name="common_clear">Tyhjennä</string>
+	<string name="common_copy">Kopioi</string>
+	<string name="common_loading">Ladataan…</string>
+	<string name="common_search">Haku</string>
+	<string name="common_share">Jaa</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Hae sovelluksia</string>
+	<string name="list_filters_header">Suodattimet ja lajittelu</string>
+	<string name="list_apps_header">Sovellukset</string>
+	<string name="list_empty">Ei tuloksia</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Lajittele</string>
+	<string name="filter_sort_name">Nimi</string>
+	<string name="filter_sort_date">Päivämäärä</string>
+	<string name="filter_sort_package">Paketti</string>
+	<string name="filter_type">Tyyppi</string>
+	<string name="filter_type_all">Kaikki</string>
+	<string name="filter_type_user">Käyttäjä</string>
+	<string name="filter_type_debug">Virheenkorjaus</string>
+	<string name="filter_type_system">Järjestelmä</string>
+	<string name="filter_installer">Asentaja</string>
+	<string name="filter_installer_all">Kaikki</string>
+	<string name="filter_installer_play_store">Play Kauppa</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Ei mitään</string>
+	<string name="filter_target_sdk">Kohde-SDK</string>
+	<string name="filter_target_sdk_all">Kaikki</string>
+
+	<!-- App details -->
+	<string name="details_title">Sovelluksen tiedot</string>
+	<string name="details_badge_system">Järjestelmä</string>
+	<string name="details_badge_debug">Virheenkorjaus</string>
+	<string name="details_action_launch">Käynnistä</string>
+	<string name="details_action_uninstall">Poista asennus</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Lisätietoja</string>
+	<string name="details_action_find_in_store">Etsi kaupasta</string>
+	<string name="details_properties_header">Ominaisuudet</string>
+	<string name="details_version_code">Versiokoodi</string>
+	<string name="details_sdk_value">Min: %1$d, Kohde: %2$d</string>
+	<string name="details_time">Aika</string>
+	<string name="details_time_value">Asennettu: %1$s\nPäivitetty: %2$s</string>
+	<string name="details_installer">Asentajapaketti</string>
+	<string name="details_installer_not_set">Ei asetettu</string>
+	<string name="details_more_info_header">Lisätietoja</string>
+	<string name="details_section_metadata">Metatiedot (%d)</string>
+	<string name="details_section_permissions">Käyttöoikeudet (%d)</string>
+	<string name="details_section_activities">Toiminnot (%d)</string>
+	<string name="details_section_services">Palvelut (%d)</string>
+	<string name="details_section_providers">Tarjoajat (%d)</string>
+	<string name="details_section_receivers">Vastaanottimet (%d)</string>
+	<string name="details_section_other_properties">Muut ominaisuudet</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK-tiedostot</string>
+	<string name="apk_files_share_zip">Jaa kaikki ZIP-tiedostona</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Teema</string>
+	<string name="theme_system">Järjestelmän oletus</string>
+	<string name="theme_light">Vaalea</string>
+	<string name="theme_dark">Tumma</string>
+	<string name="about_menu">Tietoja</string>
+	<string name="about_title">Tietoja sovelluksesta</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Kopioitu leikepöydälle</string>
+	<string name="error_start_failed">Käynnistysvirhe: %s</string>
+
+</resources>

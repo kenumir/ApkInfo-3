@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Tilbake</string>
+	<string name="common_clear">Tøm</string>
+	<string name="common_copy">Kopier</string>
+	<string name="common_loading">Laster inn…</string>
+	<string name="common_search">Søk</string>
+	<string name="common_share">Del</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Søk etter apper</string>
+	<string name="list_filters_header">Filtre og sortering</string>
+	<string name="list_apps_header">Apper</string>
+	<string name="list_empty">Ingen resultater</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sorter</string>
+	<string name="filter_sort_name">Navn</string>
+	<string name="filter_sort_date">Dato</string>
+	<string name="filter_sort_package">Pakke</string>
+	<string name="filter_type">Type</string>
+	<string name="filter_type_all">Alle</string>
+	<string name="filter_type_user">Bruker</string>
+	<string name="filter_type_debug">Feilsøking</string>
+	<string name="filter_type_system">System</string>
+	<string name="filter_installer">Installasjonsprogram</string>
+	<string name="filter_installer_all">Alle</string>
+	<string name="filter_installer_play_store">Play Butikk</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Ingen</string>
+	<string name="filter_target_sdk">Mål-SDK</string>
+	<string name="filter_target_sdk_all">Alle</string>
+
+	<!-- App details -->
+	<string name="details_title">Appinformasjon</string>
+	<string name="details_badge_system">System</string>
+	<string name="details_badge_debug">Feilsøking</string>
+	<string name="details_action_launch">Start</string>
+	<string name="details_action_uninstall">Avinstaller</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Mer info</string>
+	<string name="details_action_find_in_store">Finn i butikken</string>
+	<string name="details_properties_header">Egenskaper</string>
+	<string name="details_version_code">Versjonskode</string>
+	<string name="details_sdk_value">Min: %1$d, Mål: %2$d</string>
+	<string name="details_time">Tid</string>
+	<string name="details_time_value">Installert: %1$s\nOppdatert: %2$s</string>
+	<string name="details_installer">Installasjonspakke</string>
+	<string name="details_installer_not_set">Ikke angitt</string>
+	<string name="details_more_info_header">Mer info</string>
+	<string name="details_section_metadata">Metadata (%d)</string>
+	<string name="details_section_permissions">Tillatelser (%d)</string>
+	<string name="details_section_activities">Aktiviteter (%d)</string>
+	<string name="details_section_services">Tjenester (%d)</string>
+	<string name="details_section_providers">Leverandører (%d)</string>
+	<string name="details_section_receivers">Mottakere (%d)</string>
+	<string name="details_section_other_properties">Andre egenskaper</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK-filer</string>
+	<string name="apk_files_share_zip">Del alle som ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Systemstandard</string>
+	<string name="theme_light">Lyst</string>
+	<string name="theme_dark">Mørkt</string>
+	<string name="about_menu">Om</string>
+	<string name="about_title">Om appen</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Kopiert til utklippstavlen</string>
+	<string name="error_start_failed">Feil ved start: %s</string>
+
+</resources>

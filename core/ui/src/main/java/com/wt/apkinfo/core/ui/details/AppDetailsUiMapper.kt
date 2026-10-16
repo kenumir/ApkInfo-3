@@ -17,8 +17,8 @@ class AppDetailsUiMapper(private val formatDate: (Long) -> String = Formatters::
 			versionName = versionName,
 			iconVersion = lastUpdateTime,
 			badge = when {
-				isDebuggable -> UiText.res(R.string.app_type_debug)
-				isSystem -> UiText.res(R.string.app_type_system)
+				isDebuggable -> UiText.res(R.string.details_badge_debug)
+				isSystem -> UiText.res(R.string.details_badge_system)
 				else -> null
 			},
 			canLaunch = canLaunch,
@@ -30,33 +30,33 @@ class AppDetailsUiMapper(private val formatDate: (Long) -> String = Formatters::
 	}
 
 	private fun AppDetails.properties() = listOf(
-		PropertyUi(UiText.res(R.string.version_code), UiText.Plain(versionCode.toString())),
-		PropertyUi(UiText.res(R.string.sdk), UiText.res(R.string.details_sdk, minSdk, targetSdk)),
+		PropertyUi(UiText.res(R.string.details_version_code), UiText.Plain(versionCode.toString())),
+		PropertyUi(UiText.res(R.string.details_sdk), UiText.res(R.string.details_sdk_value, minSdk, targetSdk)),
 		PropertyUi(
-			UiText.res(R.string.time),
-			UiText.res(R.string.details_time, formatDate(firstInstallTime), formatDate(lastUpdateTime)),
+			UiText.res(R.string.details_time),
+			UiText.res(R.string.details_time_value, formatDate(firstInstallTime), formatDate(lastUpdateTime)),
 		),
 		PropertyUi(
-			UiText.res(R.string.installer_package),
-			installerPackage?.let { UiText.Plain(it) } ?: UiText.res(R.string.not_set),
+			UiText.res(R.string.details_installer),
+			installerPackage?.let { UiText.Plain(it) } ?: UiText.res(R.string.details_installer_not_set),
 		),
 	)
 
 	private fun AppDetails.sections(): List<DetailSectionUi> = buildList {
-		addSection(METADATA, R.string.details_metadata, metadata.map { DetailRowUi(plain(it.value), plain(it.key)) })
-		addSection(PERMISSIONS, R.string.details_permissions, permissions.map { DetailRowUi(plain(it.name), it.label?.let(::plain)) })
-		addSection(ACTIVITIES, R.string.details_activities, activities.map(::componentRow))
-		addSection(SERVICES, R.string.details_services, services.map(::componentRow))
-		addSection(PROVIDERS, R.string.details_providers, providers.map(::componentRow))
-		addSection(RECEIVERS, R.string.details_receivers, receivers.map(::componentRow))
+		addSection(METADATA, R.string.details_section_metadata, metadata.map { DetailRowUi(plain(it.value), plain(it.key)) })
+		addSection(PERMISSIONS, R.string.details_section_permissions, permissions.map { DetailRowUi(plain(it.name), it.label?.let(::plain)) })
+		addSection(ACTIVITIES, R.string.details_section_activities, activities.map(::componentRow))
+		addSection(SERVICES, R.string.details_section_services, services.map(::componentRow))
+		addSection(PROVIDERS, R.string.details_section_providers, providers.map(::componentRow))
+		addSection(RECEIVERS, R.string.details_section_receivers, receivers.map(::componentRow))
 		add(
 			DetailSectionUi(
 				id = OTHER_PROPERTIES,
-				title = UiText.res(R.string.details_other_properties),
+				title = UiText.res(R.string.details_section_other_properties),
 				rows = listOf(
-					flagRow(R.string.details_property_large_heap, isLargeHeap),
-					flagRow(R.string.details_property_hw_accelerated, isHardwareAccelerated),
-					flagRow(R.string.details_property_rtl_supported, isSupportsRtl),
+					flagRow(R.string.details_flag_large_heap, isLargeHeap),
+					flagRow(R.string.details_flag_hardware_accelerated, isHardwareAccelerated),
+					flagRow(R.string.details_flag_supports_rtl, isSupportsRtl),
 				),
 			)
 		)

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Orqaga</string>
+	<string name="common_clear">Tozalash</string>
+	<string name="common_copy">Nusxalash</string>
+	<string name="common_loading">Yuklanmoqda…</string>
+	<string name="common_search">Qidirish</string>
+	<string name="common_share">Ulashish</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Ilovalarni qidirish</string>
+	<string name="list_filters_header">Filtrlar va saralash</string>
+	<string name="list_apps_header">Ilovalar</string>
+	<string name="list_empty">Natija topilmadi</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Saralash</string>
+	<string name="filter_sort_name">Nomi</string>
+	<string name="filter_sort_date">Sana</string>
+	<string name="filter_sort_package">Paket</string>
+	<string name="filter_type">Turi</string>
+	<string name="filter_type_all">Hammasi</string>
+	<string name="filter_type_user">Foydalanuvchi</string>
+	<string name="filter_type_debug">Debug</string>
+	<string name="filter_type_system">Tizim</string>
+	<string name="filter_installer">O‘rnatuvchi</string>
+	<string name="filter_installer_all">Hammasi</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Yo‘q</string>
+	<string name="filter_target_sdk">Maqsadli SDK</string>
+	<string name="filter_target_sdk_all">Hammasi</string>
+
+	<!-- App details -->
+	<string name="details_title">Ilova tafsilotlari</string>
+	<string name="details_badge_system">Tizim</string>
+	<string name="details_badge_debug">Debug</string>
+	<string name="details_action_launch">Ishga tushirish</string>
+	<string name="details_action_uninstall">O‘chirish</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Batafsil</string>
+	<string name="details_action_find_in_store">Do‘konda topish</string>
+	<string name="details_properties_header">Xususiyatlar</string>
+	<string name="details_version_code">Versiya kodi</string>
+	<string name="details_sdk_value">Min: %1$d, Maqsad: %2$d</string>
+	<string name="details_time">Vaqt</string>
+	<string name="details_time_value">O‘rnatildi: %1$s\nYangilandi: %2$s</string>
+	<string name="details_installer">O‘rnatuvchi paketi</string>
+	<string name="details_installer_not_set">Belgilanmagan</string>
+	<string name="details_more_info_header">Batafsil</string>
+	<string name="details_section_metadata">Metama’lumotlar (%d)</string>
+	<string name="details_section_permissions">Ruxsatlar (%d)</string>
+	<string name="details_section_activities">Faoliyatlar (%d)</string>
+	<string name="details_section_services">Xizmatlar (%d)</string>
+	<string name="details_section_providers">Provayderlar (%d)</string>
+	<string name="details_section_receivers">Qabul qiluvchilar (%d)</string>
+	<string name="details_section_other_properties">Boshqa xususiyatlar</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK fayllar</string>
+	<string name="apk_files_share_zip">Hammasini ZIP sifatida ulashish</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Mavzu</string>
+	<string name="theme_system">Tizim standarti</string>
+	<string name="theme_light">Yorug‘</string>
+	<string name="theme_dark">Qorong‘i</string>
+	<string name="about_menu">Haqida</string>
+	<string name="about_title">Ilova haqida</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Vaqtinchalik xotiraga nusxalandi</string>
+	<string name="error_start_failed">Ishga tushirish xatosi: %s</string>
+
+</resources>

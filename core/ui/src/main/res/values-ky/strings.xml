@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Артка</string>
+	<string name="common_clear">Тазалоо</string>
+	<string name="common_copy">Көчүрүү</string>
+	<string name="common_loading">Жүктөлүүдө…</string>
+	<string name="common_search">Издөө</string>
+	<string name="common_share">Бөлүшүү</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Колдонмолорду издөө</string>
+	<string name="list_filters_header">Чыпкалар жана иреттөө</string>
+	<string name="list_apps_header">Колдонмолор</string>
+	<string name="list_empty">Натыйжа жок</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Иреттөө</string>
+	<string name="filter_sort_name">Аталышы</string>
+	<string name="filter_sort_date">Күнү</string>
+	<string name="filter_sort_package">Пакет</string>
+	<string name="filter_type">Түрү</string>
+	<string name="filter_type_all">Баары</string>
+	<string name="filter_type_user">Колдонуучу</string>
+	<string name="filter_type_debug">Мүчүлүштүктөрдү оңдоо</string>
+	<string name="filter_type_system">Тутум</string>
+	<string name="filter_installer">Орнотуучу</string>
+	<string name="filter_installer_all">Баары</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Жок</string>
+	<string name="filter_target_sdk">Максаттуу SDK</string>
+	<string name="filter_target_sdk_all">Баары</string>
+
+	<!-- App details -->
+	<string name="details_title">Колдонмонун чоо-жайы</string>
+	<string name="details_badge_system">Тутум</string>
+	<string name="details_badge_debug">Мүчүлүштүктөрдү оңдоо</string>
+	<string name="details_action_launch">Ачуу</string>
+	<string name="details_action_uninstall">Чыгарып салуу</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Кошумча маалымат</string>
+	<string name="details_action_find_in_store">Дүкөндөн табуу</string>
+	<string name="details_properties_header">Касиеттер</string>
+	<string name="details_version_code">Версиянын коду</string>
+	<string name="details_sdk_value">Мин: %1$d, Максат: %2$d</string>
+	<string name="details_time">Убакыт</string>
+	<string name="details_time_value">Орнотулду: %1$s\nЖаңыртылды: %2$s</string>
+	<string name="details_installer">Орнотуучунун пакети</string>
+	<string name="details_installer_not_set">Коюлган эмес</string>
+	<string name="details_more_info_header">Кошумча маалымат</string>
+	<string name="details_section_metadata">Метамаалыматтар (%d)</string>
+	<string name="details_section_permissions">Уруксаттар (%d)</string>
+	<string name="details_section_activities">Аракеттер (%d)</string>
+	<string name="details_section_services">Кызматтар (%d)</string>
+	<string name="details_section_providers">Камсыздоочулар (%d)</string>
+	<string name="details_section_receivers">Кабыл алгычтар (%d)</string>
+	<string name="details_section_other_properties">Башка касиеттер</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK файлдар</string>
+	<string name="apk_files_share_zip">Баарын ZIP катары бөлүшүү</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Тема</string>
+	<string name="theme_system">Тутумдун демейкиси</string>
+	<string name="theme_light">Жарык</string>
+	<string name="theme_dark">Караңгы</string>
+	<string name="about_menu">Маалымат</string>
+	<string name="about_title">Колдонмо жөнүндө</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Алмашуу буферине көчүрүлдү</string>
+	<string name="error_start_failed">Ачуу катасы: %s</string>
+
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">နောက်သို့</string>
+	<string name="common_clear">ရှင်းလင်းရန်</string>
+	<string name="common_copy">ကူးယူရန်</string>
+	<string name="common_loading">ဖွင့်နေသည်…</string>
+	<string name="common_search">ရှာဖွေရန်</string>
+	<string name="common_share">မျှဝေရန်</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">အက်ပ်များ ရှာဖွေရန်</string>
+	<string name="list_filters_header">စစ်ထုတ်မှုနှင့် စီစဉ်မှု</string>
+	<string name="list_apps_header">အက်ပ်များ</string>
+	<string name="list_empty">ရလဒ် မရှိပါ</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">စီစဉ်ရန်</string>
+	<string name="filter_sort_name">အမည်</string>
+	<string name="filter_sort_date">ရက်စွဲ</string>
+	<string name="filter_sort_package">ပက်ကေ့ဂျ်</string>
+	<string name="filter_type">အမျိုးအစား</string>
+	<string name="filter_type_all">အားလုံး</string>
+	<string name="filter_type_user">အသုံးပြုသူ</string>
+	<string name="filter_type_debug">Debug</string>
+	<string name="filter_type_system">စနစ်</string>
+	<string name="filter_installer">ထည့်သွင်းသူ</string>
+	<string name="filter_installer_all">အားလုံး</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">မရှိ</string>
+	<string name="filter_target_sdk">ပစ်မှတ် SDK</string>
+	<string name="filter_target_sdk_all">အားလုံး</string>
+
+	<!-- App details -->
+	<string name="details_title">အက်ပ် အသေးစိတ်</string>
+	<string name="details_badge_system">စနစ်</string>
+	<string name="details_badge_debug">Debug</string>
+	<string name="details_action_launch">ဖွင့်ရန်</string>
+	<string name="details_action_uninstall">ဖယ်ရှားရန်</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">နောက်ထပ် အချက်အလက်</string>
+	<string name="details_action_find_in_store">စတိုးတွင် ရှာရန်</string>
+	<string name="details_properties_header">ဂုဏ်သတ္တိများ</string>
+	<string name="details_version_code">ဗားရှင်း ကုဒ်</string>
+	<string name="details_sdk_value">အနည်းဆုံး: %1$d၊ ပစ်မှတ်: %2$d</string>
+	<string name="details_time">အချိန်</string>
+	<string name="details_time_value">ထည့်သွင်းချိန်: %1$s\nအပ်ဒိတ်: %2$s</string>
+	<string name="details_installer">ထည့်သွင်းသူ ပက်ကေ့ဂျ်</string>
+	<string name="details_installer_not_set">သတ်မှတ်မထားပါ</string>
+	<string name="details_more_info_header">နောက်ထပ် အချက်အလက်</string>
+	<string name="details_section_metadata">မက်တာဒေတာ (%d)</string>
+	<string name="details_section_permissions">ခွင့်ပြုချက်များ (%d)</string>
+	<string name="details_section_activities">Activity များ (%d)</string>
+	<string name="details_section_services">ဝန်ဆောင်မှုများ (%d)</string>
+	<string name="details_section_providers">Provider များ (%d)</string>
+	<string name="details_section_receivers">Receiver များ (%d)</string>
+	<string name="details_section_other_properties">အခြား ဂုဏ်သတ္တိများ</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ဖိုင်များ</string>
+	<string name="apk_files_share_zip">အားလုံးကို ZIP အဖြစ် မျှဝေရန်</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">အပြင်အဆင်</string>
+	<string name="theme_system">စနစ် မူလ</string>
+	<string name="theme_light">အလင်း</string>
+	<string name="theme_dark">အမှောင်</string>
+	<string name="about_menu">အကြောင်း</string>
+	<string name="about_title">အက်ပ်အကြောင်း</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">ကလစ်ဘုတ်သို့ ကူးယူပြီးပါပြီ</string>
+	<string name="error_start_failed">ဖွင့်ရာတွင် အမှား: %s</string>
+
+</resources>

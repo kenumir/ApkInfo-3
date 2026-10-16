@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Prapa</string>
+	<string name="common_clear">Pastro</string>
+	<string name="common_copy">Kopjo</string>
+	<string name="common_loading">Po ngarkohet…</string>
+	<string name="common_search">Kërko</string>
+	<string name="common_share">Ndaj</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Kërko aplikacione</string>
+	<string name="list_filters_header">Filtrat dhe renditja</string>
+	<string name="list_apps_header">Aplikacionet</string>
+	<string name="list_empty">Asnjë rezultat</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Rendit</string>
+	<string name="filter_sort_name">Emri</string>
+	<string name="filter_sort_date">Data</string>
+	<string name="filter_sort_package">Paketa</string>
+	<string name="filter_type">Lloji</string>
+	<string name="filter_type_all">Të gjitha</string>
+	<string name="filter_type_user">Përdoruesi</string>
+	<string name="filter_type_debug">Korrigjim</string>
+	<string name="filter_type_system">Sistemi</string>
+	<string name="filter_installer">Instaluesi</string>
+	<string name="filter_installer_all">Të gjitha</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Asnjë</string>
+	<string name="filter_target_sdk">SDK-ja e synuar</string>
+	<string name="filter_target_sdk_all">Të gjitha</string>
+
+	<!-- App details -->
+	<string name="details_title">Detajet e aplikacionit</string>
+	<string name="details_badge_system">Sistem</string>
+	<string name="details_badge_debug">Korrigjim</string>
+	<string name="details_action_launch">Hap</string>
+	<string name="details_action_uninstall">Çinstalo</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Më shumë info</string>
+	<string name="details_action_find_in_store">Gjej në dyqan</string>
+	<string name="details_properties_header">Vetitë</string>
+	<string name="details_version_code">Kodi i versionit</string>
+	<string name="details_sdk_value">Min: %1$d, Synimi: %2$d</string>
+	<string name="details_time">Koha</string>
+	<string name="details_time_value">Instaluar: %1$s\nPërditësuar: %2$s</string>
+	<string name="details_installer">Paketa e instaluesit</string>
+	<string name="details_installer_not_set">Nuk është caktuar</string>
+	<string name="details_more_info_header">Më shumë info</string>
+	<string name="details_section_metadata">Meta të dhënat (%d)</string>
+	<string name="details_section_permissions">Lejet (%d)</string>
+	<string name="details_section_activities">Aktivitetet (%d)</string>
+	<string name="details_section_services">Shërbimet (%d)</string>
+	<string name="details_section_providers">Ofruesit (%d)</string>
+	<string name="details_section_receivers">Marrësit (%d)</string>
+	<string name="details_section_other_properties">Veti të tjera</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Skedarët APK</string>
+	<string name="apk_files_share_zip">Ndaj të gjitha si ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Parazgjedhja e sistemit</string>
+	<string name="theme_light">E çelët</string>
+	<string name="theme_dark">E errët</string>
+	<string name="about_menu">Rreth</string>
+	<string name="about_title">Rreth aplikacionit</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">U kopjua në kujtesën e fragmenteve</string>
+	<string name="error_start_failed">Gabim gjatë hapjes: %s</string>
+
+</resources>

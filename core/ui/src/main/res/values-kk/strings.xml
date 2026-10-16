@@ -1,63 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">Жүктелуде…</string>
-    <string name="clear">Таза</string>
-    <string name="search">Іздеу</string>
-    <string name="about">туралы</string>
-    <string name="app_details">Қолданба мәліметтері</string>
-    <string name="apk_list">APK Файлдар</string>
-    <string name="copied_to_clipboard">Буферге көшірілді</string>
-    <string name="back">Артқа</string>
-    <string name="share">Бөлісу</string>
-    <string name="share_as_zip">Барлығын келесідей бөлісіңіз ZIP</string>
-    <string name="copy">Көшіру</string>
-    <string name="app_system_details">Жүйе мәліметтері</string>
-    <string name="launch">Іске қосу</string>
-    <string name="properties">Қасиеттер</string>
-    <string name="version_code">Нұсқа коды</string>
-    <string name="signature">Signature</string>
-    <string name="time">Уақыт</string>
-    <string name="installer_package">Installer Package</string>
-    <string name="more_info">Қосымша ақпарат</string>
-    <string name="not_set">Орнатылмаған</string>
-    <string name="app_type_system">Жүйе</string>
-    <string name="app_type_debug">Debug</string>
-    <string name="about_app">Қолданба туралы</string>
-    <string name="details_metadata">Metadata (%d)</string>
-    <string name="details_services">Services (%d)</string>
-    <string name="details_directories">Анықтамалар (%d)</string>
-    <string name="details_permissions">Рұқсаттар (%d)</string>
-    <string name="details_shared_libraries">Shared Libraries (%d)</string>
-    <string name="details_native_libraries">Native Libraries (%d)</string>
-    <string name="details_time">Орнату: %1$s\nЖаңарту: %2$s</string>
-    <string name="details_sdk">Min: %1$d, Target: %2$d</string>
-    <string name="details_other_properties">Басқа қасиеттер</string>
-    <string name="data_directory">Data directory</string>
-    <string name="apk_directory">APK каталог</string>
-    <string name="native_lib_directory">Native library каталог</string>
-    <string name="protected_data_directory">Protected data каталог</string>
-    <string name="app_run_error">Іске қосу қатесі: %s</string>
-    <string name="find_in_market">Нарықта табыңыз</string>
-    <string name="show_all_apps">Барлық қолданбаларды көрсету</string>
-    <string name="sort">Сұрыптау</string>
-    <string name="sort_name">Аты</string>
-    <string name="sort_date">Күн</string>
-    <string name="sort_package">Package</string>
-    <string name="type">Түр</string>
-    <string name="type_all">Барлық</string>
-    <string name="type_system">Жүйе</string>
-    <string name="type_user">User</string>
-    <string name="type_debug">Debug</string>
-    <string name="installer">Installer</string>
-    <string name="installer_all">Барлық</string>
-    <string name="installer_vending">Play Store</string>
-    <string name="installer_huawei">App Gallery</string>
-    <string name="installer_empty">Бос</string>
-    <string name="no_results">Нәтиже жоқ</string>
-    <string name="search_apps">Қолданбаларды іздеу</string>
-    <string name="filters_and_sort">Сүзгілер және сұрыптау</string>
-    <string name="applications">Қолданбалар</string>
-    <string name="app_theme">Тақырып</string>
-    <string name="app_theme_auto">Жүйе әдепкі</string>
-    <string name="app_theme_light">Жарық</string>
-    <string name="app_theme_dark">Қараңғы</string>
+
+	<!-- Common -->
+	<string name="common_back">Артқа</string>
+	<string name="common_clear">Таза</string>
+	<string name="common_copy">Көшіру</string>
+	<string name="common_loading">Жүктелуде…</string>
+	<string name="common_search">Іздеу</string>
+	<string name="common_share">Бөлісу</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Қолданбаларды іздеу</string>
+	<string name="list_filters_header">Сүзгілер және сұрыптау</string>
+	<string name="list_apps_header">Қолданбалар</string>
+	<string name="list_empty">Нәтиже жоқ</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Сұрыптау</string>
+	<string name="filter_sort_name">Аты</string>
+	<string name="filter_sort_date">Күн</string>
+	<string name="filter_sort_package">Бума</string>
+	<string name="filter_type">Түр</string>
+	<string name="filter_type_all">Барлық</string>
+	<string name="filter_type_user">Пайдаланушы</string>
+	<string name="filter_type_debug">Debug</string>
+	<string name="filter_type_system">Жүйе</string>
+	<string name="filter_installer">Орнатушы</string>
+	<string name="filter_installer_all">Барлық</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Бос</string>
+	<string name="filter_target_sdk">Мақсатты SDK</string>
+	<string name="filter_target_sdk_all">Барлығы</string>
+
+	<!-- App details -->
+	<string name="details_title">Қолданба мәліметтері</string>
+	<string name="details_badge_system">Жүйе</string>
+	<string name="details_badge_debug">Debug</string>
+	<string name="details_action_launch">Іске қосу</string>
+	<string name="details_action_uninstall">Жою</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Қосымша ақпарат</string>
+	<string name="details_action_find_in_store">Нарықта табыңыз</string>
+	<string name="details_properties_header">Қасиеттер</string>
+	<string name="details_version_code">Нұсқа коды</string>
+	<string name="details_sdk_value">Ең аз: %1$d, Мақсатты: %2$d</string>
+	<string name="details_time">Уақыт</string>
+	<string name="details_time_value">Орнату: %1$s\nЖаңарту: %2$s</string>
+	<string name="details_installer">Орнатушы бумасы</string>
+	<string name="details_installer_not_set">Орнатылмаған</string>
+	<string name="details_more_info_header">Қосымша ақпарат</string>
+	<string name="details_section_metadata">Метадеректер (%d)</string>
+	<string name="details_section_permissions">Рұқсаттар (%d)</string>
+	<string name="details_section_activities">Әрекеттер (%d)</string>
+	<string name="details_section_services">Қызметтер (%d)</string>
+	<string name="details_section_providers">Провайдерлер (%d)</string>
+	<string name="details_section_receivers">Қабылдағыштар (%d)</string>
+	<string name="details_section_other_properties">Басқа қасиеттер</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK Файлдар</string>
+	<string name="apk_files_share_zip">Барлығын келесідей бөлісіңіз ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Тақырып</string>
+	<string name="theme_system">Жүйе әдепкі</string>
+	<string name="theme_light">Жарық</string>
+	<string name="theme_dark">Қараңғы</string>
+	<string name="about_menu">туралы</string>
+	<string name="about_title">Қолданба туралы</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Буферге көшірілді</string>
+	<string name="error_start_failed">Іске қосу қатесі: %s</string>
+
 </resources>

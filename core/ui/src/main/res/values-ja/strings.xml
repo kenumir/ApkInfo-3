@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">読み込み中…</string>
-    <string name="clear">晴れ</string>
-    <string name="search">探す</string>
-    <string name="about">バージョン情報</string>
-    <string name="app_details">アプリの詳細</string>
-    <string name="apk_list">APKファイル</string>
-    <string name="copied_to_clipboard">クリップボードにコピーしました</string>
-    <string name="back">バック</string>
-    <string name="share">共有</string>
-    <string name="share_as_zip">すべてをZIPとして共有</string>
-    <string name="copy">コピー</string>
-    <string name="app_system_details">システムの詳細</string>
-    <string name="launch">起動</string>
-    <string name="properties">プロパティ</string>
-    <string name="version_code">バージョンコード</string>
-    <string name="signature">署名</string>
-    <string name="time">日時</string>
-    <string name="installer_package">インストーラーパッケージ</string>
-    <string name="more_info">より詳しい情報</string>
-    <string name="not_set">設定されていません</string>
-    <string name="app_type_system">システム</string>
-    <string name="app_type_debug">デバッグ</string>
-    <string name="about_app">Apk Info について</string>
-    <string name="details_metadata">メタデータ（%d）</string>
-    <string name="details_services">サービス（%d）</string>
-    <string name="details_directories">ディレクトリ（%d）</string>
-    <string name="details_permissions">権限（%d）</string>
-    <string name="details_shared_libraries">共有ライブラリ（%d）</string>
-    <string name="details_native_libraries">ネイティブライブラリ（%d）</string>
-    <string name="details_time">インストール日時： %1$s \n最終更新日時： %2$s</string>
-    <string name="details_sdk">最小：%1$d、 ターゲット： %2$d</string>
-    <string name="details_other_properties">その他の特性</string>
-    <string name="data_directory">データディレクトリ</string>
-    <string name="apk_directory">APKディレクトリ</string>
-    <string name="native_lib_directory">ネイティブライブラリディレクトリ</string>
-    <string name="protected_data_directory">保護されたデータディレクトリ</string>
-    <string name="app_run_error">実行エラー: %s</string>
-    <string name="find_in_market">アプリマーケット上で表示</string>
-    <string name="show_all_apps">すべてのアプリケーション</string>
-    <string name="sort">並べ替え</string>
-    <string name="sort_name">アプリ名</string>
-    <string name="sort_date">最終更新日時</string>
-    <string name="sort_package">パッケージ名</string>
-    <string name="type">タイプ</string>
-    <string name="type_all">すべて</string>
-    <string name="type_system">システム</string>
-    <string name="type_user">ユーザー</string>
-    <string name="type_debug">デバッグ</string>
-    <string name="installer">インストーラー</string>
-    <string name="installer_all">すべて</string>
-    <string name="installer_vending">Playストア</string>
-    <string name="installer_huawei">HUAWEI AppGallery</string>
-    <string name="installer_empty">空</string>
-    <string name="no_results">結果なし</string>
-    <string name="search_apps">アプリを検索</string>
-    <string name="filters_and_sort">フィルターと並べ替え</string>
-    <string name="applications">アプリケーション</string>
-    <string name="app_theme">テーマ</string>
-    <string name="app_theme_auto">システムのデフォルト</string>
-    <string name="app_theme_light">ライト</string>
-    <string name="app_theme_dark">ダーク</string>
-    <string name="action_uninstall">アンインストール</string>
+
+	<!-- Common -->
+	<string name="common_back">バック</string>
+	<string name="common_clear">晴れ</string>
+	<string name="common_copy">コピー</string>
+	<string name="common_loading">読み込み中…</string>
+	<string name="common_search">探す</string>
+	<string name="common_share">共有</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">アプリを検索</string>
+	<string name="list_filters_header">フィルターと並べ替え</string>
+	<string name="list_apps_header">アプリケーション</string>
+	<string name="list_empty">結果なし</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">並べ替え</string>
+	<string name="filter_sort_name">アプリ名</string>
+	<string name="filter_sort_date">最終更新日時</string>
+	<string name="filter_sort_package">パッケージ名</string>
+	<string name="filter_type">タイプ</string>
+	<string name="filter_type_all">すべて</string>
+	<string name="filter_type_user">ユーザー</string>
+	<string name="filter_type_debug">デバッグ</string>
+	<string name="filter_type_system">システム</string>
+	<string name="filter_installer">インストーラー</string>
+	<string name="filter_installer_all">すべて</string>
+	<string name="filter_installer_play_store">Playストア</string>
+	<string name="filter_installer_app_gallery">HUAWEI AppGallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">空</string>
+	<string name="filter_target_sdk">ターゲット SDK</string>
+	<string name="filter_target_sdk_all">すべて</string>
+
+	<!-- App details -->
+	<string name="details_title">アプリの詳細</string>
+	<string name="details_badge_system">システム</string>
+	<string name="details_badge_debug">デバッグ</string>
+	<string name="details_action_launch">起動</string>
+	<string name="details_action_uninstall">アンインストール</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">より詳しい情報</string>
+	<string name="details_action_find_in_store">アプリマーケット上で表示</string>
+	<string name="details_properties_header">プロパティ</string>
+	<string name="details_version_code">バージョンコード</string>
+	<string name="details_sdk_value">最小：%1$d、 ターゲット： %2$d</string>
+	<string name="details_time">日時</string>
+	<string name="details_time_value">インストール日時： %1$s \n最終更新日時： %2$s</string>
+	<string name="details_installer">インストーラーパッケージ</string>
+	<string name="details_installer_not_set">設定されていません</string>
+	<string name="details_more_info_header">より詳しい情報</string>
+	<string name="details_section_metadata">メタデータ（%d）</string>
+	<string name="details_section_permissions">権限（%d）</string>
+	<string name="details_section_activities">アクティビティ (%d)</string>
+	<string name="details_section_services">サービス（%d）</string>
+	<string name="details_section_providers">プロバイダ (%d)</string>
+	<string name="details_section_receivers">レシーバー (%d)</string>
+	<string name="details_section_other_properties">その他の特性</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APKファイル</string>
+	<string name="apk_files_share_zip">すべてをZIPとして共有</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">テーマ</string>
+	<string name="theme_system">システムのデフォルト</string>
+	<string name="theme_light">ライト</string>
+	<string name="theme_dark">ダーク</string>
+	<string name="about_menu">バージョン情報</string>
+	<string name="about_title">Apk Info について</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">クリップボードにコピーしました</string>
+	<string name="error_start_failed">実行エラー: %s</string>
+
 </resources>

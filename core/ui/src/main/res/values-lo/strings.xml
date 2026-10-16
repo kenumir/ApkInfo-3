@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">ກັບຄືນ</string>
+	<string name="common_clear">ລ້າງ</string>
+	<string name="common_copy">ສຳເນົາ</string>
+	<string name="common_loading">ກຳລັງໂຫຼດ…</string>
+	<string name="common_search">ຊອກຫາ</string>
+	<string name="common_share">ແບ່ງປັນ</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ຊອກຫາແອັບ</string>
+	<string name="list_filters_header">ຕົວກອງ ແລະ ການຈັດລຽງ</string>
+	<string name="list_apps_header">ແອັບພລິເຄຊັນ</string>
+	<string name="list_empty">ບໍ່ມີຜົນຮັບ</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">ຈັດລຽງ</string>
+	<string name="filter_sort_name">ຊື່</string>
+	<string name="filter_sort_date">ວັນທີ</string>
+	<string name="filter_sort_package">ແພັກເກດ</string>
+	<string name="filter_type">ປະເພດ</string>
+	<string name="filter_type_all">ທັງໝົດ</string>
+	<string name="filter_type_user">ຜູ້ໃຊ້</string>
+	<string name="filter_type_debug">Debug</string>
+	<string name="filter_type_system">ລະບົບ</string>
+	<string name="filter_installer">ຕົວຕິດຕັ້ງ</string>
+	<string name="filter_installer_all">ທັງໝົດ</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">ບໍ່ມີ</string>
+	<string name="filter_target_sdk">SDK ເປົ້າໝາຍ</string>
+	<string name="filter_target_sdk_all">ທັງໝົດ</string>
+
+	<!-- App details -->
+	<string name="details_title">ລາຍລະອຽດແອັບ</string>
+	<string name="details_badge_system">ລະບົບ</string>
+	<string name="details_badge_debug">Debug</string>
+	<string name="details_action_launch">ເປີດ</string>
+	<string name="details_action_uninstall">ຖອນການຕິດຕັ້ງ</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">ຂໍ້ມູນເພີ່ມເຕີມ</string>
+	<string name="details_action_find_in_store">ຊອກຫາໃນຮ້ານ</string>
+	<string name="details_properties_header">ຄຸນສົມບັດ</string>
+	<string name="details_version_code">ລະຫັດເວີຊັນ</string>
+	<string name="details_sdk_value">ຕ່ຳສຸດ: %1$d, ເປົ້າໝາຍ: %2$d</string>
+	<string name="details_time">ເວລາ</string>
+	<string name="details_time_value">ຕິດຕັ້ງ: %1$s\nອັບເດດ: %2$s</string>
+	<string name="details_installer">ແພັກເກດຕົວຕິດຕັ້ງ</string>
+	<string name="details_installer_not_set">ບໍ່ໄດ້ຕັ້ງຄ່າ</string>
+	<string name="details_more_info_header">ຂໍ້ມູນເພີ່ມເຕີມ</string>
+	<string name="details_section_metadata">ເມຕາເດຕາ (%d)</string>
+	<string name="details_section_permissions">ການອະນຸຍາດ (%d)</string>
+	<string name="details_section_activities">Activity (%d)</string>
+	<string name="details_section_services">ບໍລິການ (%d)</string>
+	<string name="details_section_providers">Provider (%d)</string>
+	<string name="details_section_receivers">Receiver (%d)</string>
+	<string name="details_section_other_properties">ຄຸນສົມບັດອື່ນໆ</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">ໄຟລ໌ APK</string>
+	<string name="apk_files_share_zip">ແບ່ງປັນທັງໝົດເປັນ ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">ຮູບແບບສີສັນ</string>
+	<string name="theme_system">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ</string>
+	<string name="theme_light">ສະຫວ່າງ</string>
+	<string name="theme_dark">ມືດ</string>
+	<string name="about_menu">ກ່ຽວກັບ</string>
+	<string name="about_title">ກ່ຽວກັບແອັບ</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">ສຳເນົາໃສ່ຄລິບບອດແລ້ວ</string>
+	<string name="error_start_failed">ຂໍ້ຜິດພາດໃນການເປີດ: %s</string>
+
+</resources>

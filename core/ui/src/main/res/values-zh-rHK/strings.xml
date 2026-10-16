@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">返回</string>
+	<string name="common_clear">清除</string>
+	<string name="common_copy">複製</string>
+	<string name="common_loading">載入中…</string>
+	<string name="common_search">搜尋</string>
+	<string name="common_share">分享</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">搜尋應用程式</string>
+	<string name="list_filters_header">篩選和排序</string>
+	<string name="list_apps_header">應用程式</string>
+	<string name="list_empty">沒有結果</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">排序</string>
+	<string name="filter_sort_name">名稱</string>
+	<string name="filter_sort_date">日期</string>
+	<string name="filter_sort_package">套件</string>
+	<string name="filter_type">類型</string>
+	<string name="filter_type_all">全部</string>
+	<string name="filter_type_user">使用者</string>
+	<string name="filter_type_debug">偵錯</string>
+	<string name="filter_type_system">系統</string>
+	<string name="filter_installer">安裝程式</string>
+	<string name="filter_installer_all">全部</string>
+	<string name="filter_installer_play_store">Play 商店</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">無</string>
+	<string name="filter_target_sdk">目標 SDK</string>
+	<string name="filter_target_sdk_all">全部</string>
+
+	<!-- App details -->
+	<string name="details_title">應用程式詳情</string>
+	<string name="details_badge_system">系統</string>
+	<string name="details_badge_debug">偵錯</string>
+	<string name="details_action_launch">開啟</string>
+	<string name="details_action_uninstall">解除安裝</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">更多資料</string>
+	<string name="details_action_find_in_store">在商店中尋找</string>
+	<string name="details_properties_header">屬性</string>
+	<string name="details_version_code">版本代碼</string>
+	<string name="details_sdk_value">最低：%1$d，目標：%2$d</string>
+	<string name="details_time">時間</string>
+	<string name="details_time_value">安裝：%1$s\n更新：%2$s</string>
+	<string name="details_installer">安裝程式套件</string>
+	<string name="details_installer_not_set">未設定</string>
+	<string name="details_more_info_header">更多資料</string>
+	<string name="details_section_metadata">元數據 (%d)</string>
+	<string name="details_section_permissions">權限 (%d)</string>
+	<string name="details_section_activities">活動 (%d)</string>
+	<string name="details_section_services">服務 (%d)</string>
+	<string name="details_section_providers">內容供應器 (%d)</string>
+	<string name="details_section_receivers">廣播接收器 (%d)</string>
+	<string name="details_section_other_properties">其他屬性</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK 檔案</string>
+	<string name="apk_files_share_zip">以 ZIP 分享全部</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">主題</string>
+	<string name="theme_system">系統預設</string>
+	<string name="theme_light">淺色</string>
+	<string name="theme_dark">深色</string>
+	<string name="about_menu">關於</string>
+	<string name="about_title">關於應用程式</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">已複製到剪貼簿</string>
+	<string name="error_start_failed">開啟錯誤：%s</string>
+
+</resources>

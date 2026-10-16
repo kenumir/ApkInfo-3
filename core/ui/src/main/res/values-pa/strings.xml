@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">ਪਿੱਛੇ</string>
+	<string name="common_clear">ਸਾਫ਼ ਕਰੋ</string>
+	<string name="common_copy">ਕਾਪੀ ਕਰੋ</string>
+	<string name="common_loading">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+	<string name="common_search">ਖੋਜੋ</string>
+	<string name="common_share">ਸਾਂਝਾ ਕਰੋ</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ਐਪਾਂ ਖੋਜੋ</string>
+	<string name="list_filters_header">ਫਿਲਟਰ ਅਤੇ ਕ੍ਰਮ</string>
+	<string name="list_apps_header">ਐਪਲੀਕੇਸ਼ਨਾਂ</string>
+	<string name="list_empty">ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">ਕ੍ਰਮਬੱਧ ਕਰੋ</string>
+	<string name="filter_sort_name">ਨਾਮ</string>
+	<string name="filter_sort_date">ਤਾਰੀਖ</string>
+	<string name="filter_sort_package">ਪੈਕੇਜ</string>
+	<string name="filter_type">ਕਿਸਮ</string>
+	<string name="filter_type_all">ਸਭ</string>
+	<string name="filter_type_user">ਵਰਤੋਂਕਾਰ</string>
+	<string name="filter_type_debug">ਡੀਬੱਗ</string>
+	<string name="filter_type_system">ਸਿਸਟਮ</string>
+	<string name="filter_installer">ਇੰਸਟਾਲਰ</string>
+	<string name="filter_installer_all">ਸਭ</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">ਕੋਈ ਨਹੀਂ</string>
+	<string name="filter_target_sdk">ਟੀਚਾ SDK</string>
+	<string name="filter_target_sdk_all">ਸਭ</string>
+
+	<!-- App details -->
+	<string name="details_title">ਐਪ ਵੇਰਵੇ</string>
+	<string name="details_badge_system">ਸਿਸਟਮ</string>
+	<string name="details_badge_debug">ਡੀਬੱਗ</string>
+	<string name="details_action_launch">ਖੋਲ੍ਹੋ</string>
+	<string name="details_action_uninstall">ਅਣਇੰਸਟਾਲ ਕਰੋ</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">ਹੋਰ ਜਾਣਕਾਰੀ</string>
+	<string name="details_action_find_in_store">ਸਟੋਰ ਵਿੱਚ ਲੱਭੋ</string>
+	<string name="details_properties_header">ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
+	<string name="details_version_code">ਵਰਜਨ ਕੋਡ</string>
+	<string name="details_sdk_value">ਘੱਟੋ-ਘੱਟ: %1$d, ਟੀਚਾ: %2$d</string>
+	<string name="details_time">ਸਮਾਂ</string>
+	<string name="details_time_value">ਇੰਸਟਾਲ: %1$s\nਅੱਪਡੇਟ: %2$s</string>
+	<string name="details_installer">ਇੰਸਟਾਲਰ ਪੈਕੇਜ</string>
+	<string name="details_installer_not_set">ਸੈੱਟ ਨਹੀਂ</string>
+	<string name="details_more_info_header">ਹੋਰ ਜਾਣਕਾਰੀ</string>
+	<string name="details_section_metadata">ਮੈਟਾਡਾਟਾ (%d)</string>
+	<string name="details_section_permissions">ਇਜਾਜ਼ਤਾਂ (%d)</string>
+	<string name="details_section_activities">ਸਰਗਰਮੀਆਂ (%d)</string>
+	<string name="details_section_services">ਸੇਵਾਵਾਂ (%d)</string>
+	<string name="details_section_providers">ਪ੍ਰਦਾਤਾ (%d)</string>
+	<string name="details_section_receivers">ਪ੍ਰਾਪਤਕਰਤਾ (%d)</string>
+	<string name="details_section_other_properties">ਹੋਰ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ਫ਼ਾਈਲਾਂ</string>
+	<string name="apk_files_share_zip">ਸਭ ਨੂੰ ZIP ਵਜੋਂ ਸਾਂਝਾ ਕਰੋ</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">ਥੀਮ</string>
+	<string name="theme_system">ਸਿਸਟਮ ਪੂਰਵ-ਨਿਰਧਾਰਤ</string>
+	<string name="theme_light">ਹਲਕਾ</string>
+	<string name="theme_dark">ਗੂੜ੍ਹਾ</string>
+	<string name="about_menu">ਬਾਰੇ</string>
+	<string name="about_title">ਐਪ ਬਾਰੇ</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਕਾਪੀ ਕੀਤਾ</string>
+	<string name="error_start_failed">ਖੋਲ੍ਹਣ ਵਿੱਚ ਗੜਬੜ: %s</string>
+
+</resources>

@@ -83,10 +83,10 @@ fun ApkFilesContent(
 		containerColor = MaterialTheme.colorScheme.background,
 		topBar = {
 			TopAppBar(
-				title = { Text(stringResource(R.string.apk_list)) },
+				title = { Text(stringResource(R.string.apk_files_title)) },
 				navigationIcon = {
 					IconButton(onClick = onBack) {
-						Icon(painterResource(R.drawable.ic_arrow_back_white_24dp), stringResource(R.string.back))
+						Icon(painterResource(R.drawable.ic_arrow_back_white_24dp), stringResource(R.string.common_back))
 					}
 				},
 				actions = {
@@ -95,7 +95,7 @@ fun ApkFilesContent(
 							CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
 						}
 						state.files.isNotEmpty() -> IconButton(onClick = onCreateArchive) {
-							Icon(painterResource(R.drawable.archive_arrow_down), stringResource(R.string.share_as_zip))
+							Icon(painterResource(R.drawable.archive_arrow_down), stringResource(R.string.apk_files_share_zip))
 						}
 					}
 				},

@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">Загрузка…</string>
-    <string name="clear">ясно</string>
-    <string name="search">Поиск</string>
-    <string name="about">Около</string>
-    <string name="app_details">Детали приложения</string>
-    <string name="apk_list">APK файлы</string>
-    <string name="copied_to_clipboard">Скопировано в буфер обмена</string>
-    <string name="back">назад</string>
-    <string name="share">Поделиться</string>
-    <string name="share_as_zip">Поделиться всем как ZIP</string>
-    <string name="copy">копия</string>
-    <string name="app_system_details">Сведения о системе</string>
-    <string name="launch">запуск</string>
-    <string name="properties">свойства</string>
-    <string name="version_code">Код версии</string>
-    <string name="signature">Подпись</string>
-    <string name="time">Время</string>
-    <string name="installer_package">Пакет установщика</string>
-    <string name="more_info">Больше информации</string>
-    <string name="not_set">Не установлено</string>
-    <string name="app_type_system">система</string>
-    <string name="app_type_debug">отлаживать</string>
-    <string name="about_app">О приложении</string>
-    <string name="details_metadata">Метаданные (%d)</string>
-    <string name="details_services">Услуги (%d)</string>
-    <string name="details_directories">Справочники (%d)</string>
-    <string name="details_permissions">Разрешения (%d)</string>
-    <string name="details_shared_libraries">Общие библиотеки (%d)</string>
-    <string name="details_native_libraries">Собственные библиотеки (%d)</string>
-    <string name="details_time">Установка: %1$s\nОбновить: %2$s</string>
-    <string name="details_sdk">Мин: %1$d, цель: %2$d</string>
-    <string name="details_other_properties">Другие свойства</string>
-    <string name="data_directory">Каталог данных</string>
-    <string name="apk_directory">Каталог APK</string>
-    <string name="native_lib_directory">Каталог родной библиотеки</string>
-    <string name="protected_data_directory">Защищенный каталог данных</string>
-    <string name="app_run_error">Ошибка запуска: %s</string>
-    <string name="find_in_market">Найти на Маркете</string>
-    <string name="show_all_apps">Все приложения</string>
-    <string name="sort">Сортировка</string>
-    <string name="sort_name">имя</string>
-    <string name="sort_date">Дата</string>
-    <string name="sort_package">Упаковка</string>
-    <string name="type">Тип</string>
-    <string name="type_all">Все</string>
-    <string name="type_system">Система</string>
-    <string name="type_user">Пользователь</string>
-    <string name="type_debug">Отладка</string>
-    <string name="installer">Установщик</string>
-    <string name="installer_all">Все</string>
-    <string name="installer_vending">Play Маркет</string>
-    <string name="installer_huawei">Галерея приложений</string>
-    <string name="installer_empty">Пусто</string>
-    <string name="no_results">Нет результатов</string>
-    <string name="search_apps">Поиск приложений</string>
-    <string name="filters_and_sort">Фильтры и сортировка</string>
-    <string name="applications">Приложения</string>
-    <string name="app_theme">Тема</string>
-    <string name="app_theme_auto">Система по умолчанию</string>
-    <string name="app_theme_light">Легкий</string>
-    <string name="app_theme_dark">Темный</string>
-    <string name="action_uninstall">Удалить</string>
+
+	<!-- Common -->
+	<string name="common_back">назад</string>
+	<string name="common_clear">ясно</string>
+	<string name="common_copy">копия</string>
+	<string name="common_loading">Загрузка…</string>
+	<string name="common_search">Поиск</string>
+	<string name="common_share">Поделиться</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Поиск приложений</string>
+	<string name="list_filters_header">Фильтры и сортировка</string>
+	<string name="list_apps_header">Приложения</string>
+	<string name="list_empty">Нет результатов</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Сортировка</string>
+	<string name="filter_sort_name">имя</string>
+	<string name="filter_sort_date">Дата</string>
+	<string name="filter_sort_package">Упаковка</string>
+	<string name="filter_type">Тип</string>
+	<string name="filter_type_all">Все</string>
+	<string name="filter_type_user">Пользователь</string>
+	<string name="filter_type_debug">Отладка</string>
+	<string name="filter_type_system">Система</string>
+	<string name="filter_installer">Установщик</string>
+	<string name="filter_installer_all">Все</string>
+	<string name="filter_installer_play_store">Play Маркет</string>
+	<string name="filter_installer_app_gallery">Галерея приложений</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Пусто</string>
+	<string name="filter_target_sdk">Целевой SDK</string>
+	<string name="filter_target_sdk_all">Все</string>
+
+	<!-- App details -->
+	<string name="details_title">Детали приложения</string>
+	<string name="details_badge_system">система</string>
+	<string name="details_badge_debug">отлаживать</string>
+	<string name="details_action_launch">запуск</string>
+	<string name="details_action_uninstall">Удалить</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Больше информации</string>
+	<string name="details_action_find_in_store">Найти на Маркете</string>
+	<string name="details_properties_header">свойства</string>
+	<string name="details_version_code">Код версии</string>
+	<string name="details_sdk_value">Мин: %1$d, цель: %2$d</string>
+	<string name="details_time">Время</string>
+	<string name="details_time_value">Установка: %1$s\nОбновить: %2$s</string>
+	<string name="details_installer">Пакет установщика</string>
+	<string name="details_installer_not_set">Не установлено</string>
+	<string name="details_more_info_header">Больше информации</string>
+	<string name="details_section_metadata">Метаданные (%d)</string>
+	<string name="details_section_permissions">Разрешения (%d)</string>
+	<string name="details_section_activities">Активности (%d)</string>
+	<string name="details_section_services">Услуги (%d)</string>
+	<string name="details_section_providers">Провайдеры (%d)</string>
+	<string name="details_section_receivers">Приёмники (%d)</string>
+	<string name="details_section_other_properties">Другие свойства</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK файлы</string>
+	<string name="apk_files_share_zip">Поделиться всем как ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Тема</string>
+	<string name="theme_system">Система по умолчанию</string>
+	<string name="theme_light">Легкий</string>
+	<string name="theme_dark">Темный</string>
+	<string name="about_menu">Около</string>
+	<string name="about_title">О приложении</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Скопировано в буфер обмена</string>
+	<string name="error_start_failed">Ошибка запуска: %s</string>
+
 </resources>

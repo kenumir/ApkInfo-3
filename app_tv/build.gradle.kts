@@ -13,6 +13,13 @@ val secrets = Properties().apply {
 	rootProject.file("secrets.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
 
+val translatedLocales: List<String> = rootProject.file("core/ui/src/main/res")
+	.listFiles { dir -> dir.name.startsWith("values-") && dir.resolve("strings.xml").exists() }
+	.orEmpty()
+	.map { it.name.removePrefix("values-") }
+	.plus(listOf("en", "in", "he"))
+	.sorted()
+
 android {
 	namespace = "com.wt.apkinfo.tv"
 	compileSdk {
@@ -82,10 +89,8 @@ android {
 		buildConfig = true
 	}
 	androidResources {
-		localeFilters += listOf(
-			"en", "ar", "bn", "cs", "de", "es", "fr", "hi", "hi-rIN", "hu", "in", "id", "it", "ja",
-			"kk", "pl", "pt", "pt-rBR", "ru", "sk", "tr", "uk", "zh-rCN"
-		)
+		// Every language translated in :core:ui (values-xx folders with strings.xml) + legacy aliases.
+		localeFilters += translatedLocales
 	}
 	lint {
 		disable += setOf("MissingTranslation", "NotificationPermission")

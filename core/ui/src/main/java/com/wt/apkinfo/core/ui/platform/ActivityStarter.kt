@@ -33,6 +33,6 @@ internal class ActivityStarter(
 	}
 
 	fun showError(e: Exception) {
-		Toast.makeText(context, context.getString(R.string.app_run_error, e.message), Toast.LENGTH_LONG).show()
+		Toast.makeText(context, context.getString(R.string.error_start_failed, e.message), Toast.LENGTH_LONG).show()
 	}
 }

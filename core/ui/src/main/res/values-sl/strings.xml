@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Nazaj</string>
+	<string name="common_clear">Počisti</string>
+	<string name="common_copy">Kopiraj</string>
+	<string name="common_loading">Nalaganje…</string>
+	<string name="common_search">Iskanje</string>
+	<string name="common_share">Deli</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Iskanje aplikacij</string>
+	<string name="list_filters_header">Filtri in razvrščanje</string>
+	<string name="list_apps_header">Aplikacije</string>
+	<string name="list_empty">Ni rezultatov</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Razvrsti</string>
+	<string name="filter_sort_name">Ime</string>
+	<string name="filter_sort_date">Datum</string>
+	<string name="filter_sort_package">Paket</string>
+	<string name="filter_type">Vrsta</string>
+	<string name="filter_type_all">Vse</string>
+	<string name="filter_type_user">Uporabniške</string>
+	<string name="filter_type_debug">Odpravljanje napak</string>
+	<string name="filter_type_system">Sistemske</string>
+	<string name="filter_installer">Namestitveni program</string>
+	<string name="filter_installer_all">Vsi</string>
+	<string name="filter_installer_play_store">Trgovina Play</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Brez</string>
+	<string name="filter_target_sdk">Ciljni SDK</string>
+	<string name="filter_target_sdk_all">Vsi</string>
+
+	<!-- App details -->
+	<string name="details_title">Podrobnosti aplikacije</string>
+	<string name="details_badge_system">Sistem</string>
+	<string name="details_badge_debug">Odpravljanje napak</string>
+	<string name="details_action_launch">Zaženi</string>
+	<string name="details_action_uninstall">Odstrani</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Več informacij</string>
+	<string name="details_action_find_in_store">Poišči v trgovini</string>
+	<string name="details_properties_header">Lastnosti</string>
+	<string name="details_version_code">Koda različice</string>
+	<string name="details_sdk_value">Min.: %1$d, Cilj: %2$d</string>
+	<string name="details_time">Čas</string>
+	<string name="details_time_value">Nameščeno: %1$s\nPosodobljeno: %2$s</string>
+	<string name="details_installer">Paket namestitvenega programa</string>
+	<string name="details_installer_not_set">Ni nastavljeno</string>
+	<string name="details_more_info_header">Več informacij</string>
+	<string name="details_section_metadata">Metapodatki (%d)</string>
+	<string name="details_section_permissions">Dovoljenja (%d)</string>
+	<string name="details_section_activities">Dejavnosti (%d)</string>
+	<string name="details_section_services">Storitve (%d)</string>
+	<string name="details_section_providers">Ponudniki (%d)</string>
+	<string name="details_section_receivers">Sprejemniki (%d)</string>
+	<string name="details_section_other_properties">Druge lastnosti</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Datoteke APK</string>
+	<string name="apk_files_share_zip">Deli vse kot ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Privzeto v sistemu</string>
+	<string name="theme_light">Svetla</string>
+	<string name="theme_dark">Temna</string>
+	<string name="about_menu">Vizitka</string>
+	<string name="about_title">O aplikaciji</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Kopirano v odložišče</string>
+	<string name="error_start_failed">Napaka pri zagonu: %s</string>
+
+</resources>

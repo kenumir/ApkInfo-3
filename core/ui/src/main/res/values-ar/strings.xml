@@ -1,59 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">جاري تحميل…</string>
-    <string name="clear">صافي</string>
-    <string name="search">بحث</string>
-    <string name="about">حول</string>
-    <string name="app_details">تفاصيل التطبيق</string>
-    <string name="apk_list">APK الملفات</string>
-    <string name="copied_to_clipboard">نسخ إلى الحافظة</string>
-    <string name="back">خلف</string>
-    <string name="share">يشارك</string>
-    <string name="share_as_zip">مشاركة جميع الملفات بصيغة ZIP</string>
-    <string name="copy">ينسخ</string>
-    <string name="app_system_details">تفاصيل النظام</string>
-    <string name="launch">يطلق</string>
-    <string name="properties">الخصائص</string>
-    <string name="version_code">كود الإصدار</string>
-    <string name="signature">التوقيع</string>
-    <string name="time">زمن</string>
-    <string name="installer_package">Installer Package</string>
-    <string name="more_info">مزيد من المعلومات</string>
-    <string name="not_set">غير مضبوط</string>
-    <string name="app_type_system">نظام</string>
-    <string name="app_type_debug">تصحيح</string>
-    <string name="about_app">حول التطبيق</string>
-    <string name="details_metadata">البيانات الوصفية (%d)</string>
-    <string name="details_services">خدمات (%d)</string>
-    <string name="details_directories">الدلائل (%d)</string>
-    <string name="details_permissions">أذونات (%d)</string>
-    <string name="details_shared_libraries">Shared Libraries (%d)</string>
-    <string name="details_native_libraries">Native Libraries (%d)</string>
-    <string name="details_time">Install: %1$s\nUpdate: %2$s</string>
-    <string name="details_sdk">Min: %1$d, Target: %2$d</string>
-    <string name="details_other_properties">خصائص أخرى</string>
-    <string name="data_directory">دليل البيانات</string>
-    <string name="apk_directory">APK الدليل</string>
-    <string name="native_lib_directory">Native library directory</string>
-    <string name="protected_data_directory">Protected data directory</string>
-    <string name="app_run_error">خطأ في التشغيل: %s</string>
-    <string name="find_in_market">البحث في السوق</string>
-    <string name="show_all_apps">عرض كل التطبيقات</string>
-    <string name="sort">امر ترتيب</string>
-    <string name="sort_name">اسم</string>
-    <string name="sort_date">تاريخ</string>
-    <string name="sort_package">صفقة</string>
-    <string name="type">النوع</string>
-    <string name="type_all">الكل</string>
-    <string name="type_system">النظام</string>
-    <string name="type_user">مستخدم</string>
-    <string name="type_debug">تصحيح الأخطاء</string>
-    <string name="installer">المثبت</string>
-    <string name="installer_all">الكل</string>
-    <string name="installer_vending">متجر Play</string>
-    <string name="installer_huawei">معرض التطبيقات</string>
-    <string name="installer_empty">فارغ</string>
-    <string name="no_results">لا توجد نتائج</string>
-    <string name="search_apps">البحث في التطبيقات</string>
-    <string name="filters_and_sort">عوامل التصفية والفرز</string>
-    <string name="applications">التطبيقات</string>
+
+	<!-- Common -->
+	<string name="common_back">خلف</string>
+	<string name="common_clear">صافي</string>
+	<string name="common_copy">ينسخ</string>
+	<string name="common_loading">جاري تحميل…</string>
+	<string name="common_search">بحث</string>
+	<string name="common_share">يشارك</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">البحث في التطبيقات</string>
+	<string name="list_filters_header">عوامل التصفية والفرز</string>
+	<string name="list_apps_header">التطبيقات</string>
+	<string name="list_empty">لا توجد نتائج</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">امر ترتيب</string>
+	<string name="filter_sort_name">اسم</string>
+	<string name="filter_sort_date">تاريخ</string>
+	<string name="filter_sort_package">صفقة</string>
+	<string name="filter_type">النوع</string>
+	<string name="filter_type_all">الكل</string>
+	<string name="filter_type_user">مستخدم</string>
+	<string name="filter_type_debug">تصحيح الأخطاء</string>
+	<string name="filter_type_system">النظام</string>
+	<string name="filter_installer">المثبت</string>
+	<string name="filter_installer_all">الكل</string>
+	<string name="filter_installer_play_store">متجر Play</string>
+	<string name="filter_installer_app_gallery">معرض التطبيقات</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">فارغ</string>
+	<string name="filter_target_sdk">SDK المستهدف</string>
+	<string name="filter_target_sdk_all">الكل</string>
+
+	<!-- App details -->
+	<string name="details_title">تفاصيل التطبيق</string>
+	<string name="details_badge_system">نظام</string>
+	<string name="details_badge_debug">تصحيح</string>
+	<string name="details_action_launch">يطلق</string>
+	<string name="details_action_uninstall">إلغاء التثبيت</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">مزيد من المعلومات</string>
+	<string name="details_action_find_in_store">البحث في السوق</string>
+	<string name="details_properties_header">الخصائص</string>
+	<string name="details_version_code">كود الإصدار</string>
+	<string name="details_sdk_value">الحد الأدنى: %1$d، المستهدف: %2$d</string>
+	<string name="details_time">زمن</string>
+	<string name="details_time_value">التثبيت: %1$s\nالتحديث: %2$s</string>
+	<string name="details_installer">حزمة المثبِّت</string>
+	<string name="details_installer_not_set">غير مضبوط</string>
+	<string name="details_more_info_header">مزيد من المعلومات</string>
+	<string name="details_section_metadata">البيانات الوصفية (%d)</string>
+	<string name="details_section_permissions">أذونات (%d)</string>
+	<string name="details_section_activities">الأنشطة (%d)</string>
+	<string name="details_section_services">خدمات (%d)</string>
+	<string name="details_section_providers">موفرو المحتوى (%d)</string>
+	<string name="details_section_receivers">مستقبلات البث (%d)</string>
+	<string name="details_section_other_properties">خصائص أخرى</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK الملفات</string>
+	<string name="apk_files_share_zip">مشاركة جميع الملفات بصيغة ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">المظهر</string>
+	<string name="theme_system">الإعداد الافتراضي للنظام</string>
+	<string name="theme_light">فاتح</string>
+	<string name="theme_dark">داكن</string>
+	<string name="about_menu">حول</string>
+	<string name="about_title">حول التطبيق</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">نسخ إلى الحافظة</string>
+	<string name="error_start_failed">خطأ في التشغيل: %s</string>
+
 </resources>

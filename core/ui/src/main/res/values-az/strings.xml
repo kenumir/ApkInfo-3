@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Geri</string>
+	<string name="common_clear">Təmizlə</string>
+	<string name="common_copy">Kopyala</string>
+	<string name="common_loading">Yüklənir…</string>
+	<string name="common_search">Axtar</string>
+	<string name="common_share">Paylaş</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Tətbiqləri axtar</string>
+	<string name="list_filters_header">Filtrlər və sıralama</string>
+	<string name="list_apps_header">Tətbiqlər</string>
+	<string name="list_empty">Nəticə yoxdur</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sırala</string>
+	<string name="filter_sort_name">Ad</string>
+	<string name="filter_sort_date">Tarix</string>
+	<string name="filter_sort_package">Paket</string>
+	<string name="filter_type">Növ</string>
+	<string name="filter_type_all">Hamısı</string>
+	<string name="filter_type_user">İstifadəçi</string>
+	<string name="filter_type_debug">Sazlama</string>
+	<string name="filter_type_system">Sistem</string>
+	<string name="filter_installer">Quraşdırıcı</string>
+	<string name="filter_installer_all">Hamısı</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Yoxdur</string>
+	<string name="filter_target_sdk">Hədəf SDK</string>
+	<string name="filter_target_sdk_all">Hamısı</string>
+
+	<!-- App details -->
+	<string name="details_title">Tətbiq detalları</string>
+	<string name="details_badge_system">Sistem</string>
+	<string name="details_badge_debug">Sazlama</string>
+	<string name="details_action_launch">Başlat</string>
+	<string name="details_action_uninstall">Sil</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Ətraflı</string>
+	<string name="details_action_find_in_store">Mağazada tap</string>
+	<string name="details_properties_header">Xüsusiyyətlər</string>
+	<string name="details_version_code">Versiya kodu</string>
+	<string name="details_sdk_value">Min: %1$d, Hədəf: %2$d</string>
+	<string name="details_time">Vaxt</string>
+	<string name="details_time_value">Quraşdırılıb: %1$s\nYenilənib: %2$s</string>
+	<string name="details_installer">Quraşdırıcı paketi</string>
+	<string name="details_installer_not_set">Təyin edilməyib</string>
+	<string name="details_more_info_header">Ətraflı</string>
+	<string name="details_section_metadata">Metaməlumat (%d)</string>
+	<string name="details_section_permissions">İcazələr (%d)</string>
+	<string name="details_section_activities">Fəaliyyətlər (%d)</string>
+	<string name="details_section_services">Xidmətlər (%d)</string>
+	<string name="details_section_providers">Provayderlər (%d)</string>
+	<string name="details_section_receivers">Qəbuledicilər (%d)</string>
+	<string name="details_section_other_properties">Digər xüsusiyyətlər</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK faylları</string>
+	<string name="apk_files_share_zip">Hamısını ZIP kimi paylaş</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Mövzu</string>
+	<string name="theme_system">Sistem defoltu</string>
+	<string name="theme_light">İşıqlı</string>
+	<string name="theme_dark">Qaranlıq</string>
+	<string name="about_menu">Haqqında</string>
+	<string name="about_title">Tətbiq haqqında</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Mübadilə buferinə kopyalandı</string>
+	<string name="error_start_failed">Başlatma xətası: %s</string>
+
+</resources>

@@ -1,59 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">载入中…</string>
-    <string name="clear">明确</string>
-    <string name="search">搜索</string>
-    <string name="about">关于</string>
-    <string name="app_details">应用详情</string>
-    <string name="apk_list">APK文件</string>
-    <string name="copied_to_clipboard">复制到剪贴板</string>
-    <string name="back">背部</string>
-    <string name="share">分享</string>
-    <string name="share_as_zip">以 ZIP 格式全部分享</string>
-    <string name="copy">复制</string>
-    <string name="app_system_details">系统详情</string>
-    <string name="launch">发射</string>
-    <string name="properties">物产</string>
-    <string name="version_code">版本码</string>
-    <string name="signature">签名</string>
-    <string name="time">时间</string>
-    <string name="installer_package">安装程序包</string>
-    <string name="more_info">更多信息</string>
-    <string name="not_set">没有设置</string>
-    <string name="app_type_system">系统</string>
-    <string name="app_type_debug">除错</string>
-    <string name="about_app">关于应用</string>
-    <string name="details_metadata">元数据（%d）</string>
-    <string name="details_services">服务（%d）</string>
-    <string name="details_directories">目录（%d）</string>
-    <string name="details_permissions">权限（%d）</string>
-    <string name="details_shared_libraries">共享库（%d）</string>
-    <string name="details_native_libraries">本地库（%d）</string>
-    <string name="details_time">安装：%1$s\n更新：%2$s</string>
-    <string name="details_sdk">最低：%1$d, 目标：%2$d</string>
-    <string name="details_other_properties">其他性质</string>
-    <string name="data_directory">资料目录</string>
-    <string name="apk_directory">APK目录</string>
-    <string name="native_lib_directory">本机库目录</string>
-    <string name="protected_data_directory">受保护的数据目录</string>
-    <string name="app_run_error">运行错误: %s</string>
-    <string name="find_in_market">在市场中寻找</string>
-    <string name="show_all_apps">所有应用</string>
-    <string name="sort">排序</string>
-    <string name="sort_name">姓名</string>
-    <string name="sort_date">日期</string>
-    <string name="sort_package">包裹</string>
-    <string name="type">类型</string>
-    <string name="type_all">全部</string>
-    <string name="type_system">系统</string>
-    <string name="type_user">用户</string>
-    <string name="type_debug">调试</string>
-    <string name="installer">安装程序</string>
-    <string name="installer_all">全部</string>
-    <string name="installer_vending">Play 商店</string>
-    <string name="installer_huawei">应用程序库</string>
-    <string name="installer_empty">空</string>
-    <string name="no_results">没有结果</string>
-    <string name="search_apps">搜索应用程序</string>
-    <string name="filters_and_sort">过滤和排序</string>
-    <string name="applications">应用程序</string>
+
+	<!-- Common -->
+	<string name="common_back">背部</string>
+	<string name="common_clear">明确</string>
+	<string name="common_copy">复制</string>
+	<string name="common_loading">载入中…</string>
+	<string name="common_search">搜索</string>
+	<string name="common_share">分享</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">搜索应用程序</string>
+	<string name="list_filters_header">过滤和排序</string>
+	<string name="list_apps_header">应用程序</string>
+	<string name="list_empty">没有结果</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">排序</string>
+	<string name="filter_sort_name">姓名</string>
+	<string name="filter_sort_date">日期</string>
+	<string name="filter_sort_package">包裹</string>
+	<string name="filter_type">类型</string>
+	<string name="filter_type_all">全部</string>
+	<string name="filter_type_user">用户</string>
+	<string name="filter_type_debug">调试</string>
+	<string name="filter_type_system">系统</string>
+	<string name="filter_installer">安装程序</string>
+	<string name="filter_installer_all">全部</string>
+	<string name="filter_installer_play_store">Play 商店</string>
+	<string name="filter_installer_app_gallery">应用程序库</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">空</string>
+	<string name="filter_target_sdk">目标 SDK</string>
+	<string name="filter_target_sdk_all">全部</string>
+
+	<!-- App details -->
+	<string name="details_title">应用详情</string>
+	<string name="details_badge_system">系统</string>
+	<string name="details_badge_debug">除错</string>
+	<string name="details_action_launch">发射</string>
+	<string name="details_action_uninstall">卸载</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">更多信息</string>
+	<string name="details_action_find_in_store">在市场中寻找</string>
+	<string name="details_properties_header">物产</string>
+	<string name="details_version_code">版本码</string>
+	<string name="details_sdk_value">最低：%1$d, 目标：%2$d</string>
+	<string name="details_time">时间</string>
+	<string name="details_time_value">安装：%1$s\n更新：%2$s</string>
+	<string name="details_installer">安装程序包</string>
+	<string name="details_installer_not_set">没有设置</string>
+	<string name="details_more_info_header">更多信息</string>
+	<string name="details_section_metadata">元数据（%d）</string>
+	<string name="details_section_permissions">权限（%d）</string>
+	<string name="details_section_activities">活动 (%d)</string>
+	<string name="details_section_services">服务（%d）</string>
+	<string name="details_section_providers">内容提供器 (%d)</string>
+	<string name="details_section_receivers">广播接收器 (%d)</string>
+	<string name="details_section_other_properties">其他性质</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK文件</string>
+	<string name="apk_files_share_zip">以 ZIP 格式全部分享</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">主题</string>
+	<string name="theme_system">跟随系统</string>
+	<string name="theme_light">浅色</string>
+	<string name="theme_dark">深色</string>
+	<string name="about_menu">关于</string>
+	<string name="about_title">关于应用</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">复制到剪贴板</string>
+	<string name="error_start_failed">运行错误: %s</string>
+
 </resources>

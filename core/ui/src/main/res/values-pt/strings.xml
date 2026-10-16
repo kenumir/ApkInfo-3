@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">Carregando…</string>
-    <string name="clear">Claro</string>
-    <string name="search">Procurar</string>
-    <string name="about">Sobre</string>
-    <string name="app_details">Detalhes da aplicação</string>
-    <string name="apk_list">Arquivos APK</string>
-    <string name="copied_to_clipboard">Copiado para a área de transferência</string>
-    <string name="back">Costas</string>
-    <string name="share">Compartilhar</string>
-    <string name="share_as_zip">Compartilhar tudo como ZIP</string>
-    <string name="copy">cópia de</string>
-    <string name="app_system_details">Detalhes do sistema</string>
-    <string name="launch">Lançamento</string>
-    <string name="properties">Propriedades</string>
-    <string name="version_code">Código da versão</string>
-    <string name="signature">Assinatura</string>
-    <string name="time">Tempo</string>
-    <string name="installer_package">Pacote Instalador</string>
-    <string name="more_info">Mais informações</string>
-    <string name="not_set">Não configurado</string>
-    <string name="app_type_system">Sistema</string>
-    <string name="app_type_debug">Depurar</string>
-    <string name="about_app">Sobre o aplicativo</string>
-    <string name="details_metadata">Metadados (%d)</string>
-    <string name="details_services">Serviços (%d)</string>
-    <string name="details_directories">Diretórios (%d)</string>
-    <string name="details_permissions">Permissões (%d)</string>
-    <string name="details_shared_libraries">Bibliotecas compartilhadas (%d)</string>
-    <string name="details_native_libraries">Bibliotecas nativas (%d)</string>
-    <string name="details_time">Instalação: %1$s\nAtualização: %2$s</string>
-    <string name="details_sdk">Mín: %1$d, Meta: %2$d</string>
-    <string name="details_other_properties">Outras propriedades</string>
-    <string name="data_directory">Diretório de dados</string>
-    <string name="apk_directory">Diretório APK</string>
-    <string name="native_lib_directory">Diretório de biblioteca nativa</string>
-    <string name="protected_data_directory">Diretório de dados protegido</string>
-    <string name="app_run_error">Erro de execução: %s</string>
-    <string name="find_in_market">Encontrar no mercado</string>
-    <string name="show_all_apps">Todos os aplicativos</string>
-    <string name="sort">Ordenação</string>
-    <string name="sort_name">Nome</string>
-    <string name="sort_date">Data</string>
-    <string name="sort_package">Pacote</string>
-    <string name="type">Tipo</string>
-    <string name="type_all">Todos</string>
-    <string name="type_system">Sistema</string>
-    <string name="type_user">Usuário</string>
-    <string name="type_debug">Depurar</string>
-    <string name="installer">Instalador</string>
-    <string name="installer_all">Todos</string>
-    <string name="installer_vending">Play Store</string>
-    <string name="installer_huawei">Galeria de aplicativos</string>
-    <string name="installer_empty">Vazio</string>
-    <string name="no_results">Nenhum resultado</string>
-    <string name="search_apps">Pesquisar aplicativos</string>
-    <string name="filters_and_sort">Filtros e classificação</string>
-    <string name="applications">Aplicativos</string>
-    <string name="app_theme">Tema</string>
-    <string name="app_theme_auto">Padrão do sistema</string>
-    <string name="app_theme_light">Luz</string>
-    <string name="app_theme_dark">Escuro</string>
-    <string name="action_uninstall">Desinstalar</string>
+
+	<!-- Common -->
+	<string name="common_back">Costas</string>
+	<string name="common_clear">Claro</string>
+	<string name="common_copy">cópia de</string>
+	<string name="common_loading">Carregando…</string>
+	<string name="common_search">Procurar</string>
+	<string name="common_share">Compartilhar</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Pesquisar aplicativos</string>
+	<string name="list_filters_header">Filtros e classificação</string>
+	<string name="list_apps_header">Aplicativos</string>
+	<string name="list_empty">Nenhum resultado</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Ordenação</string>
+	<string name="filter_sort_name">Nome</string>
+	<string name="filter_sort_date">Data</string>
+	<string name="filter_sort_package">Pacote</string>
+	<string name="filter_type">Tipo</string>
+	<string name="filter_type_all">Todos</string>
+	<string name="filter_type_user">Usuário</string>
+	<string name="filter_type_debug">Depurar</string>
+	<string name="filter_type_system">Sistema</string>
+	<string name="filter_installer">Instalador</string>
+	<string name="filter_installer_all">Todos</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">Galeria de aplicativos</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Vazio</string>
+	<string name="filter_target_sdk">SDK de destino</string>
+	<string name="filter_target_sdk_all">Todos</string>
+
+	<!-- App details -->
+	<string name="details_title">Detalhes da aplicação</string>
+	<string name="details_badge_system">Sistema</string>
+	<string name="details_badge_debug">Depurar</string>
+	<string name="details_action_launch">Lançamento</string>
+	<string name="details_action_uninstall">Desinstalar</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Mais informações</string>
+	<string name="details_action_find_in_store">Encontrar no mercado</string>
+	<string name="details_properties_header">Propriedades</string>
+	<string name="details_version_code">Código da versão</string>
+	<string name="details_sdk_value">Mín: %1$d, Meta: %2$d</string>
+	<string name="details_time">Tempo</string>
+	<string name="details_time_value">Instalação: %1$s\nAtualização: %2$s</string>
+	<string name="details_installer">Pacote Instalador</string>
+	<string name="details_installer_not_set">Não configurado</string>
+	<string name="details_more_info_header">Mais informações</string>
+	<string name="details_section_metadata">Metadados (%d)</string>
+	<string name="details_section_permissions">Permissões (%d)</string>
+	<string name="details_section_activities">Atividades (%d)</string>
+	<string name="details_section_services">Serviços (%d)</string>
+	<string name="details_section_providers">Fornecedores (%d)</string>
+	<string name="details_section_receivers">Recetores (%d)</string>
+	<string name="details_section_other_properties">Outras propriedades</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Arquivos APK</string>
+	<string name="apk_files_share_zip">Compartilhar tudo como ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Padrão do sistema</string>
+	<string name="theme_light">Luz</string>
+	<string name="theme_dark">Escuro</string>
+	<string name="about_menu">Sobre</string>
+	<string name="about_title">Sobre o aplicativo</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Copiado para a área de transferência</string>
+	<string name="error_start_failed">Erro de execução: %s</string>
+
 </resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">뒤로</string>
+	<string name="common_clear">지우기</string>
+	<string name="common_copy">복사</string>
+	<string name="common_loading">로드 중…</string>
+	<string name="common_search">검색</string>
+	<string name="common_share">공유</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">앱 검색</string>
+	<string name="list_filters_header">필터 및 정렬</string>
+	<string name="list_apps_header">애플리케이션</string>
+	<string name="list_empty">결과 없음</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">정렬</string>
+	<string name="filter_sort_name">이름</string>
+	<string name="filter_sort_date">날짜</string>
+	<string name="filter_sort_package">패키지</string>
+	<string name="filter_type">유형</string>
+	<string name="filter_type_all">전체</string>
+	<string name="filter_type_user">사용자</string>
+	<string name="filter_type_debug">디버그</string>
+	<string name="filter_type_system">시스템</string>
+	<string name="filter_installer">설치 프로그램</string>
+	<string name="filter_installer_all">전체</string>
+	<string name="filter_installer_play_store">Play 스토어</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">없음</string>
+	<string name="filter_target_sdk">대상 SDK</string>
+	<string name="filter_target_sdk_all">전체</string>
+
+	<!-- App details -->
+	<string name="details_title">앱 세부정보</string>
+	<string name="details_badge_system">시스템</string>
+	<string name="details_badge_debug">디버그</string>
+	<string name="details_action_launch">실행</string>
+	<string name="details_action_uninstall">제거</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">추가 정보</string>
+	<string name="details_action_find_in_store">스토어에서 찾기</string>
+	<string name="details_properties_header">속성</string>
+	<string name="details_version_code">버전 코드</string>
+	<string name="details_sdk_value">최소: %1$d, 대상: %2$d</string>
+	<string name="details_time">시간</string>
+	<string name="details_time_value">설치: %1$s\n업데이트: %2$s</string>
+	<string name="details_installer">설치 프로그램 패키지</string>
+	<string name="details_installer_not_set">설정 안 됨</string>
+	<string name="details_more_info_header">추가 정보</string>
+	<string name="details_section_metadata">메타데이터(%d)</string>
+	<string name="details_section_permissions">권한(%d)</string>
+	<string name="details_section_activities">액티비티(%d)</string>
+	<string name="details_section_services">서비스(%d)</string>
+	<string name="details_section_providers">프로바이더(%d)</string>
+	<string name="details_section_receivers">리시버(%d)</string>
+	<string name="details_section_other_properties">기타 속성</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK 파일</string>
+	<string name="apk_files_share_zip">모두 ZIP으로 공유</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">테마</string>
+	<string name="theme_system">시스템 기본값</string>
+	<string name="theme_light">라이트</string>
+	<string name="theme_dark">다크</string>
+	<string name="about_menu">정보</string>
+	<string name="about_title">앱 정보</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">클립보드에 복사됨</string>
+	<string name="error_start_failed">실행 오류: %s</string>
+
+</resources>

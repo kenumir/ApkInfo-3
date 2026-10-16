@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">Завантаження…</string>
-    <string name="clear">Ясно</string>
-    <string name="search">Пошук</string>
-    <string name="about">Про</string>
-    <string name="app_details">Деталі додатків</string>
-    <string name="apk_list">APK файли</string>
-    <string name="copied_to_clipboard">Скопійовано у буфер обміну</string>
-    <string name="back">Назад</string>
-    <string name="share">Поділитися</string>
-    <string name="share_as_zip">Поділитися всім як ZIP</string>
-    <string name="copy">Скопіювати</string>
-    <string name="app_system_details">Деталі системи</string>
-    <string name="launch">Запуск</string>
-    <string name="properties">Властивості</string>
-    <string name="version_code">Код версії</string>
-    <string name="signature">Підпис</string>
-    <string name="time">Час</string>
-    <string name="installer_package">Пакет встановлення</string>
-    <string name="more_info">Більше інформації</string>
-    <string name="not_set">Не встановлено</string>
-    <string name="app_type_system">Система</string>
-    <string name="app_type_debug">Відлагоджувати</string>
-    <string name="about_app">Про додаток</string>
-    <string name="details_metadata">Метадані (%d)</string>
-    <string name="details_services">Послуги (%d)</string>
-    <string name="details_directories">Каталоги (%d)</string>
-    <string name="details_permissions">Дозволи (%d)</string>
-    <string name="details_shared_libraries">Спільні бібліотеки (%d)</string>
-    <string name="details_native_libraries">Рідні бібліотеки (%d)</string>
-    <string name="details_time">Встановити: %1$s\nОновлення: %2$s</string>
-    <string name="details_sdk">Мінімум: %1$d, ціль: %2$d</string>
-    <string name="details_other_properties">Інші властивості</string>
-    <string name="data_directory">Каталог даних</string>
-    <string name="apk_directory">Каталог APK</string>
-    <string name="native_lib_directory">Довідник рідної бібліотеки</string>
-    <string name="protected_data_directory">Захищений каталог даних</string>
-    <string name="find_in_market">Знайти на ринку</string>
-    <string name="app_run_error">Помилка запуску: %s</string>
-    <string name="show_all_apps">Усі програми</string>
-    <string name="sort">Сортування</string>
-    <string name="sort_name">назва</string>
-    <string name="sort_date">Дата</string>
-    <string name="sort_package">Пакет</string>
-    <string name="type">Тип</string>
-    <string name="type_all">Усі</string>
-    <string name="type_system">Система</string>
-    <string name="type_user">Користувач</string>
-    <string name="type_debug">Налагодження</string>
-    <string name="installer">Інсталятор</string>
-    <string name="installer_all">Усі</string>
-    <string name="installer_vending">Play Маркет</string>
-    <string name="installer_huawei">Галерея програм</string>
-    <string name="installer_empty">Порожній</string>
-    <string name="no_results">Немає результатів</string>
-    <string name="search_apps">Пошук у додатках</string>
-    <string name="filters_and_sort">Фільтри та сортування</string>
-    <string name="applications">Програми</string>
-    <string name="app_theme">Тема</string>
-    <string name="app_theme_auto">Система за умовчанням</string>
-    <string name="app_theme_light">Світло</string>
-    <string name="app_theme_dark">Темний</string>
-    <string name="action_uninstall">Видалити</string>
+
+	<!-- Common -->
+	<string name="common_back">Назад</string>
+	<string name="common_clear">Ясно</string>
+	<string name="common_copy">Скопіювати</string>
+	<string name="common_loading">Завантаження…</string>
+	<string name="common_search">Пошук</string>
+	<string name="common_share">Поділитися</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Пошук у додатках</string>
+	<string name="list_filters_header">Фільтри та сортування</string>
+	<string name="list_apps_header">Програми</string>
+	<string name="list_empty">Немає результатів</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Сортування</string>
+	<string name="filter_sort_name">назва</string>
+	<string name="filter_sort_date">Дата</string>
+	<string name="filter_sort_package">Пакет</string>
+	<string name="filter_type">Тип</string>
+	<string name="filter_type_all">Усі</string>
+	<string name="filter_type_user">Користувач</string>
+	<string name="filter_type_debug">Налагодження</string>
+	<string name="filter_type_system">Система</string>
+	<string name="filter_installer">Інсталятор</string>
+	<string name="filter_installer_all">Усі</string>
+	<string name="filter_installer_play_store">Play Маркет</string>
+	<string name="filter_installer_app_gallery">Галерея програм</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Порожній</string>
+	<string name="filter_target_sdk">Цільовий SDK</string>
+	<string name="filter_target_sdk_all">Усі</string>
+
+	<!-- App details -->
+	<string name="details_title">Деталі додатків</string>
+	<string name="details_badge_system">Система</string>
+	<string name="details_badge_debug">Відлагоджувати</string>
+	<string name="details_action_launch">Запуск</string>
+	<string name="details_action_uninstall">Видалити</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Більше інформації</string>
+	<string name="details_action_find_in_store">Знайти на ринку</string>
+	<string name="details_properties_header">Властивості</string>
+	<string name="details_version_code">Код версії</string>
+	<string name="details_sdk_value">Мінімум: %1$d, ціль: %2$d</string>
+	<string name="details_time">Час</string>
+	<string name="details_time_value">Встановити: %1$s\nОновлення: %2$s</string>
+	<string name="details_installer">Пакет встановлення</string>
+	<string name="details_installer_not_set">Не встановлено</string>
+	<string name="details_more_info_header">Більше інформації</string>
+	<string name="details_section_metadata">Метадані (%d)</string>
+	<string name="details_section_permissions">Дозволи (%d)</string>
+	<string name="details_section_activities">Активності (%d)</string>
+	<string name="details_section_services">Послуги (%d)</string>
+	<string name="details_section_providers">Провайдери (%d)</string>
+	<string name="details_section_receivers">Приймачі (%d)</string>
+	<string name="details_section_other_properties">Інші властивості</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK файли</string>
+	<string name="apk_files_share_zip">Поділитися всім як ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Тема</string>
+	<string name="theme_system">Система за умовчанням</string>
+	<string name="theme_light">Світло</string>
+	<string name="theme_dark">Темний</string>
+	<string name="about_menu">Про</string>
+	<string name="about_title">Про додаток</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Скопійовано у буфер обміну</string>
+	<string name="error_start_failed">Помилка запуску: %s</string>
+
 </resources>

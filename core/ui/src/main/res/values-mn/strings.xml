@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Буцах</string>
+	<string name="common_clear">Цэвэрлэх</string>
+	<string name="common_copy">Хуулах</string>
+	<string name="common_loading">Ачаалж байна…</string>
+	<string name="common_search">Хайх</string>
+	<string name="common_share">Хуваалцах</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Апп хайх</string>
+	<string name="list_filters_header">Шүүлтүүр ба эрэмбэлэлт</string>
+	<string name="list_apps_header">Аппликейшнүүд</string>
+	<string name="list_empty">Үр дүн алга</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Эрэмбэлэх</string>
+	<string name="filter_sort_name">Нэр</string>
+	<string name="filter_sort_date">Огноо</string>
+	<string name="filter_sort_package">Багц</string>
+	<string name="filter_type">Төрөл</string>
+	<string name="filter_type_all">Бүгд</string>
+	<string name="filter_type_user">Хэрэглэгч</string>
+	<string name="filter_type_debug">Debug</string>
+	<string name="filter_type_system">Систем</string>
+	<string name="filter_installer">Суулгагч</string>
+	<string name="filter_installer_all">Бүгд</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Байхгүй</string>
+	<string name="filter_target_sdk">Зорилтот SDK</string>
+	<string name="filter_target_sdk_all">Бүгд</string>
+
+	<!-- App details -->
+	<string name="details_title">Аппын дэлгэрэнгүй</string>
+	<string name="details_badge_system">Систем</string>
+	<string name="details_badge_debug">Debug</string>
+	<string name="details_action_launch">Нээх</string>
+	<string name="details_action_uninstall">Устгах</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Дэлгэрэнгүй</string>
+	<string name="details_action_find_in_store">Дэлгүүрээс хайх</string>
+	<string name="details_properties_header">Шинж чанар</string>
+	<string name="details_version_code">Хувилбарын код</string>
+	<string name="details_sdk_value">Доод: %1$d, Зорилтот: %2$d</string>
+	<string name="details_time">Хугацаа</string>
+	<string name="details_time_value">Суулгасан: %1$s\nШинэчилсэн: %2$s</string>
+	<string name="details_installer">Суулгагч багц</string>
+	<string name="details_installer_not_set">Тохируулаагүй</string>
+	<string name="details_more_info_header">Дэлгэрэнгүй</string>
+	<string name="details_section_metadata">Мета өгөгдөл (%d)</string>
+	<string name="details_section_permissions">Зөвшөөрөл (%d)</string>
+	<string name="details_section_activities">Activity (%d)</string>
+	<string name="details_section_services">Үйлчилгээ (%d)</string>
+	<string name="details_section_providers">Provider (%d)</string>
+	<string name="details_section_receivers">Receiver (%d)</string>
+	<string name="details_section_other_properties">Бусад шинж чанар</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK файлууд</string>
+	<string name="apk_files_share_zip">Бүгдийг ZIP-ээр хуваалцах</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Загвар</string>
+	<string name="theme_system">Системийн өгөгдмөл</string>
+	<string name="theme_light">Цайвар</string>
+	<string name="theme_dark">Бараан</string>
+	<string name="about_menu">Тухай</string>
+	<string name="about_title">Аппын тухай</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Түр санах ойд хуулсан</string>
+	<string name="error_start_failed">Нээх алдаа: %s</string>
+
+</resources>

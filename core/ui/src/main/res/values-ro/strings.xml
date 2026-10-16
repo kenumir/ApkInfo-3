@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Înapoi</string>
+	<string name="common_clear">Șterge</string>
+	<string name="common_copy">Copiază</string>
+	<string name="common_loading">Se încarcă…</string>
+	<string name="common_search">Caută</string>
+	<string name="common_share">Distribuie</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Caută aplicații</string>
+	<string name="list_filters_header">Filtre și sortare</string>
+	<string name="list_apps_header">Aplicații</string>
+	<string name="list_empty">Niciun rezultat</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sortare</string>
+	<string name="filter_sort_name">Nume</string>
+	<string name="filter_sort_date">Dată</string>
+	<string name="filter_sort_package">Pachet</string>
+	<string name="filter_type">Tip</string>
+	<string name="filter_type_all">Toate</string>
+	<string name="filter_type_user">Utilizator</string>
+	<string name="filter_type_debug">Depanare</string>
+	<string name="filter_type_system">Sistem</string>
+	<string name="filter_installer">Program de instalare</string>
+	<string name="filter_installer_all">Toate</string>
+	<string name="filter_installer_play_store">Magazin Play</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Niciunul</string>
+	<string name="filter_target_sdk">SDK țintă</string>
+	<string name="filter_target_sdk_all">Toate</string>
+
+	<!-- App details -->
+	<string name="details_title">Detalii aplicație</string>
+	<string name="details_badge_system">Sistem</string>
+	<string name="details_badge_debug">Depanare</string>
+	<string name="details_action_launch">Deschide</string>
+	<string name="details_action_uninstall">Dezinstalează</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Mai multe informații</string>
+	<string name="details_action_find_in_store">Caută în magazin</string>
+	<string name="details_properties_header">Proprietăți</string>
+	<string name="details_version_code">Cod versiune</string>
+	<string name="details_sdk_value">Min: %1$d, Țintă: %2$d</string>
+	<string name="details_time">Timp</string>
+	<string name="details_time_value">Instalare: %1$s\nActualizare: %2$s</string>
+	<string name="details_installer">Pachet program de instalare</string>
+	<string name="details_installer_not_set">Nesetat</string>
+	<string name="details_more_info_header">Mai multe informații</string>
+	<string name="details_section_metadata">Metadate (%d)</string>
+	<string name="details_section_permissions">Permisiuni (%d)</string>
+	<string name="details_section_activities">Activități (%d)</string>
+	<string name="details_section_services">Servicii (%d)</string>
+	<string name="details_section_providers">Furnizori (%d)</string>
+	<string name="details_section_receivers">Receptori (%d)</string>
+	<string name="details_section_other_properties">Alte proprietăți</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Fișiere APK</string>
+	<string name="apk_files_share_zip">Distribuie tot ca ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Temă</string>
+	<string name="theme_system">Implicit sistem</string>
+	<string name="theme_light">Luminoasă</string>
+	<string name="theme_dark">Întunecată</string>
+	<string name="about_menu">Despre</string>
+	<string name="about_title">Despre aplicație</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Copiat în clipboard</string>
+	<string name="error_start_failed">Eroare la deschidere: %s</string>
+
+</resources>

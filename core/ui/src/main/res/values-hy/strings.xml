@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Հետ</string>
+	<string name="common_clear">Մաքրել</string>
+	<string name="common_copy">Պատճենել</string>
+	<string name="common_loading">Բեռնում…</string>
+	<string name="common_search">Որոնել</string>
+	<string name="common_share">Կիսվել</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Որոնել հավելվածներ</string>
+	<string name="list_filters_header">Զտիչներ և դասավորում</string>
+	<string name="list_apps_header">Հավելվածներ</string>
+	<string name="list_empty">Արդյունքներ չկան</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Դասավորել</string>
+	<string name="filter_sort_name">Անուն</string>
+	<string name="filter_sort_date">Ամսաթիվ</string>
+	<string name="filter_sort_package">Փաթեթ</string>
+	<string name="filter_type">Տեսակ</string>
+	<string name="filter_type_all">Բոլորը</string>
+	<string name="filter_type_user">Օգտատեր</string>
+	<string name="filter_type_debug">Վրիպազերծում</string>
+	<string name="filter_type_system">Համակարգ</string>
+	<string name="filter_installer">Տեղադրիչ</string>
+	<string name="filter_installer_all">Բոլորը</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Չկա</string>
+	<string name="filter_target_sdk">Թիրախային SDK</string>
+	<string name="filter_target_sdk_all">Բոլորը</string>
+
+	<!-- App details -->
+	<string name="details_title">Հավելվածի տվյալներ</string>
+	<string name="details_badge_system">Համակարգ</string>
+	<string name="details_badge_debug">Վրիպազերծում</string>
+	<string name="details_action_launch">Գործարկել</string>
+	<string name="details_action_uninstall">Հեռացնել</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Լրացուցիչ տեղեկություններ</string>
+	<string name="details_action_find_in_store">Գտնել խանութում</string>
+	<string name="details_properties_header">Հատկություններ</string>
+	<string name="details_version_code">Տարբերակի կոդ</string>
+	<string name="details_sdk_value">Նվազ.՝ %1$d, Թիրախ՝ %2$d</string>
+	<string name="details_time">Ժամանակ</string>
+	<string name="details_time_value">Տեղադրվել է՝ %1$s\nԹարմացվել է՝ %2$s</string>
+	<string name="details_installer">Տեղադրիչի փաթեթ</string>
+	<string name="details_installer_not_set">Նշված չէ</string>
+	<string name="details_more_info_header">Լրացուցիչ տեղեկություններ</string>
+	<string name="details_section_metadata">Մետատվյալներ (%d)</string>
+	<string name="details_section_permissions">Թույլտվություններ (%d)</string>
+	<string name="details_section_activities">Գործողություններ (%d)</string>
+	<string name="details_section_services">Ծառայություններ (%d)</string>
+	<string name="details_section_providers">Մատակարարներ (%d)</string>
+	<string name="details_section_receivers">Ընդունիչներ (%d)</string>
+	<string name="details_section_other_properties">Այլ հատկություններ</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ֆայլեր</string>
+	<string name="apk_files_share_zip">Կիսվել բոլորով որպես ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Թեմա</string>
+	<string name="theme_system">Համակարգային</string>
+	<string name="theme_light">Բաց</string>
+	<string name="theme_dark">Մուգ</string>
+	<string name="about_menu">Մասին</string>
+	<string name="about_title">Հավելվածի մասին</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Պատճենվեց սեղմատախտակին</string>
+	<string name="error_start_failed">Գործարկման սխալ՝ %s</string>
+
+</resources>

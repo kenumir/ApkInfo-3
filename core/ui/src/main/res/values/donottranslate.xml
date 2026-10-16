@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that are the same in every language (names, technical terms, formats). -->
+<resources>
+
+	<string name="app_name" translatable="false">Apk Info</string>
+	<string name="common_ok" translatable="false">OK</string>
+
+	<!-- Filter chip, e.g. "Sort: Name": %1$s - filter, %2$s - selected option -->
+	<string name="filter_chip_label" translatable="false">%1$s: %2$s</string>
+
+	<string name="details_sdk" translatable="false">SDK</string>
+	<!-- "Other properties" section rows (Android manifest flags) -->
+	<string name="details_flag_large_heap" translatable="false">Large Heap</string>
+	<string name="details_flag_hardware_accelerated" translatable="false">Hardware Accelerated</string>
+	<string name="details_flag_supports_rtl" translatable="false">Support RTL</string>
+
+	<string name="about_message" translatable="false">Apk Info v%s\nAuthor: Michał (Kenumir) Szwarc\nContact: https://twitter.com/kenumir</string>
+	<string name="about_author_link" translatable="false">\@kenumir</string>
+
+</resources>

@@ -153,7 +153,7 @@ fun AppListContent(
 @Composable
 private fun FiltersHeader(filters: List<FilterUi>, onFilterClick: (FilterKind) -> Unit) {
 	Column {
-		SectionLabel(stringResource(R.string.filters_and_sort))
+		SectionLabel(stringResource(R.string.list_filters_header))
 		LazyRow(
 			contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
 			horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -162,7 +162,7 @@ private fun FiltersHeader(filters: List<FilterUi>, onFilterClick: (FilterKind) -
 				FilterChipButton(text = filter.chipLabel.asString(), onClick = { onFilterClick(filter.kind) })
 			}
 		}
-		SectionLabel(stringResource(R.string.applications))
+		SectionLabel(stringResource(R.string.list_apps_header))
 	}
 }
 
@@ -304,7 +304,7 @@ private fun NoResults() {
 			modifier = Modifier.padding(bottom = 8.dp).size(48.dp),
 		)
 		Text(
-			text = stringResource(R.string.no_results),
+			text = stringResource(R.string.list_empty),
 			fontSize = 16.sp,
 			textAlign = TextAlign.Center,
 			color = MaterialTheme.colorScheme.onSurface,

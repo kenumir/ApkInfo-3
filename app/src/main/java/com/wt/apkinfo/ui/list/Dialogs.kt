@@ -32,7 +32,7 @@ fun ThemeDialog(
 ) {
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		title = { Text(stringResource(R.string.app_theme)) },
+		title = { Text(stringResource(R.string.theme_title)) },
 		text = {
 			Column(Modifier.selectableGroup()) {
 				options.forEach { option ->
@@ -60,13 +60,13 @@ fun ThemeDialog(
 fun AboutDialog(about: AboutUi, onOpenAuthor: () -> Unit, onDismiss: () -> Unit) {
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		title = { Text(stringResource(R.string.about_app)) },
-		text = { Text(stringResource(R.string.about_desc, about.versionName)) },
+		title = { Text(stringResource(R.string.about_title)) },
+		text = { Text(stringResource(R.string.about_message, about.versionName)) },
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.label_ok)) }
+			TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_ok)) }
 		},
 		dismissButton = {
-			TextButton(onClick = onOpenAuthor) { Text(stringResource(R.string.about_open)) }
+			TextButton(onClick = onOpenAuthor) { Text(stringResource(R.string.about_author_link)) }
 		},
 	)
 }

@@ -62,7 +62,7 @@ fun TvAppDetailsScreen(viewModel: AppDetailsViewModel, onBack: () -> Unit) {
 	val state by viewModel.uiState.collectAsStateWithLifecycle()
 	when (val current = state) {
 		AppDetailsUiState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-			Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyLarge)
+			Text(stringResource(R.string.common_loading), style = MaterialTheme.typography.bodyLarge)
 		}
 		AppDetailsUiState.NotFound -> LaunchedEffect(Unit) { onBack() }
 		is AppDetailsUiState.Success -> TvAppDetailsContent(current.details, LocalAppLauncher.current)
@@ -164,20 +164,20 @@ private fun HeaderPanel(details: AppDetailsUi, launcher: AppLauncher, modifier: 
 				Button(
 					onClick = { launcher.launch(details.packageName, preferLeanback = true) },
 					modifier = Modifier.fillMaxWidth().then(firstAction.modifier),
-				) { ActionContent(R.drawable.ic_launch_action, stringResource(R.string.launch)) }
+				) { ActionContent(R.drawable.ic_launch_action, stringResource(R.string.details_action_launch)) }
 			}
 			OutlinedButton(
 				onClick = { launcher.openSystemDetails(details.packageName) },
 				modifier = Modifier.fillMaxWidth().then(if (details.canLaunch) Modifier else firstAction.modifier),
-			) { ActionContent(R.drawable.ic_info_outline_action, stringResource(R.string.more_info)) }
+			) { ActionContent(R.drawable.ic_info_outline_action, stringResource(R.string.details_action_app_info)) }
 			OutlinedButton(
 				onClick = { launcher.uninstall(details.packageName) },
 				modifier = Modifier.fillMaxWidth(),
-			) { ActionContent(R.drawable.outline_delete, stringResource(R.string.action_uninstall)) }
+			) { ActionContent(R.drawable.outline_delete, stringResource(R.string.details_action_uninstall)) }
 			OutlinedButton(
 				onClick = { launcher.openInStore(details.packageName) },
 				modifier = Modifier.fillMaxWidth(),
-			) { ActionContent(R.drawable.ic_search_suggest, stringResource(R.string.find_in_market)) }
+			) { ActionContent(R.drawable.ic_search_suggest, stringResource(R.string.details_action_find_in_store)) }
 		}
 	}
 }
@@ -196,7 +196,7 @@ private fun InfoList(details: AppDetailsUi, onSectionClick: (DetailSectionUi) ->
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		contentPadding = PaddingValues(vertical = TvFocusScaleRoom),
 	) {
-		item { TvSectionLabel(stringResource(R.string.properties), Modifier.padding(top = 0.dp)) }
+		item { TvSectionLabel(stringResource(R.string.details_properties_header), Modifier.padding(top = 0.dp)) }
 		items(details.properties) { property ->
 			// Focusable (no action) so the D-pad can scroll through the list.
 			ListItem(
@@ -206,7 +206,7 @@ private fun InfoList(details: AppDetailsUi, onSectionClick: (DetailSectionUi) ->
 				headlineContent = { Text(property.value.asString()) },
 			)
 		}
-		item { TvSectionLabel(stringResource(R.string.more_info)) }
+		item { TvSectionLabel(stringResource(R.string.details_more_info_header)) }
 		items(details.sections, key = { it.id }) { section ->
 			ListItem(
 				selected = false,

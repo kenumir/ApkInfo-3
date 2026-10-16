@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Atgal</string>
+	<string name="common_clear">Išvalyti</string>
+	<string name="common_copy">Kopijuoti</string>
+	<string name="common_loading">Įkeliama…</string>
+	<string name="common_search">Ieškoti</string>
+	<string name="common_share">Bendrinti</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Ieškoti programų</string>
+	<string name="list_filters_header">Filtrai ir rūšiavimas</string>
+	<string name="list_apps_header">Programos</string>
+	<string name="list_empty">Rezultatų nėra</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Rūšiuoti</string>
+	<string name="filter_sort_name">Pavadinimas</string>
+	<string name="filter_sort_date">Data</string>
+	<string name="filter_sort_package">Paketas</string>
+	<string name="filter_type">Tipas</string>
+	<string name="filter_type_all">Visos</string>
+	<string name="filter_type_user">Naudotojo</string>
+	<string name="filter_type_debug">Derinimas</string>
+	<string name="filter_type_system">Sistemos</string>
+	<string name="filter_installer">Diegimo programa</string>
+	<string name="filter_installer_all">Visos</string>
+	<string name="filter_installer_play_store">Play parduotuvė</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Nėra</string>
+	<string name="filter_target_sdk">Tikslinis SDK</string>
+	<string name="filter_target_sdk_all">Visos</string>
+
+	<!-- App details -->
+	<string name="details_title">Programos informacija</string>
+	<string name="details_badge_system">Sistema</string>
+	<string name="details_badge_debug">Derinimas</string>
+	<string name="details_action_launch">Paleisti</string>
+	<string name="details_action_uninstall">Pašalinti</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Daugiau informacijos</string>
+	<string name="details_action_find_in_store">Rasti parduotuvėje</string>
+	<string name="details_properties_header">Ypatybės</string>
+	<string name="details_version_code">Versijos kodas</string>
+	<string name="details_sdk_value">Min.: %1$d, Tikslinis: %2$d</string>
+	<string name="details_time">Laikas</string>
+	<string name="details_time_value">Įdiegta: %1$s\nAtnaujinta: %2$s</string>
+	<string name="details_installer">Diegimo programos paketas</string>
+	<string name="details_installer_not_set">Nenustatyta</string>
+	<string name="details_more_info_header">Daugiau informacijos</string>
+	<string name="details_section_metadata">Metaduomenys (%d)</string>
+	<string name="details_section_permissions">Leidimai (%d)</string>
+	<string name="details_section_activities">Veiklos (%d)</string>
+	<string name="details_section_services">Paslaugos (%d)</string>
+	<string name="details_section_providers">Teikėjai (%d)</string>
+	<string name="details_section_receivers">Gavėjai (%d)</string>
+	<string name="details_section_other_properties">Kitos ypatybės</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK failai</string>
+	<string name="apk_files_share_zip">Bendrinti viską kaip ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Sistemos numatytoji</string>
+	<string name="theme_light">Šviesi</string>
+	<string name="theme_dark">Tamsi</string>
+	<string name="about_menu">Apie</string>
+	<string name="about_title">Apie programą</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Nukopijuota į iškarpinę</string>
+	<string name="error_start_failed">Paleidimo klaida: %s</string>
+
+</resources>

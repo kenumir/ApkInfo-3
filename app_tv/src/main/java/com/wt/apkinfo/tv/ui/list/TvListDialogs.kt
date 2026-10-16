@@ -78,7 +78,7 @@ fun TvSearchDialog(query: String, onQueryChange: (String) -> Unit, onDismiss: ()
 			modifier = Modifier.width(560.dp),
 		) {
 			Column(Modifier.padding(24.dp)) {
-				Text(stringResource(R.string.search_apps), style = MaterialTheme.typography.headlineSmall)
+				Text(stringResource(R.string.list_search_hint), style = MaterialTheme.typography.headlineSmall)
 				BasicTextField(
 					value = query,
 					onValueChange = onQueryChange,
@@ -95,10 +95,10 @@ fun TvSearchDialog(query: String, onQueryChange: (String) -> Unit, onDismiss: ()
 						.padding(horizontal = 16.dp, vertical = 12.dp),
 				)
 				androidx.compose.foundation.layout.Row(Modifier.padding(top = 16.dp)) {
-					Button(onClick = onDismiss) { Text(stringResource(R.string.label_ok)) }
+					Button(onClick = onDismiss) { Text(stringResource(R.string.common_ok)) }
 					if (query.isNotEmpty()) {
 						Button(onClick = { onQueryChange("") }, modifier = Modifier.padding(start = 12.dp)) {
-							Text(stringResource(R.string.clear))
+							Text(stringResource(R.string.common_clear))
 						}
 					}
 				}
@@ -118,9 +118,9 @@ fun TvAboutDialog(about: AboutUi, onDismiss: () -> Unit) {
 			modifier = Modifier.width(480.dp),
 		) {
 			Column(Modifier.padding(24.dp)) {
-				Text(stringResource(R.string.about_app), style = MaterialTheme.typography.headlineSmall)
+				Text(stringResource(R.string.about_title), style = MaterialTheme.typography.headlineSmall)
 				Text(
-					text = stringResource(R.string.about_desc, about.versionName),
+					text = stringResource(R.string.about_message, about.versionName),
 					style = MaterialTheme.typography.bodyLarge,
 					modifier = Modifier.padding(top = 16.dp),
 				)
@@ -129,7 +129,7 @@ fun TvAboutDialog(about: AboutUi, onDismiss: () -> Unit) {
 					modifier = Modifier
 						.padding(top = 24.dp)
 						.focusRequester(focusRequester),
-				) { Text(stringResource(R.string.label_ok)) }
+				) { Text(stringResource(R.string.common_ok)) }
 			}
 		}
 	}

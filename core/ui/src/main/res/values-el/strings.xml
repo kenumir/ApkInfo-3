@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Πίσω</string>
+	<string name="common_clear">Εκκαθάριση</string>
+	<string name="common_copy">Αντιγραφή</string>
+	<string name="common_loading">Φόρτωση…</string>
+	<string name="common_search">Αναζήτηση</string>
+	<string name="common_share">Κοινοποίηση</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Αναζήτηση εφαρμογών</string>
+	<string name="list_filters_header">Φίλτρα και ταξινόμηση</string>
+	<string name="list_apps_header">Εφαρμογές</string>
+	<string name="list_empty">Δεν υπάρχουν αποτελέσματα</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Ταξινόμηση</string>
+	<string name="filter_sort_name">Όνομα</string>
+	<string name="filter_sort_date">Ημερομηνία</string>
+	<string name="filter_sort_package">Πακέτο</string>
+	<string name="filter_type">Τύπος</string>
+	<string name="filter_type_all">Όλες</string>
+	<string name="filter_type_user">Χρήστη</string>
+	<string name="filter_type_debug">Εντοπισμός σφαλμάτων</string>
+	<string name="filter_type_system">Σύστημα</string>
+	<string name="filter_installer">Πρόγραμμα εγκατάστασης</string>
+	<string name="filter_installer_all">Όλα</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Κανένα</string>
+	<string name="filter_target_sdk">SDK στόχου</string>
+	<string name="filter_target_sdk_all">Όλα</string>
+
+	<!-- App details -->
+	<string name="details_title">Λεπτομέρειες εφαρμογής</string>
+	<string name="details_badge_system">Σύστημα</string>
+	<string name="details_badge_debug">Εντοπισμός σφαλμάτων</string>
+	<string name="details_action_launch">Εκκίνηση</string>
+	<string name="details_action_uninstall">Απεγκατάσταση</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Περισσότερα</string>
+	<string name="details_action_find_in_store">Εύρεση στο κατάστημα</string>
+	<string name="details_properties_header">Ιδιότητες</string>
+	<string name="details_version_code">Κωδικός έκδοσης</string>
+	<string name="details_sdk_value">Ελάχ.: %1$d, Στόχος: %2$d</string>
+	<string name="details_time">Χρόνος</string>
+	<string name="details_time_value">Εγκατάσταση: %1$s\nΕνημέρωση: %2$s</string>
+	<string name="details_installer">Πακέτο προγράμματος εγκατάστασης</string>
+	<string name="details_installer_not_set">Δεν έχει οριστεί</string>
+	<string name="details_more_info_header">Περισσότερα</string>
+	<string name="details_section_metadata">Μεταδεδομένα (%d)</string>
+	<string name="details_section_permissions">Άδειες (%d)</string>
+	<string name="details_section_activities">Δραστηριότητες (%d)</string>
+	<string name="details_section_services">Υπηρεσίες (%d)</string>
+	<string name="details_section_providers">Πάροχοι (%d)</string>
+	<string name="details_section_receivers">Δέκτες (%d)</string>
+	<string name="details_section_other_properties">Άλλες ιδιότητες</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Αρχεία APK</string>
+	<string name="apk_files_share_zip">Κοινοποίηση όλων ως ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Θέμα</string>
+	<string name="theme_system">Προεπιλογή συστήματος</string>
+	<string name="theme_light">Φωτεινό</string>
+	<string name="theme_dark">Σκούρο</string>
+	<string name="about_menu">Πληροφορίες</string>
+	<string name="about_title">Σχετικά με την εφαρμογή</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Αντιγράφηκε στο πρόχειρο</string>
+	<string name="error_start_failed">Σφάλμα εκκίνησης: %s</string>
+
+</resources>

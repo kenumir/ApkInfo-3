@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">Tillbaka</string>
+	<string name="common_clear">Rensa</string>
+	<string name="common_copy">Kopiera</string>
+	<string name="common_loading">Läser in…</string>
+	<string name="common_search">Sök</string>
+	<string name="common_share">Dela</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Sök appar</string>
+	<string name="list_filters_header">Filter och sortering</string>
+	<string name="list_apps_header">Appar</string>
+	<string name="list_empty">Inga resultat</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Sortera</string>
+	<string name="filter_sort_name">Namn</string>
+	<string name="filter_sort_date">Datum</string>
+	<string name="filter_sort_package">Paket</string>
+	<string name="filter_type">Typ</string>
+	<string name="filter_type_all">Alla</string>
+	<string name="filter_type_user">Användare</string>
+	<string name="filter_type_debug">Felsökning</string>
+	<string name="filter_type_system">System</string>
+	<string name="filter_installer">Installerare</string>
+	<string name="filter_installer_all">Alla</string>
+	<string name="filter_installer_play_store">Play Butik</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Ingen</string>
+	<string name="filter_target_sdk">Mål-SDK</string>
+	<string name="filter_target_sdk_all">Alla</string>
+
+	<!-- App details -->
+	<string name="details_title">Appinformation</string>
+	<string name="details_badge_system">System</string>
+	<string name="details_badge_debug">Felsökning</string>
+	<string name="details_action_launch">Starta</string>
+	<string name="details_action_uninstall">Avinstallera</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Mer info</string>
+	<string name="details_action_find_in_store">Hitta i butiken</string>
+	<string name="details_properties_header">Egenskaper</string>
+	<string name="details_version_code">Versionskod</string>
+	<string name="details_sdk_value">Min: %1$d, Mål: %2$d</string>
+	<string name="details_time">Tid</string>
+	<string name="details_time_value">Installerad: %1$s\nUppdaterad: %2$s</string>
+	<string name="details_installer">Installerarpaket</string>
+	<string name="details_installer_not_set">Inte angiven</string>
+	<string name="details_more_info_header">Mer info</string>
+	<string name="details_section_metadata">Metadata (%d)</string>
+	<string name="details_section_permissions">Behörigheter (%d)</string>
+	<string name="details_section_activities">Aktiviteter (%d)</string>
+	<string name="details_section_services">Tjänster (%d)</string>
+	<string name="details_section_providers">Leverantörer (%d)</string>
+	<string name="details_section_receivers">Mottagare (%d)</string>
+	<string name="details_section_other_properties">Övriga egenskaper</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK-filer</string>
+	<string name="apk_files_share_zip">Dela alla som ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Tema</string>
+	<string name="theme_system">Systemstandard</string>
+	<string name="theme_light">Ljust</string>
+	<string name="theme_dark">Mörkt</string>
+	<string name="about_menu">Om</string>
+	<string name="about_title">Om appen</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Kopierat till urklipp</string>
+	<string name="error_start_failed">Fel vid start: %s</string>
+
+</resources>

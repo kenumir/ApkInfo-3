@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">પાછળ</string>
+	<string name="common_clear">સાફ કરો</string>
+	<string name="common_copy">કૉપિ કરો</string>
+	<string name="common_loading">લોડ થઈ રહ્યું છે…</string>
+	<string name="common_search">શોધો</string>
+	<string name="common_share">શેર કરો</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">ઍપ શોધો</string>
+	<string name="list_filters_header">ફિલ્ટર અને ક્રમ</string>
+	<string name="list_apps_header">ઍપ્લિકેશનો</string>
+	<string name="list_empty">કોઈ પરિણામ નથી</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">ક્રમ</string>
+	<string name="filter_sort_name">નામ</string>
+	<string name="filter_sort_date">તારીખ</string>
+	<string name="filter_sort_package">પૅકેજ</string>
+	<string name="filter_type">પ્રકાર</string>
+	<string name="filter_type_all">બધી</string>
+	<string name="filter_type_user">વપરાશકર્તા</string>
+	<string name="filter_type_debug">ડિબગ</string>
+	<string name="filter_type_system">સિસ્ટમ</string>
+	<string name="filter_installer">ઇન્સ્ટૉલર</string>
+	<string name="filter_installer_all">બધા</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">કોઈ નહીં</string>
+	<string name="filter_target_sdk">લક્ષ્ય SDK</string>
+	<string name="filter_target_sdk_all">બધા</string>
+
+	<!-- App details -->
+	<string name="details_title">ઍપની વિગતો</string>
+	<string name="details_badge_system">સિસ્ટમ</string>
+	<string name="details_badge_debug">ડિબગ</string>
+	<string name="details_action_launch">ખોલો</string>
+	<string name="details_action_uninstall">અનઇન્સ્ટૉલ કરો</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">વધુ માહિતી</string>
+	<string name="details_action_find_in_store">સ્ટોરમાં શોધો</string>
+	<string name="details_properties_header">ગુણધર્મો</string>
+	<string name="details_version_code">વર્ઝન કોડ</string>
+	<string name="details_sdk_value">ન્યૂનતમ: %1$d, લક્ષ્ય: %2$d</string>
+	<string name="details_time">સમય</string>
+	<string name="details_time_value">ઇન્સ્ટૉલ: %1$s\nઅપડેટ: %2$s</string>
+	<string name="details_installer">ઇન્સ્ટૉલર પૅકેજ</string>
+	<string name="details_installer_not_set">સેટ કરેલું નથી</string>
+	<string name="details_more_info_header">વધુ માહિતી</string>
+	<string name="details_section_metadata">મેટાડેટા (%d)</string>
+	<string name="details_section_permissions">પરવાનગીઓ (%d)</string>
+	<string name="details_section_activities">ઍક્ટિવિટી (%d)</string>
+	<string name="details_section_services">સેવાઓ (%d)</string>
+	<string name="details_section_providers">પ્રોવાઇડર (%d)</string>
+	<string name="details_section_receivers">રિસીવર (%d)</string>
+	<string name="details_section_other_properties">અન્ય ગુણધર્મો</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK ફાઇલો</string>
+	<string name="apk_files_share_zip">બધું ZIP તરીકે શેર કરો</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">થીમ</string>
+	<string name="theme_system">સિસ્ટમ ડિફૉલ્ટ</string>
+	<string name="theme_light">લાઇટ</string>
+	<string name="theme_dark">ડાર્ક</string>
+	<string name="about_menu">વિશે</string>
+	<string name="about_title">ઍપ વિશે</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">ક્લિપબોર્ડ પર કૉપિ કર્યું</string>
+	<string name="error_start_failed">ખોલવામાં ભૂલ: %s</string>
+
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Common -->
+	<string name="common_back">मागे</string>
+	<string name="common_clear">साफ करा</string>
+	<string name="common_copy">कॉपी करा</string>
+	<string name="common_loading">लोड होत आहे…</string>
+	<string name="common_search">शोधा</string>
+	<string name="common_share">शेअर करा</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">अ‍ॅप्स शोधा</string>
+	<string name="list_filters_header">फिल्टर आणि क्रमवारी</string>
+	<string name="list_apps_header">अ‍ॅप्लिकेशन्स</string>
+	<string name="list_empty">कोणतेही परिणाम नाहीत</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">क्रमवारी</string>
+	<string name="filter_sort_name">नाव</string>
+	<string name="filter_sort_date">तारीख</string>
+	<string name="filter_sort_package">पॅकेज</string>
+	<string name="filter_type">प्रकार</string>
+	<string name="filter_type_all">सर्व</string>
+	<string name="filter_type_user">वापरकर्ता</string>
+	<string name="filter_type_debug">डीबग</string>
+	<string name="filter_type_system">सिस्टम</string>
+	<string name="filter_installer">इंस्टॉलर</string>
+	<string name="filter_installer_all">सर्व</string>
+	<string name="filter_installer_play_store">Play Store</string>
+	<string name="filter_installer_app_gallery">App Gallery</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">काहीही नाही</string>
+	<string name="filter_target_sdk">लक्ष्य SDK</string>
+	<string name="filter_target_sdk_all">सर्व</string>
+
+	<!-- App details -->
+	<string name="details_title">अ‍ॅप तपशील</string>
+	<string name="details_badge_system">सिस्टम</string>
+	<string name="details_badge_debug">डीबग</string>
+	<string name="details_action_launch">उघडा</string>
+	<string name="details_action_uninstall">अनइंस्टॉल करा</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">अधिक माहिती</string>
+	<string name="details_action_find_in_store">स्टोअरमध्ये शोधा</string>
+	<string name="details_properties_header">गुणधर्म</string>
+	<string name="details_version_code">आवृत्ती कोड</string>
+	<string name="details_sdk_value">किमान: %1$d, लक्ष्य: %2$d</string>
+	<string name="details_time">वेळ</string>
+	<string name="details_time_value">इंस्टॉल: %1$s\nअपडेट: %2$s</string>
+	<string name="details_installer">इंस्टॉलर पॅकेज</string>
+	<string name="details_installer_not_set">सेट केलेले नाही</string>
+	<string name="details_more_info_header">अधिक माहिती</string>
+	<string name="details_section_metadata">मेटाडेटा (%d)</string>
+	<string name="details_section_permissions">परवानग्या (%d)</string>
+	<string name="details_section_activities">अ‍ॅक्टिव्हिटी (%d)</string>
+	<string name="details_section_services">सेवा (%d)</string>
+	<string name="details_section_providers">प्रोव्हायडर (%d)</string>
+	<string name="details_section_receivers">रिसीव्हर (%d)</string>
+	<string name="details_section_other_properties">इतर गुणधर्म</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">APK फाइल्स</string>
+	<string name="apk_files_share_zip">सर्व ZIP म्हणून शेअर करा</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">थीम</string>
+	<string name="theme_system">सिस्टम डीफॉल्ट</string>
+	<string name="theme_light">लाइट</string>
+	<string name="theme_dark">डार्क</string>
+	<string name="about_menu">बद्दल</string>
+	<string name="about_title">अ‍ॅपबद्दल</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">क्लिपबोर्डवर कॉपी केले</string>
+	<string name="error_start_failed">उघडताना त्रुटी: %s</string>
+
+</resources>

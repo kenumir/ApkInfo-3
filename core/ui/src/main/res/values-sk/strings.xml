@@ -1,64 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="loading">Načítava…</string>
-    <string name="clear">jasný</string>
-    <string name="search">Vyhľadávanie</string>
-    <string name="about">o</string>
-    <string name="app_details">Podrobnosti o aplikácii</string>
-    <string name="apk_list">Súbory APK</string>
-    <string name="copied_to_clipboard">Skopírované do schránky</string>
-    <string name="back">späť</string>
-    <string name="share">zdieľam</string>
-    <string name="share_as_zip">Zdieľať všetko ako ZIP</string>
-    <string name="copy">kópie</string>
-    <string name="app_system_details">Detaily systému</string>
-    <string name="launch">odpálenie</string>
-    <string name="properties">vlastnosti</string>
-    <string name="version_code">Kód verzie</string>
-    <string name="signature">podpis</string>
-    <string name="time">čas</string>
-    <string name="installer_package">Inštalačný balík</string>
-    <string name="more_info">Viac informácií</string>
-    <string name="not_set">Nie je nastavené</string>
-    <string name="app_type_system">systém</string>
-    <string name="app_type_debug">ladiť</string>
-    <string name="about_app">O aplikácii</string>
-    <string name="details_metadata">Metadáta (%d)</string>
-    <string name="details_services">Služby (%d)</string>
-    <string name="details_directories">Adresáre (%d)</string>
-    <string name="details_permissions">Povolenia (%d)</string>
-    <string name="details_shared_libraries">Zdieľané knižnice (%d)</string>
-    <string name="details_native_libraries">Natívne knižnice (%d)</string>
-    <string name="details_time">Inštalácia: %1$s\nAktualizácia: %2$s</string>
-    <string name="details_sdk">Min: %1$d, Cieľ: %2$d</string>
-    <string name="details_other_properties">Ďalšie vlastnosti</string>
-    <string name="data_directory">Dátový adresár</string>
-    <string name="apk_directory">Adresár APK</string>
-    <string name="native_lib_directory">Natívne adresár knižnice</string>
-    <string name="protected_data_directory">Zoznam chránených údajov</string>
-    <string name="app_run_error">Chyba spustenie: %s</string>
-    <string name="find_in_market">Nájsť v Markete</string>
-    <string name="show_all_apps">Všetky aplikácie</string>
-    <string name="sort">Triedenie</string>
-    <string name="sort_name">Názov</string>
-    <string name="sort_date">Dátum</string>
-    <string name="sort_package">Balíček</string>
-    <string name="type">Typ</string>
-    <string name="type_all">Všetky</string>
-    <string name="type_system">Systém</string>
-    <string name="type_user">Používateľ</string>
-    <string name="type_debug">Ladenie</string>
-    <string name="installer">Inštalátor</string>
-    <string name="installer_all">Všetky</string>
-    <string name="installer_vending">Obchod Play</string>
-    <string name="installer_huawei">Galéria aplikácií</string>
-    <string name="installer_empty">Prázdne</string>
-    <string name="no_results">Žiadne výsledky</string>
-    <string name="search_apps">Vyhľadávanie aplikácií</string>
-    <string name="filters_and_sort">Filtrovanie a triedenie</string>
-    <string name="applications">Aplikácie</string>
-    <string name="app_theme">Motív</string>
-    <string name="app_theme_auto">Predvolené nastavenie systému</string>
-    <string name="app_theme_light">Svetlo</string>
-    <string name="app_theme_dark">Tmavý</string>
-    <string name="action_uninstall">Odinštalovať</string>
+
+	<!-- Common -->
+	<string name="common_back">späť</string>
+	<string name="common_clear">jasný</string>
+	<string name="common_copy">kópie</string>
+	<string name="common_loading">Načítava…</string>
+	<string name="common_search">Vyhľadávanie</string>
+	<string name="common_share">zdieľam</string>
+
+	<!-- Application list -->
+	<string name="list_search_hint">Vyhľadávanie aplikácií</string>
+	<string name="list_filters_header">Filtrovanie a triedenie</string>
+	<string name="list_apps_header">Aplikácie</string>
+	<string name="list_empty">Žiadne výsledky</string>
+
+	<!-- Filters -->
+	<string name="filter_sort">Triedenie</string>
+	<string name="filter_sort_name">Názov</string>
+	<string name="filter_sort_date">Dátum</string>
+	<string name="filter_sort_package">Balíček</string>
+	<string name="filter_type">Typ</string>
+	<string name="filter_type_all">Všetky</string>
+	<string name="filter_type_user">Používateľ</string>
+	<string name="filter_type_debug">Ladenie</string>
+	<string name="filter_type_system">Systém</string>
+	<string name="filter_installer">Inštalátor</string>
+	<string name="filter_installer_all">Všetky</string>
+	<string name="filter_installer_play_store">Obchod Play</string>
+	<string name="filter_installer_app_gallery">Galéria aplikácií</string>
+
+	<!-- Apps without an installer package (e.g. installed with adb). -->
+	<string name="filter_installer_none">Prázdne</string>
+	<string name="filter_target_sdk">Cieľové SDK</string>
+	<string name="filter_target_sdk_all">Všetky</string>
+
+	<!-- App details -->
+	<string name="details_title">Podrobnosti o aplikácii</string>
+	<string name="details_badge_system">systém</string>
+	<string name="details_badge_debug">ladiť</string>
+	<string name="details_action_launch">odpálenie</string>
+	<string name="details_action_uninstall">Odinštalovať</string>
+
+	<!-- Opens the system "App info" settings of the application. -->
+	<string name="details_action_app_info">Viac informácií</string>
+	<string name="details_action_find_in_store">Nájsť v Markete</string>
+	<string name="details_properties_header">vlastnosti</string>
+	<string name="details_version_code">Kód verzie</string>
+	<string name="details_sdk_value">Min: %1$d, Cieľ: %2$d</string>
+	<string name="details_time">čas</string>
+	<string name="details_time_value">Inštalácia: %1$s\nAktualizácia: %2$s</string>
+	<string name="details_installer">Inštalačný balík</string>
+	<string name="details_installer_not_set">Nie je nastavené</string>
+	<string name="details_more_info_header">Viac informácií</string>
+	<string name="details_section_metadata">Metadáta (%d)</string>
+	<string name="details_section_permissions">Povolenia (%d)</string>
+	<string name="details_section_activities">Aktivity (%d)</string>
+	<string name="details_section_services">Služby (%d)</string>
+	<string name="details_section_providers">Poskytovatelia (%d)</string>
+	<string name="details_section_receivers">Prijímače (%d)</string>
+	<string name="details_section_other_properties">Ďalšie vlastnosti</string>
+
+	<!-- APK files (builds distributed outside Google Play) -->
+	<string name="apk_files_title">Súbory APK</string>
+	<string name="apk_files_share_zip">Zdieľať všetko ako ZIP</string>
+
+	<!-- App menu: theme and about -->
+	<string name="theme_title">Motív</string>
+	<string name="theme_system">Predvolené nastavenie systému</string>
+	<string name="theme_light">Svetlo</string>
+	<string name="theme_dark">Tmavý</string>
+	<string name="about_menu">o</string>
+	<string name="about_title">O aplikácii</string>
+
+	<!-- Messages -->
+	<string name="toast_copied_to_clipboard">Skopírované do schránky</string>
+	<string name="error_start_failed">Chyba spustenie: %s</string>
+
 </resources>
