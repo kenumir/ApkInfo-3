@@ -22,13 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,9 +50,11 @@ import com.wt.apkinfo.core.ui.details.DetailSectionUi
 import com.wt.apkinfo.core.ui.icons.AppIcon
 import com.wt.apkinfo.core.ui.platform.LocalAppLauncher
 import com.wt.apkinfo.core.ui.text.asString
+import com.wt.apkinfo.tv.ui.common.TvFocusScaleRoom
 import com.wt.apkinfo.tv.ui.common.TvListDialog
 import com.wt.apkinfo.tv.ui.common.TvScreenPadding
 import com.wt.apkinfo.tv.ui.common.TvSectionLabel
+import com.wt.apkinfo.tv.ui.common.rememberInitialFocus
 import com.wt.apkinfo.tv.ui.theme.BrandColor
 
 @Composable
@@ -103,11 +102,13 @@ fun TvAppDetailsContent(details: AppDetailsUi, launcher: AppLauncher) {
 
 @Composable
 private fun HeaderPanel(details: AppDetailsUi, launcher: AppLauncher, modifier: Modifier = Modifier) {
-	val firstAction = remember { FocusRequester() }
-	LaunchedEffect(Unit) { runCatching { firstAction.requestFocus() } }
+	val firstAction = rememberInitialFocus()
 
 	Column(
-		modifier = modifier.verticalScroll(rememberScrollState()),
+		modifier = modifier
+			.verticalScroll(rememberScrollState())
+			// The scroll container clips vertically - leave room for the focused (scaled up) button.
+			.padding(vertical = TvFocusScaleRoom),
 		horizontalAlignment = Alignment.CenterHorizontally,
 	) {
 		Box(Modifier.size(104.dp)) {
@@ -162,12 +163,12 @@ private fun HeaderPanel(details: AppDetailsUi, launcher: AppLauncher, modifier: 
 			if (details.canLaunch) {
 				Button(
 					onClick = { launcher.launch(details.packageName, preferLeanback = true) },
-					modifier = Modifier.fillMaxWidth().focusRequester(firstAction),
+					modifier = Modifier.fillMaxWidth().then(firstAction.modifier),
 				) { ActionContent(R.drawable.ic_launch_action, stringResource(R.string.launch)) }
 			}
 			OutlinedButton(
 				onClick = { launcher.openSystemDetails(details.packageName) },
-				modifier = Modifier.fillMaxWidth().let { if (details.canLaunch) it else it.focusRequester(firstAction) },
+				modifier = Modifier.fillMaxWidth().then(if (details.canLaunch) Modifier else firstAction.modifier),
 			) { ActionContent(R.drawable.ic_info_outline_action, stringResource(R.string.more_info)) }
 			OutlinedButton(
 				onClick = { launcher.uninstall(details.packageName) },
@@ -193,7 +194,7 @@ private fun InfoList(details: AppDetailsUi, onSectionClick: (DetailSectionUi) ->
 	LazyColumn(
 		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(4.dp),
-		contentPadding = PaddingValues(bottom = 16.dp),
+		contentPadding = PaddingValues(vertical = TvFocusScaleRoom),
 	) {
 		item { TvSectionLabel(stringResource(R.string.properties), Modifier.padding(top = 0.dp)) }
 		items(details.properties) { property ->

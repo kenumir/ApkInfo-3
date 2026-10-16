@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -48,12 +47,13 @@ import com.wt.apkinfo.core.ui.icons.AppIcon
 import com.wt.apkinfo.core.ui.list.AppListUiState
 import com.wt.apkinfo.core.ui.list.AppListViewModel
 import com.wt.apkinfo.core.ui.list.FilterUi
+import com.wt.apkinfo.core.ui.list.KeepListAtTop
 import com.wt.apkinfo.core.ui.settings.AboutUi
 import com.wt.apkinfo.core.ui.text.asString
+import com.wt.apkinfo.tv.ui.common.FOCUS_RETRY_FRAMES
+import com.wt.apkinfo.tv.ui.common.TvFocusScaleRoom
 import com.wt.apkinfo.tv.ui.common.TvScreenPadding
 import com.wt.apkinfo.tv.ui.common.TvSectionLabel
-
-private const val FOCUS_RETRY_FRAMES = 30
 
 @Composable
 fun TvAppListScreen(viewModel: AppListViewModel, about: AboutUi, onAppClick: (String) -> Unit) {
@@ -130,7 +130,11 @@ private fun SidePanel(
 	onAboutClick: () -> Unit,
 	modifier: Modifier = Modifier,
 ) {
-	LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+	LazyColumn(
+		modifier = modifier,
+		verticalArrangement = Arrangement.spacedBy(4.dp),
+		contentPadding = PaddingValues(vertical = TvFocusScaleRoom),
+	) {
 		item {
 			Row(
 				verticalAlignment = Alignment.CenterVertically,
@@ -204,6 +208,8 @@ private fun AppsColumn(state: AppListUiState, onAppClick: (String) -> Unit, modi
 		}
 	}
 
+	KeepListAtTop(listState, state.apps)
+
 	Column(modifier) {
 		Text(
 			text = stringResource(R.string.applications) + if (state.isLoading) "" else " (${state.apps.size})",
@@ -216,7 +222,7 @@ private fun AppsColumn(state: AppListUiState, onAppClick: (String) -> Unit, modi
 			else -> LazyColumn(
 				state = listState,
 				verticalArrangement = Arrangement.spacedBy(4.dp),
-				contentPadding = PaddingValues(vertical = 4.dp),
+				contentPadding = PaddingValues(vertical = TvFocusScaleRoom),
 			) {
 				items(state.apps, key = { it.packageName }, contentType = { "app" }) { app ->
 					val focusRequester = remember { FocusRequester() }
@@ -238,6 +244,7 @@ private fun AppsColumn(state: AppListUiState, onAppClick: (String) -> Unit, modi
 							onAppClick(app.packageName)
 						},
 						modifier = Modifier
+							.animateItem()
 							.focusRequester(focusRequester)
 							.onFocusChanged { focused = it.isFocused },
 					)
@@ -267,7 +274,7 @@ private fun TvAppRow(app: AppEntry, onClick: () -> Unit, modifier: Modifier = Mo
 
 @Composable
 private fun CenteredMessage(text: String) {
-	Box(Modifier.fillMaxWidth().padding(top = 96.dp), contentAlignment = Alignment.Center) {
+	Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
 		Text(text, style = MaterialTheme.typography.bodyLarge)
 	}
 }

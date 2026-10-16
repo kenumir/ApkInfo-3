@@ -62,6 +62,7 @@ import com.wt.apkinfo.core.ui.icons.AppIcon
 import com.wt.apkinfo.core.ui.list.AppListUiState
 import com.wt.apkinfo.core.ui.list.AppListViewModel
 import com.wt.apkinfo.core.ui.list.FilterUi
+import com.wt.apkinfo.core.ui.list.KeepListAtTop
 import com.wt.apkinfo.core.ui.text.asString
 import com.wt.apkinfo.ui.theme.ApkInfoTheme
 import com.wt.apkinfo.ui.theme.LocalExtraColors
@@ -214,31 +215,40 @@ private fun AppList(
 		}
 	}
 
+	// Package changes refresh the list in place - no loader, rows animate like notifyItem* in v2.
+	KeepListAtTop(listState, state.apps)
+
+	if (state.isLoading) {
+		Box(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.Center) {
+			CircularProgressIndicator()
+		}
+		return
+	}
+
+	// contentPadding (system bars from Scaffold) keeps the list edge-to-edge: rows scroll under the bars.
 	LazyColumn(
 		state = listState,
 		contentPadding = contentPadding,
-		modifier = Modifier
-			.fillMaxSize()
-			.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+		modifier = Modifier.fillMaxSize(),
 	) {
-		when {
-			state.isLoading -> item(key = "loader", contentType = "loader") {
-				Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-					CircularProgressIndicator()
-				}
-			}
-			state.apps.isEmpty() -> item(key = "empty", contentType = "empty") { NoResults() }
-			else -> items(state.apps, key = { it.packageName }, contentType = { "app" }) { app ->
-				AppRow(app = app, onClick = { onAppClick(app.packageName) })
+		if (state.apps.isEmpty()) {
+			item(key = "empty", contentType = "empty") { NoResults() }
+		} else {
+			items(state.apps, key = { it.packageName }, contentType = { "app" }) { app ->
+				AppRow(
+					app = app,
+					onClick = { onAppClick(app.packageName) },
+					modifier = Modifier.animateItem(),
+				)
 			}
 		}
 	}
 }
 
 @Composable
-private fun AppRow(app: AppEntry, onClick: () -> Unit) {
+private fun AppRow(app: AppEntry, onClick: () -> Unit, modifier: Modifier = Modifier) {
 	Row(
-		modifier = Modifier
+		modifier = modifier
 			.fillMaxWidth()
 			.heightIn(min = 72.dp)
 			.clickable(onClick = onClick),

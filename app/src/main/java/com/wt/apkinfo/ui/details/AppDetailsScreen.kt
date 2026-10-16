@@ -3,6 +3,7 @@ package com.wt.apkinfo.ui.details
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -139,9 +143,16 @@ fun AppDetailsContent(
 				CircularProgressIndicator()
 			}
 		} else {
+			// Edge-to-edge: no bottom padding outside the scroll - the content scrolls under the
+			// navigation bar and the bottom inset is added as the last item instead.
+			val layoutDirection = LocalLayoutDirection.current
 			Column(
 				Modifier
-					.padding(padding)
+					.padding(
+						start = padding.calculateStartPadding(layoutDirection),
+						top = padding.calculateTopPadding(),
+						end = padding.calculateEndPadding(layoutDirection),
+					)
 					.fillMaxSize()
 					.verticalScroll(rememberScrollState())
 			) {
@@ -282,13 +293,15 @@ private fun RowScope.MainAction(@DrawableRes icon: Int, label: String, onClick: 
 			.clickable(onClick = onClick)
 			.padding(16.dp),
 		horizontalAlignment = Alignment.CenterHorizontally,
+		// All actions share the height of the tallest one (e.g. a label wrapped to two lines),
+		// the content of the others is centered within it.
+		verticalArrangement = Arrangement.Center,
 	) {
 		Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
 		Spacer(Modifier.height(8.dp))
 		Text(
 			text = label,
 			textAlign = TextAlign.Center,
-			minLines = 2,
 			maxLines = 2,
 			overflow = TextOverflow.Ellipsis,
 			color = MaterialTheme.colorScheme.onSurface,

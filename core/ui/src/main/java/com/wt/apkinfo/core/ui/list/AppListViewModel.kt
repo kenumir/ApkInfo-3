@@ -17,8 +17,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 
 @Immutable
@@ -41,13 +39,14 @@ class AppListViewModel(
 	private val _query = MutableStateFlow("")
 	val query: StateFlow<String> = _query.asStateFlow()
 
-	val uiState: StateFlow<AppListUiState> = combine(
-		installedAppsRepository.installedApps
-			.map<List<AppEntry>, List<AppEntry>?> { it }
-			.onStart { emit(null) },
-		filterSettings.filters,
-		_query,
-	) { apps, filters, query ->
+	/**
+	 * Last known list (`null` only before the first load). Kept across UI stop/start, so coming back
+	 * to the app shows the list right away and refreshes it in place instead of showing the loader.
+	 */
+	private val installedApps: StateFlow<List<AppEntry>?> = installedAppsRepository.installedApps
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	val uiState: StateFlow<AppListUiState> = combine(installedApps, filterSettings.filters, _query) { apps, filters, query ->
 		AppListUiState(
 			isLoading = apps == null,
 			apps = when {

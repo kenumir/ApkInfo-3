@@ -4,7 +4,6 @@ import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -109,9 +108,8 @@ fun ApkFilesContent(
 				CircularProgressIndicator()
 			}
 		} else {
-			LazyColumn(
-				contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()),
-			) {
+			// Edge-to-edge: rows scroll under the navigation bar.
+			LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxSize()) {
 				items(state.files, key = { it.path }) { file ->
 					ApkFileRow(file = file, onClick = { onShareFile(file) })
 				}

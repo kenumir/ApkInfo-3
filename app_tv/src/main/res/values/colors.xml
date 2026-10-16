@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name" translatable="false">Apk Info TV</string>
 	<color name="tv_background">#FF101214</color>
 </resources>
