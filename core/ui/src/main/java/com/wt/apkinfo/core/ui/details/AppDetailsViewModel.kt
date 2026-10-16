@@ -3,6 +3,10 @@ package com.wt.apkinfo.core.ui.details
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wt.apkinfo.core.domain.repository.AppDetailsRepository
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -15,11 +19,23 @@ sealed interface AppDetailsUiState {
 	data object NotFound : AppDetailsUiState
 }
 
-class AppDetailsViewModel(
+@HiltViewModel(assistedFactory = AppDetailsViewModel.Factory::class)
+class AppDetailsViewModel internal constructor(
 	packageName: String,
 	repository: AppDetailsRepository,
-	mapper: AppDetailsUiMapper = AppDetailsUiMapper(),
+	mapper: AppDetailsUiMapper,
 ) : ViewModel() {
+
+	@AssistedInject
+	constructor(
+		@Assisted packageName: String,
+		repository: AppDetailsRepository,
+	) : this(packageName, repository, AppDetailsUiMapper())
+
+	@AssistedFactory
+	interface Factory {
+		fun create(packageName: String): AppDetailsViewModel
+	}
 
 	val uiState: StateFlow<AppDetailsUiState> = repository.observeAppDetails(packageName)
 		.map { details -> details?.let { AppDetailsUiState.Success(mapper.map(it)) } ?: AppDetailsUiState.NotFound }

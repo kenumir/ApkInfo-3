@@ -4,12 +4,12 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.wt.apkinfo.core.ui.ViewModelFactories
+import com.wt.apkinfo.core.ui.details.AppDetailsViewModel
 import com.wt.apkinfo.core.ui.navigation.pop
 import com.wt.apkinfo.core.ui.navigation.rememberSaveableBackStack
 import com.wt.apkinfo.core.ui.settings.AppSettingsViewModel
@@ -35,7 +35,7 @@ sealed interface TvRoute {
 }
 
 @Composable
-fun TvNavigation(viewModelFactories: ViewModelFactories, settingsViewModel: AppSettingsViewModel) {
+fun TvNavigation(settingsViewModel: AppSettingsViewModel) {
 	val backStack = rememberSaveableBackStack<TvRoute>(TvRoute.AppList, TvRoute::encode, TvRoute::decode)
 	val pop: () -> Unit = { backStack.pop() }
 
@@ -51,14 +51,14 @@ fun TvNavigation(viewModelFactories: ViewModelFactories, settingsViewModel: AppS
 		entryProvider = entryProvider {
 			entry<TvRoute.AppList> {
 				TvAppListScreen(
-					viewModel = viewModel(factory = viewModelFactories.appList()),
+					viewModel = hiltViewModel(),
 					about = settingsViewModel.about,
 					onAppClick = { backStack.add(TvRoute.AppDetails(it)) },
 				)
 			}
 			entry<TvRoute.AppDetails> { route ->
 				TvAppDetailsScreen(
-					viewModel = viewModel(factory = viewModelFactories.appDetails(route.packageName)),
+					viewModel = hiltViewModel<AppDetailsViewModel, AppDetailsViewModel.Factory> { it.create(route.packageName) },
 					onBack = pop,
 				)
 			}

@@ -7,7 +7,9 @@ import com.wt.apkinfo.core.domain.model.ThemeMode
 import com.wt.apkinfo.core.domain.repository.ThemeSettingsRepository
 import com.wt.apkinfo.core.ui.R
 import com.wt.apkinfo.core.ui.text.UiText
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
+import javax.inject.Inject
 
 @Immutable
 data class ThemeOptionUi(val mode: ThemeMode, val label: UiText)
@@ -16,7 +18,8 @@ data class ThemeOptionUi(val mode: ThemeMode, val label: UiText)
 data class AboutUi(val versionName: String, val authorUrl: String)
 
 /** App-wide settings and information: theme, "About" dialog. */
-class AppSettingsViewModel(
+@HiltViewModel
+class AppSettingsViewModel @Inject constructor(
 	private val themeSettings: ThemeSettingsRepository,
 	config: AppConfig,
 ) : ViewModel() {

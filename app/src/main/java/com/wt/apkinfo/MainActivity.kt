@@ -14,26 +14,35 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.wt.apkinfo.core.di.appContainer
+import com.wt.apkinfo.core.domain.model.AppConfig
 import com.wt.apkinfo.core.domain.model.ThemeMode
+import com.wt.apkinfo.core.domain.platform.CrashReporter
+import com.wt.apkinfo.core.ui.icons.AppIconLoader
 import com.wt.apkinfo.core.ui.icons.LocalAppIconLoader
+import com.wt.apkinfo.core.ui.platform.PlatformActions
 import com.wt.apkinfo.core.ui.platform.ProvidePlatformActions
 import com.wt.apkinfo.core.ui.settings.AppSettingsViewModel
 import com.wt.apkinfo.ui.ApkInfoApp
 import com.wt.apkinfo.ui.theme.ApkInfoTheme
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+	@Inject lateinit var config: AppConfig
+	@Inject lateinit var crashReporter: CrashReporter
+	@Inject lateinit var iconLoader: AppIconLoader
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		setTheme(R.style.Theme_ApkInfo)
 		enableEdgeToEdge()
 		super.onCreate(savedInstanceState)
-		val container = appContainer
 
 		setContent {
-			val settingsViewModel: AppSettingsViewModel = viewModel(factory = container.appSettings())
+			val settingsViewModel: AppSettingsViewModel = hiltViewModel()
 			val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
 			val darkTheme = when (themeMode) {
 				ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -50,11 +59,10 @@ class MainActivity : ComponentActivity() {
 				onDispose { }
 			}
 
-			ProvidePlatformActions(remember { container.platformActions(this) }) {
-				CompositionLocalProvider(LocalAppIconLoader provides container.iconLoader) {
+			ProvidePlatformActions(remember { PlatformActions.create(this, config.market, crashReporter) }) {
+				CompositionLocalProvider(LocalAppIconLoader provides iconLoader) {
 					ApkInfoTheme(darkTheme = darkTheme) {
 						ApkInfoApp(
-							viewModelFactories = container,
 							settingsViewModel = settingsViewModel,
 							apkExportEnabled = BuildConfig.FEATURE_APK_EXPORT,
 						)

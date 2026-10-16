@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.wt.apkinfo.core.ui.ViewModelFactories
 import com.wt.apkinfo.core.ui.platform.LocalUrlOpener
 import com.wt.apkinfo.core.ui.settings.AppSettingsViewModel
 import com.wt.apkinfo.ui.list.AboutDialog
@@ -26,7 +25,6 @@ import com.wt.apkinfo.ui.list.ThemeDialog
 /** Root of the mobile UI: navigation plus app-wide dialogs (theme, about). */
 @Composable
 fun ApkInfoApp(
-	viewModelFactories: ViewModelFactories,
 	settingsViewModel: AppSettingsViewModel,
 	apkExportEnabled: Boolean,
 ) {
@@ -35,7 +33,6 @@ fun ApkInfoApp(
 
 	Box(Modifier.fillMaxSize()) {
 		ApkInfoNavigation(
-			viewModelFactories = viewModelFactories,
 			apkExportEnabled = apkExportEnabled,
 			onThemeClick = { showThemeDialog = true },
 			onAboutClick = { showAboutDialog = true },

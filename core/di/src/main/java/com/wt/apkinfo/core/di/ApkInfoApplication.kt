@@ -1,38 +1,42 @@
 package com.wt.apkinfo.core.di
 
 import android.app.Application
-import android.content.Context
 import android.os.StrictMode
 import com.wt.apkinfo.core.domain.model.AppConfig
+import com.wt.apkinfo.core.domain.platform.CrashReporter
+import com.wt.apkinfo.core.domain.repository.ThemeSettingsRepository
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-/** Base Application shared by the mobile and TV apps; owns the [AppContainer]. */
+/**
+ * Base Application shared by the mobile and TV apps. Subclasses are annotated with
+ * `@HiltAndroidApp`, so the fields below are injected right before [onCreate] runs.
+ */
 abstract class ApkInfoApplication : Application() {
 
-	lateinit var container: AppContainer
-		private set
+	@Inject lateinit var config: AppConfig
 
-	protected abstract fun createConfig(): AppConfig
+	/** Crash reporting must start right away, so it is injected eagerly. */
+	@Inject lateinit var crashReporter: CrashReporter
+
+	@Inject @ApplicationScope lateinit var appScope: CoroutineScope
+
+	@Inject lateinit var themeSettings: Lazy<ThemeSettingsRepository>
 
 	override fun onCreate() {
-		val config = createConfig()
 		if (config.isDebug) {
 			StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())
 		}
 		super.onCreate()
-		container = AppContainer(this, config)
-		// Crash reporting must start right away; the rest is warmed up off the main thread.
-		container.crashReporter
-		container.appScope.launch(Dispatchers.IO) {
-			container.warmUp()
-			onBackgroundInit(container)
+		appScope.launch(Dispatchers.IO) {
+			// Reads preferences once, off the main thread, before the first screen needs them.
+			themeSettings.get()
+			onBackgroundInit()
 		}
 	}
 
 	/** Called on a background thread right after start - for non-critical initialization. */
-	protected open suspend fun onBackgroundInit(container: AppContainer) = Unit
+	protected open suspend fun onBackgroundInit() = Unit
 }
-
-val Context.appContainer: AppContainer
-	get() = (applicationContext as ApkInfoApplication).container

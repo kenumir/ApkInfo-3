@@ -1,5 +1,6 @@
 plugins {
 	alias(libs.plugins.android.library)
+	alias(libs.plugins.ksp)
 }
 
 android {
@@ -22,4 +23,6 @@ android {
 dependencies {
 	api(project(":core:ui"))
 	implementation(project(":core:data"))
+	api(libs.hilt.android)
+	ksp(libs.hilt.compiler)
 }

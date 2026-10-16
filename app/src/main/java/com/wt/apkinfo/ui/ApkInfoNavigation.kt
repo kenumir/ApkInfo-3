@@ -4,12 +4,13 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.wt.apkinfo.core.ui.ViewModelFactories
+import com.wt.apkinfo.core.ui.apk.ApkFilesViewModel
+import com.wt.apkinfo.core.ui.details.AppDetailsViewModel
 import com.wt.apkinfo.core.ui.navigation.pop
 import com.wt.apkinfo.core.ui.navigation.rememberSaveableBackStack
 import com.wt.apkinfo.ui.apk.ApkFilesScreen
@@ -47,7 +48,6 @@ sealed interface Route {
  */
 @Composable
 fun ApkInfoNavigation(
-	viewModelFactories: ViewModelFactories,
 	apkExportEnabled: Boolean,
 	onThemeClick: () -> Unit,
 	onAboutClick: () -> Unit,
@@ -74,7 +74,7 @@ fun ApkInfoNavigation(
 		entryProvider = entryProvider {
 			entry<Route.AppList> {
 				AppListScreen(
-					viewModel = viewModel(factory = viewModelFactories.appList()),
+					viewModel = hiltViewModel(),
 					onAppClick = { backStack.add(Route.AppDetails(it)) },
 					onThemeClick = onThemeClick,
 					onAboutClick = onAboutClick,
@@ -82,7 +82,7 @@ fun ApkInfoNavigation(
 			}
 			entry<Route.AppDetails> { route ->
 				AppDetailsScreen(
-					viewModel = viewModel(factory = viewModelFactories.appDetails(route.packageName)),
+					viewModel = hiltViewModel<AppDetailsViewModel, AppDetailsViewModel.Factory> { it.create(route.packageName) },
 					onBack = pop,
 					onShowApkFiles = if (apkExportEnabled) {
 						{ backStack.add(Route.ApkFiles(route.packageName)) }
@@ -93,7 +93,7 @@ fun ApkInfoNavigation(
 			}
 			entry<Route.ApkFiles> { route ->
 				ApkFilesScreen(
-					viewModel = viewModel(factory = viewModelFactories.apkFiles(route.packageName)),
+					viewModel = hiltViewModel<ApkFilesViewModel, ApkFilesViewModel.Factory> { it.create(route.packageName) },
 					onBack = pop,
 				)
 			}

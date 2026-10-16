@@ -9,6 +9,7 @@ import com.wt.apkinfo.core.domain.model.AppEntry
 import com.wt.apkinfo.core.domain.policy.ContentPolicy
 import com.wt.apkinfo.core.domain.repository.FilterSettingsRepository
 import com.wt.apkinfo.core.domain.repository.InstalledAppsRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 @Immutable
 data class AppListUiState(
@@ -28,13 +30,21 @@ data class AppListUiState(
 	val resultKey: Int = 0,
 )
 
-class AppListViewModel(
+@HiltViewModel
+class AppListViewModel internal constructor(
 	installedAppsRepository: InstalledAppsRepository,
 	private val filterSettings: FilterSettingsRepository,
 	contentPolicy: ContentPolicy,
-	private val listFilter: AppListFilter = AppListFilter(),
-	computeDispatcher: CoroutineDispatcher = Dispatchers.Default,
+	private val listFilter: AppListFilter,
+	computeDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
+
+	@Inject
+	constructor(
+		installedAppsRepository: InstalledAppsRepository,
+		filterSettings: FilterSettingsRepository,
+		contentPolicy: ContentPolicy,
+	) : this(installedAppsRepository, filterSettings, contentPolicy, AppListFilter(), Dispatchers.Default)
 
 	private val _query = MutableStateFlow("")
 	val query: StateFlow<String> = _query.asStateFlow()

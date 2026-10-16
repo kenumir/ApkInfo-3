@@ -6,6 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.wt.apkinfo.core.domain.model.ApkFile
 import com.wt.apkinfo.core.domain.platform.CrashReporter
 import com.wt.apkinfo.core.domain.repository.ApkFilesRepository
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,11 +27,17 @@ data class ApkFilesUiState(
 	val error: String? = null,
 )
 
-class ApkFilesViewModel(
-	private val packageName: String,
+@HiltViewModel(assistedFactory = ApkFilesViewModel.Factory::class)
+class ApkFilesViewModel @AssistedInject constructor(
+	@Assisted private val packageName: String,
 	private val repository: ApkFilesRepository,
 	private val crashReporter: CrashReporter,
 ) : ViewModel() {
+
+	@AssistedFactory
+	interface Factory {
+		fun create(packageName: String): ApkFilesViewModel
+	}
 
 	private val _uiState = MutableStateFlow(ApkFilesUiState())
 	val uiState: StateFlow<ApkFilesUiState> = _uiState.asStateFlow()
