@@ -4,21 +4,55 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.wt.apkinfo.BuildConfig
-import com.wt.apkinfo.core.ui.Route
-import com.wt.apkinfo.core.ui.pop
-import com.wt.apkinfo.core.ui.rememberRouteBackStack
+import com.wt.apkinfo.core.ui.ViewModelFactories
+import com.wt.apkinfo.core.ui.navigation.pop
+import com.wt.apkinfo.core.ui.navigation.rememberSaveableBackStack
 import com.wt.apkinfo.ui.apk.ApkFilesScreen
 import com.wt.apkinfo.ui.details.AppDetailsScreen
 import com.wt.apkinfo.ui.list.AppListScreen
 
+/** Mobile destinations. */
+sealed interface Route {
+	data object AppList : Route
+	data class AppDetails(val packageName: String) : Route
+	/** Only in builds distributed outside Google Play. */
+	data class ApkFiles(val packageName: String) : Route
+
+	companion object {
+		fun encode(route: Route): String = when (route) {
+			AppList -> "list"
+			is AppDetails -> DETAILS + route.packageName
+			is ApkFiles -> APK_FILES + route.packageName
+		}
+
+		fun decode(value: String): Route = when {
+			value.startsWith(DETAILS) -> AppDetails(value.removePrefix(DETAILS))
+			value.startsWith(APK_FILES) -> ApkFiles(value.removePrefix(APK_FILES))
+			else -> AppList
+		}
+
+		private const val DETAILS = "details:"
+		private const val APK_FILES = "apk:"
+	}
+}
+
+/**
+ * Each entry creates its ViewModel (scoped to the entry by the ViewModel store decorator)
+ * and hands it to the screen - screens never look up dependencies themselves.
+ */
 @Composable
-fun ApkInfoNavigation() {
-	val backStack = rememberRouteBackStack()
+fun ApkInfoNavigation(
+	viewModelFactories: ViewModelFactories,
+	apkExportEnabled: Boolean,
+	onThemeClick: () -> Unit,
+	onAboutClick: () -> Unit,
+) {
+	val backStack = rememberSaveableBackStack<Route>(Route.AppList, Route::encode, Route::decode)
 	val pop: () -> Unit = { backStack.pop() }
 
 	NavDisplay(
@@ -39,13 +73,18 @@ fun ApkInfoNavigation() {
 		},
 		entryProvider = entryProvider {
 			entry<Route.AppList> {
-				AppListScreen(onAppClick = { backStack.add(Route.AppDetails(it)) })
+				AppListScreen(
+					viewModel = viewModel(factory = viewModelFactories.appList()),
+					onAppClick = { backStack.add(Route.AppDetails(it)) },
+					onThemeClick = onThemeClick,
+					onAboutClick = onAboutClick,
+				)
 			}
 			entry<Route.AppDetails> { route ->
 				AppDetailsScreen(
-					packageName = route.packageName,
+					viewModel = viewModel(factory = viewModelFactories.appDetails(route.packageName)),
 					onBack = pop,
-					onShowApkFiles = if (BuildConfig.FEATURE_APK_EXPORT) {
+					onShowApkFiles = if (apkExportEnabled) {
 						{ backStack.add(Route.ApkFiles(route.packageName)) }
 					} else {
 						null
@@ -53,7 +92,10 @@ fun ApkInfoNavigation() {
 				)
 			}
 			entry<Route.ApkFiles> { route ->
-				ApkFilesScreen(packageName = route.packageName, onBack = pop)
+				ApkFilesScreen(
+					viewModel = viewModel(factory = viewModelFactories.apkFiles(route.packageName)),
+					onBack = pop,
+				)
 			}
 		},
 	)

@@ -33,31 +33,27 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.di.LocalAppActions
-import com.wt.apkinfo.core.di.LocalAppContainer
-import com.wt.apkinfo.core.model.ApkFile
-import com.wt.apkinfo.core.ui.ApkFilesViewModel
-import com.wt.apkinfo.core.ui.Formatters
+import com.wt.apkinfo.core.domain.model.ApkFile
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.apk.ApkFilesUiState
+import com.wt.apkinfo.core.ui.apk.ApkFilesViewModel
+import com.wt.apkinfo.core.ui.format.Formatters
+import com.wt.apkinfo.core.ui.platform.LocalFileSharer
 import java.io.File
 
 private const val MIME_APK = "application/vnd.android.package-archive"
 private const val MIME_ZIP = "application/zip"
 
 /** APK files of a package (base + splits) with sharing - only in builds distributed outside Google Play. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ApkFilesScreen(packageName: String, onBack: () -> Unit) {
-	val container = LocalAppContainer.current
-	val viewModel: ApkFilesViewModel = viewModel(factory = container.apkFilesViewModelFactory(packageName))
+fun ApkFilesScreen(viewModel: ApkFilesViewModel, onBack: () -> Unit) {
 	val state by viewModel.uiState.collectAsStateWithLifecycle()
-	val actions = LocalAppActions.current
+	val fileSharer = LocalFileSharer.current
 	val context = LocalContext.current
 
 	LaunchedEffect(state.archive) {
 		state.archive?.let {
-			actions.shareFile(it, MIME_ZIP)
+			fileSharer.share(it, MIME_ZIP)
 			viewModel.onArchiveShared()
 		}
 	}
@@ -68,6 +64,22 @@ fun ApkFilesScreen(packageName: String, onBack: () -> Unit) {
 		}
 	}
 
+	ApkFilesContent(
+		state = state,
+		onBack = onBack,
+		onCreateArchive = viewModel::createArchive,
+		onShareFile = { fileSharer.share(File(it.path), MIME_APK) },
+	)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ApkFilesContent(
+	state: ApkFilesUiState,
+	onBack: () -> Unit,
+	onCreateArchive: () -> Unit,
+	onShareFile: (ApkFile) -> Unit,
+) {
 	Scaffold(
 		containerColor = MaterialTheme.colorScheme.background,
 		topBar = {
@@ -83,7 +95,7 @@ fun ApkFilesScreen(packageName: String, onBack: () -> Unit) {
 						state.isArchiving -> Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
 							CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
 						}
-						state.files.isNotEmpty() -> IconButton(onClick = viewModel::createArchive) {
+						state.files.isNotEmpty() -> IconButton(onClick = onCreateArchive) {
 							Icon(painterResource(R.drawable.archive_arrow_down), stringResource(R.string.share_as_zip))
 						}
 					}
@@ -97,9 +109,11 @@ fun ApkFilesScreen(packageName: String, onBack: () -> Unit) {
 				CircularProgressIndicator()
 			}
 		} else {
-			LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding())) {
+			LazyColumn(
+				contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()),
+			) {
 				items(state.files, key = { it.path }) { file ->
-					ApkFileRow(file = file, onClick = { actions.shareFile(File(file.path), MIME_APK) })
+					ApkFileRow(file = file, onClick = { onShareFile(file) })
 				}
 			}
 		}

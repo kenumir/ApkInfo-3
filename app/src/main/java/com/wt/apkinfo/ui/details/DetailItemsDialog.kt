@@ -1,6 +1,7 @@
 package com.wt.apkinfo.ui.details
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,19 +15,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.wt.apkinfo.core.model.DetailItem
+import com.wt.apkinfo.core.ui.details.DetailRowUi
+import com.wt.apkinfo.core.ui.details.DetailSectionUi
+import com.wt.apkinfo.core.ui.details.clipboardText
+import com.wt.apkinfo.core.ui.text.asString
 
-/** List dialog of a "More info" section; tapping an item copies it to the clipboard. */
+/** List dialog of a "More info" section; tapping a row copies it to the clipboard. */
 @Composable
-fun DetailItemsDialog(
-	title: String,
-	items: List<DetailItem>,
-	onItemClick: (DetailItem) -> Unit,
+fun DetailRowsDialog(
+	section: DetailSectionUi,
+	onCopy: (String) -> Unit,
 	onDismiss: () -> Unit,
 ) {
 	Dialog(onDismissRequest = onDismiss) {
@@ -36,13 +38,14 @@ fun DetailItemsDialog(
 		) {
 			Column {
 				Text(
-					text = title,
+					text = section.title.asString(),
 					style = MaterialTheme.typography.headlineSmall,
 					modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp),
 				)
 				LazyColumn(Modifier.weight(1f, fill = false)) {
-					items(items) { item ->
-						DetailItemRow(item = item, onClick = { onItemClick(item) })
+					items(section.rows) { row ->
+						val text = row.clipboardText()
+						DetailRow(row = row, onClick = { onCopy(text) })
 					}
 				}
 				Spacer(Modifier.height(16.dp))
@@ -52,28 +55,27 @@ fun DetailItemsDialog(
 }
 
 @Composable
-private fun DetailItemRow(item: DetailItem, onClick: () -> Unit) {
+private fun DetailRow(row: DetailRowUi, onClick: () -> Unit) {
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
 			.heightIn(min = 56.dp)
 			.clickable(onClick = onClick)
 			.padding(horizontal = 24.dp, vertical = 8.dp),
-		verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-		horizontalAlignment = Alignment.Start,
+		verticalArrangement = Arrangement.Center,
 	) {
-		item.caption?.let {
-			Text(text = it, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+		row.caption?.let {
+			Text(text = it.asString(), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
 		}
 		Text(
-			text = item.value,
+			text = row.value.asString(),
 			fontSize = 16.sp,
 			color = MaterialTheme.colorScheme.onSurface,
-			modifier = Modifier.padding(top = if (item.caption != null) 2.dp else 0.dp),
+			modifier = Modifier.padding(top = if (row.caption != null) 2.dp else 0.dp),
 		)
-		item.extra?.let {
+		row.extra?.let {
 			Text(
-				text = it,
+				text = it.asString(),
 				fontSize = 16.sp,
 				color = MaterialTheme.colorScheme.onSurface,
 				modifier = Modifier.padding(top = 2.dp),

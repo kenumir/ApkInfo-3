@@ -29,8 +29,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.ui.FilterOptionUi
+import com.wt.apkinfo.core.domain.filter.FilterChoice
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.list.FilterUi
+import com.wt.apkinfo.core.ui.text.asString
 import com.wt.apkinfo.ui.theme.LocalExtraColors
 
 private val GroupRadius = 9.dp
@@ -39,18 +41,18 @@ private val GroupRadius = 9.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilterBottomSheet(
-	title: String,
-	options: List<FilterOptionUi>,
-	onSelect: (Int) -> Unit,
+	filter: FilterUi,
+	onSelect: (FilterChoice) -> Unit,
 	onDismiss: () -> Unit,
 ) {
 	val colors = LocalExtraColors.current
+	val options = filter.options
 	ModalBottomSheet(
 		onDismissRequest = onDismiss,
 		sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 	) {
 		Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
-			Text(text = title, style = MaterialTheme.typography.titleLarge)
+			Text(text = filter.title.asString(), style = MaterialTheme.typography.titleLarge)
 			Column(
 				Modifier
 					.padding(top = 16.dp)
@@ -70,7 +72,11 @@ fun FilterBottomSheet(
 							.heightIn(min = 48.dp)
 							.clip(shape)
 							.background(if (option.selected) colors.filterChip else Color.Transparent)
-							.selectable(selected = option.selected, role = Role.RadioButton, onClick = { onSelect(index) })
+							.selectable(
+								selected = option.selected,
+								role = Role.RadioButton,
+								onClick = { onSelect(option.choice) },
+							)
 							.padding(horizontal = 16.dp, vertical = 8.dp),
 						verticalAlignment = Alignment.CenterVertically,
 					) {
@@ -84,7 +90,7 @@ fun FilterBottomSheet(
 							}
 						}
 						Text(
-							text = option.label,
+							text = option.label.asString(),
 							fontSize = 16.sp,
 							modifier = Modifier.padding(start = 16.dp),
 						)

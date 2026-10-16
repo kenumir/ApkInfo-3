@@ -36,3 +36,6 @@ google-services.json
 *.hprof
 
 _work
+
+# Built APKs for manual distribution
+dist/

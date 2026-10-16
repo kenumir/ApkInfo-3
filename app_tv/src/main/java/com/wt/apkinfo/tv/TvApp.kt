@@ -2,8 +2,8 @@ package com.wt.apkinfo.tv
 
 import com.wt.apkinfo.core.di.ApkInfoApplication
 import com.wt.apkinfo.core.di.AppContainer
-import com.wt.apkinfo.core.model.AppConfig
-import com.wt.apkinfo.core.model.Market
+import com.wt.apkinfo.core.domain.model.AppConfig
+import com.wt.apkinfo.core.domain.model.Market
 import com.wt.userinfo.UserInfoStartup
 
 class TvApp : ApkInfoApplication() {
@@ -13,7 +13,6 @@ class TvApp : ApkInfoApplication() {
 		market = Market.fromBuildValue(BuildConfig.BUILD_FOR_MARKET),
 		isDebug = BuildConfig.DEBUG,
 		isTv = true,
-		apkExportEnabled = false,
 	)
 
 	override suspend fun onBackgroundInit(container: AppContainer) {

@@ -19,52 +19,69 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.di.LocalAppContainer
-import com.wt.apkinfo.core.icons.AppIcon
-import com.wt.apkinfo.core.model.AppEntry
-import com.wt.apkinfo.core.ui.AppListUiState
-import com.wt.apkinfo.core.ui.AppListViewModel
-import com.wt.apkinfo.core.ui.FilterKind
-import com.wt.apkinfo.core.ui.Formatters
-import com.wt.apkinfo.core.ui.filterOptions
-import com.wt.apkinfo.core.ui.selectFilterOption
+import com.wt.apkinfo.core.domain.filter.FilterChoice
+import com.wt.apkinfo.core.domain.filter.FilterKind
+import com.wt.apkinfo.core.domain.model.AppEntry
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.format.Formatters
+import com.wt.apkinfo.core.ui.icons.AppIcon
+import com.wt.apkinfo.core.ui.list.AppListUiState
+import com.wt.apkinfo.core.ui.list.AppListViewModel
+import com.wt.apkinfo.core.ui.list.FilterUi
+import com.wt.apkinfo.core.ui.settings.AboutUi
+import com.wt.apkinfo.core.ui.text.asString
 import com.wt.apkinfo.tv.ui.common.TvScreenPadding
 import com.wt.apkinfo.tv.ui.common.TvSectionLabel
 
 private const val FOCUS_RETRY_FRAMES = 30
+
+@Composable
+fun TvAppListScreen(viewModel: AppListViewModel, about: AboutUi, onAppClick: (String) -> Unit) {
+	val state by viewModel.uiState.collectAsStateWithLifecycle()
+	val query by viewModel.query.collectAsStateWithLifecycle()
+	TvAppListContent(
+		state = state,
+		query = query,
+		about = about,
+		onQueryChange = viewModel::onQueryChange,
+		onFilterChoice = viewModel::onFilterChoice,
+		onAppClick = onAppClick,
+	)
+}
 
 /**
  * TV home: filters, search and about in a left column, applications on the right.
  * Everything is reachable with the D-pad; options open in dialogs instead of bottom sheets.
  */
 @Composable
-fun TvAppListScreen(onAppClick: (String) -> Unit) {
-	val container = LocalAppContainer.current
-	val viewModel: AppListViewModel = viewModel(factory = container.appListViewModelFactory())
-	val state by viewModel.uiState.collectAsStateWithLifecycle()
-	val query by viewModel.query.collectAsStateWithLifecycle()
-
+fun TvAppListContent(
+	state: AppListUiState,
+	query: String,
+	about: AboutUi,
+	onQueryChange: (String) -> Unit,
+	onFilterChoice: (FilterChoice) -> Unit,
+	onAppClick: (String) -> Unit,
+) {
 	var openFilter by rememberSaveable { mutableStateOf<FilterKind?>(null) }
 	var showSearch by rememberSaveable { mutableStateOf(false) }
 	var showAbout by rememberSaveable { mutableStateOf(false) }
@@ -75,7 +92,7 @@ fun TvAppListScreen(onAppClick: (String) -> Unit) {
 			.padding(TvScreenPadding)
 	) {
 		SidePanel(
-			state = state,
+			filters = state.filters,
 			query = query,
 			onSearchClick = { showSearch = true },
 			onFilterClick = { openFilter = it },
@@ -86,32 +103,27 @@ fun TvAppListScreen(onAppClick: (String) -> Unit) {
 		AppsColumn(state = state, onAppClick = onAppClick, modifier = Modifier.weight(1f))
 	}
 
-	openFilter?.let { kind ->
+	state.filters.firstOrNull { it.kind == openFilter }?.let { filter ->
 		TvFilterDialog(
-			title = stringResource(kind.titleRes),
-			options = filterOptions(kind, state.filters),
-			onSelect = { index ->
-				viewModel.selectFilterOption(kind, index)
+			filter = filter,
+			onSelect = { choice ->
+				onFilterChoice(choice)
 				openFilter = null
 			},
 			onDismiss = { openFilter = null },
 		)
 	}
 	if (showSearch) {
-		TvSearchDialog(
-			query = query,
-			onQueryChange = viewModel::onQueryChange,
-			onDismiss = { showSearch = false },
-		)
+		TvSearchDialog(query = query, onQueryChange = onQueryChange, onDismiss = { showSearch = false })
 	}
 	if (showAbout) {
-		TvAboutDialog(versionName = container.config.versionName, onDismiss = { showAbout = false })
+		TvAboutDialog(about = about, onDismiss = { showAbout = false })
 	}
 }
 
 @Composable
 private fun SidePanel(
-	state: AppListUiState,
+	filters: List<FilterUi>,
 	query: String,
 	onSearchClick: () -> Unit,
 	onFilterClick: (FilterKind) -> Unit,
@@ -151,13 +163,12 @@ private fun SidePanel(
 			)
 		}
 		item { TvSectionLabel(stringResource(R.string.filters_and_sort)) }
-		items(FilterKind.entries) { kind ->
-			val value = filterOptions(kind, state.filters).firstOrNull { it.selected }?.label.orEmpty()
+		items(filters, key = { it.kind }) { filter ->
 			ListItem(
 				selected = false,
-				onClick = { onFilterClick(kind) },
-				overlineContent = { Text(stringResource(kind.titleRes)) },
-				headlineContent = { Text(value, maxLines = 1) },
+				onClick = { onFilterClick(filter.kind) },
+				overlineContent = { Text(filter.title.asString()) },
+				headlineContent = { Text(filter.selected.label.asString(), maxLines = 1) },
 				trailingContent = { Icon(painterResource(R.drawable.ic_arrow_drop_down_24), contentDescription = null) },
 			)
 		}
@@ -185,11 +196,10 @@ private fun AppsColumn(state: AppListUiState, onAppClick: (String) -> Unit, modi
 			pendingFocus = state.apps.firstOrNull()?.packageName
 		}
 	}
-	val resultKey = (state.filters to state.query).hashCode()
-	var shownResultKey by rememberSaveable { mutableStateOf(resultKey) }
-	LaunchedEffect(resultKey, state.isLoading) {
-		if (!state.isLoading && resultKey != shownResultKey) {
-			shownResultKey = resultKey
+	var shownResultKey by rememberSaveable { mutableIntStateOf(state.resultKey) }
+	LaunchedEffect(state.resultKey, state.isLoading) {
+		if (!state.isLoading && state.resultKey != shownResultKey) {
+			shownResultKey = state.resultKey
 			listState.scrollToItem(0)
 		}
 	}

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -48,42 +49,67 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.di.LocalAppActions
-import com.wt.apkinfo.core.di.LocalAppContainer
-import com.wt.apkinfo.core.icons.AppIcon
-import com.wt.apkinfo.core.model.AppDetails
-import com.wt.apkinfo.core.model.DetailSection
-import com.wt.apkinfo.core.ui.AppDetailsUiState
-import com.wt.apkinfo.core.ui.AppDetailsViewModel
-import com.wt.apkinfo.core.ui.Formatters
-import com.wt.apkinfo.core.ui.titleRes
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.details.AppDetailsUi
+import com.wt.apkinfo.core.ui.details.AppDetailsUiState
+import com.wt.apkinfo.core.ui.details.AppDetailsViewModel
+import com.wt.apkinfo.core.ui.details.DetailRowUi
+import com.wt.apkinfo.core.ui.details.DetailSectionUi
+import com.wt.apkinfo.core.ui.details.PropertyUi
+import com.wt.apkinfo.core.ui.icons.AppIcon
+import com.wt.apkinfo.core.ui.platform.LocalAppLauncher
+import com.wt.apkinfo.core.ui.platform.LocalClipboard
+import com.wt.apkinfo.core.ui.text.UiText
+import com.wt.apkinfo.core.ui.text.asString
+import com.wt.apkinfo.ui.theme.ApkInfoTheme
 import com.wt.apkinfo.ui.theme.LocalExtraColors
 
 /**
  * @param onShowApkFiles opens the APK files screen; `null` when sharing APKs is not available.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppDetailsScreen(
-	packageName: String,
+	viewModel: AppDetailsViewModel,
 	onBack: () -> Unit,
 	onShowApkFiles: (() -> Unit)?,
 ) {
-	val container = LocalAppContainer.current
-	val viewModel: AppDetailsViewModel = viewModel(factory = container.appDetailsViewModelFactory(packageName))
 	val state by viewModel.uiState.collectAsStateWithLifecycle()
-	val actions = LocalAppActions.current
-	var openSection by rememberSaveable { mutableStateOf<DetailSection?>(null) }
-
 	if (state == AppDetailsUiState.NotFound) {
 		LaunchedEffect(Unit) { onBack() }
 	}
-	val details = (state as? AppDetailsUiState.Success)?.details
+	val launcher = LocalAppLauncher.current
+	val clipboard = LocalClipboard.current
+	AppDetailsContent(
+		details = (state as? AppDetailsUiState.Success)?.details,
+		onBack = onBack,
+		onLaunch = { launcher.launch(it, preferLeanback = false) },
+		onUninstall = launcher::uninstall,
+		onSystemDetails = launcher::openSystemDetails,
+		onFindInStore = launcher::openInStore,
+		onCopy = clipboard::copy,
+		onShowApkFiles = onShowApkFiles,
+	)
+}
+
+/** Stateless details screen; [details] `null` shows the loader. Package-name callbacks get the shown app. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppDetailsContent(
+	details: AppDetailsUi?,
+	onBack: () -> Unit,
+	onLaunch: (String) -> Unit,
+	onUninstall: (String) -> Unit,
+	onSystemDetails: (String) -> Unit,
+	onFindInStore: (String) -> Unit,
+	onCopy: (String) -> Unit,
+	onShowApkFiles: (() -> Unit)?,
+) {
+	var openSectionId by rememberSaveable { mutableStateOf<String?>(null) }
 
 	Scaffold(
 		containerColor = MaterialTheme.colorScheme.background,
@@ -98,8 +124,8 @@ fun AppDetailsScreen(
 				actions = {
 					if (details != null) {
 						DetailsMenu(
-							onFindInMarket = { actions.openInStore(packageName) },
-							onCopy = { actions.copyToClipboard(details.toClipboardText()) },
+							onFindInMarket = { onFindInStore(details.packageName) },
+							onCopy = { onCopy(details.clipboardText) },
 							onShare = onShowApkFiles,
 						)
 					}
@@ -113,23 +139,33 @@ fun AppDetailsScreen(
 				CircularProgressIndicator()
 			}
 		} else {
-			DetailsContent(
-				details = details,
-				onSectionClick = { openSection = it },
-				modifier = Modifier.padding(padding),
-			)
+			Column(
+				Modifier
+					.padding(padding)
+					.fillMaxSize()
+					.verticalScroll(rememberScrollState())
+			) {
+				Header(details)
+				ActionsCard(
+					canLaunch = details.canLaunch,
+					onLaunch = { onLaunch(details.packageName) },
+					onUninstall = { onUninstall(details.packageName) },
+					onInfo = { onSystemDetails(details.packageName) },
+				)
+				ListHeader(stringResource(R.string.properties))
+				details.properties.forEach { Property(it, onCopy) }
+				ListHeader(stringResource(R.string.more_info))
+				details.sections.forEach { section ->
+					SectionRow(title = section.title.asString(), onClick = { openSectionId = section.id })
+				}
+				Spacer(Modifier.height(24.dp))
+				Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
+			}
 		}
 	}
 
-	val section = openSection
-	if (section != null && details != null) {
-		val items = details.items(section)
-		DetailItemsDialog(
-			title = sectionTitle(section, items.size),
-			items = items,
-			onItemClick = { actions.copyToClipboard(it.toClipboardText()) },
-			onDismiss = { openSection = null },
-		)
+	details?.sections?.firstOrNull { it.id == openSectionId }?.let { section ->
+		DetailRowsDialog(section = section, onCopy = onCopy, onDismiss = { openSectionId = null })
 	}
 }
 
@@ -169,57 +205,7 @@ private fun DetailsMenu(onFindInMarket: () -> Unit, onCopy: () -> Unit, onShare:
 }
 
 @Composable
-private fun DetailsContent(
-	details: AppDetails,
-	onSectionClick: (DetailSection) -> Unit,
-	modifier: Modifier = Modifier,
-) {
-	val actions = LocalAppActions.current
-	Column(
-		modifier
-			.fillMaxSize()
-			.verticalScroll(rememberScrollState())
-	) {
-		Header(details)
-		ActionsCard(
-			canLaunch = details.hasLauncher || details.hasLeanbackLauncher,
-			onLaunch = { actions.launch(details.packageName, preferLeanback = false) },
-			onUninstall = { actions.uninstall(details.packageName) },
-			onInfo = { actions.openSystemDetails(details.packageName) },
-		)
-
-		ListHeader(stringResource(R.string.properties))
-		Property(stringResource(R.string.version_code), details.versionCode.toString())
-		Property(stringResource(R.string.sdk), stringResource(R.string.details_sdk, details.minSdk, details.targetSdk))
-		Property(
-			stringResource(R.string.time),
-			stringResource(
-				R.string.details_time,
-				Formatters.fullDate(details.firstInstallTime),
-				Formatters.fullDate(details.lastUpdateTime),
-			),
-		)
-		Property(stringResource(R.string.installer_package), details.installerPackage ?: stringResource(R.string.not_set))
-
-		ListHeader(stringResource(R.string.more_info))
-		DetailSection.entries.forEach { section ->
-			val count = details.items(section).size
-			if (count > 0) {
-				SectionRow(title = sectionTitle(section, count), onClick = { onSectionClick(section) })
-			}
-		}
-		Spacer(Modifier.height(24.dp))
-		Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
-	}
-}
-
-@Composable
-private fun sectionTitle(section: DetailSection, count: Int): String =
-	if (section == DetailSection.OTHER_PROPERTIES) stringResource(section.titleRes)
-	else stringResource(section.titleRes, count)
-
-@Composable
-private fun Header(details: AppDetails) {
+private fun Header(details: AppDetailsUi) {
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
@@ -230,17 +216,12 @@ private fun Header(details: AppDetails) {
 			AppIcon(
 				packageName = details.packageName,
 				size = 80.dp,
-				version = details.lastUpdateTime,
+				version = details.iconVersion,
 				modifier = Modifier.align(Alignment.Center),
 			)
-			val badge = when {
-				details.isDebuggable -> R.string.app_type_debug
-				details.isSystem -> R.string.app_type_system
-				else -> null
-			}
-			if (badge != null) {
+			details.badge?.let { badge ->
 				Text(
-					text = stringResource(badge).uppercase(),
+					text = badge.asString().uppercase(),
 					fontSize = 8.sp,
 					color = Color.White,
 					modifier = Modifier
@@ -259,7 +240,7 @@ private fun Header(details: AppDetails) {
 }
 
 @Composable
-private fun CenteredText(text: String, size: androidx.compose.ui.unit.TextUnit, color: Color, top: Int) {
+private fun CenteredText(text: String, size: TextUnit, color: Color, top: Int) {
 	Text(
 		text = text,
 		fontSize = size,
@@ -293,11 +274,7 @@ private fun ActionsCard(canLaunch: Boolean, onLaunch: () -> Unit, onUninstall: (
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.MainAction(
-	@DrawableRes icon: Int,
-	label: String,
-	onClick: () -> Unit,
-) {
+private fun RowScope.MainAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
 	Column(
 		modifier = Modifier
 			.weight(1f)
@@ -340,17 +317,17 @@ private fun ListHeader(text: String) {
 }
 
 @Composable
-private fun Property(key: String, value: String) {
-	val actions = LocalAppActions.current
+private fun Property(property: PropertyUi, onCopy: (String) -> Unit) {
+	val value = property.value.asString()
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
 			.heightIn(min = 56.dp)
-			.clickable { actions.copyToClipboard(value) }
+			.clickable { onCopy(value) }
 			.padding(horizontal = 16.dp),
 	) {
 		Text(
-			text = key,
+			text = property.label.asString(),
 			fontSize = 14.sp,
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
 			modifier = Modifier.padding(top = 16.dp),
@@ -385,6 +362,35 @@ private fun SectionRow(title: String, onClick: () -> Unit) {
 			painter = painterResource(R.drawable.ic_chevron_right),
 			contentDescription = null,
 			tint = MaterialTheme.colorScheme.onSurfaceVariant,
+		)
+	}
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AppDetailsContentPreview() {
+	ApkInfoTheme(darkTheme = false) {
+		AppDetailsContent(
+			details = AppDetailsUi(
+				packageName = "com.android.chrome",
+				name = "Chrome",
+				versionName = "141.0.7390.122",
+				iconVersion = 0,
+				badge = UiText.Plain("System"),
+				canLaunch = true,
+				properties = listOf(PropertyUi(UiText.Plain("Version code"), UiText.Plain("739012233"))),
+				sections = listOf(
+					DetailSectionUi("permissions", UiText.Plain("Permissions (1)"), listOf(DetailRowUi(UiText.Plain("android.permission.INTERNET")))),
+				),
+				clipboardText = "",
+			),
+			onBack = {},
+			onLaunch = {},
+			onUninstall = {},
+			onSystemDetails = {},
+			onFindInStore = {},
+			onCopy = {},
+			onShowApkFiles = null,
 		)
 	}
 }

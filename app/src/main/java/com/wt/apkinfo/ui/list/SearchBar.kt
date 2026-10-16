@@ -44,7 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wt.apkinfo.BuildConfig
-import com.wt.apkinfo.core.R
+import com.wt.apkinfo.core.ui.R
 import com.wt.apkinfo.ui.theme.LocalExtraColors
 import kotlin.math.roundToInt
 

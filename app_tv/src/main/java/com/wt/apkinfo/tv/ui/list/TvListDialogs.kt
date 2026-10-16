@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -32,33 +32,35 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.ui.FilterOptionUi
+import com.wt.apkinfo.core.domain.filter.FilterChoice
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.list.FilterUi
+import com.wt.apkinfo.core.ui.settings.AboutUi
+import com.wt.apkinfo.core.ui.text.asString
 import com.wt.apkinfo.tv.ui.common.TvListDialog
 
 @Composable
 fun TvFilterDialog(
-	title: String,
-	options: List<FilterOptionUi>,
-	onSelect: (Int) -> Unit,
+	filter: FilterUi,
+	onSelect: (FilterChoice) -> Unit,
 	onDismiss: () -> Unit,
 ) {
-	TvListDialog(title = title, onDismiss = onDismiss, width = 420.dp) {
-		itemsIndexed(options) { index, option ->
+	TvListDialog(title = filter.title.asString(), onDismiss = onDismiss, width = 420.dp) {
+		items(filter.options) { option ->
 			val focusRequester = remember { FocusRequester() }
 			if (option.selected) {
 				LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
 			}
 			ListItem(
 				selected = option.selected,
-				onClick = { onSelect(index) },
+				onClick = { onSelect(option.choice) },
 				modifier = Modifier.focusRequester(focusRequester),
 				leadingContent = {
 					Box(Modifier.size(24.dp)) {
 						if (option.selected) Icon(painterResource(R.drawable.ic_check_24), contentDescription = null)
 					}
 				},
-				headlineContent = { Text(option.label) },
+				headlineContent = { Text(option.label.asString()) },
 			)
 		}
 	}
@@ -106,7 +108,7 @@ fun TvSearchDialog(query: String, onQueryChange: (String) -> Unit, onDismiss: ()
 }
 
 @Composable
-fun TvAboutDialog(versionName: String, onDismiss: () -> Unit) {
+fun TvAboutDialog(about: AboutUi, onDismiss: () -> Unit) {
 	val focusRequester = remember { FocusRequester() }
 	LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
 	Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -118,7 +120,7 @@ fun TvAboutDialog(versionName: String, onDismiss: () -> Unit) {
 			Column(Modifier.padding(24.dp)) {
 				Text(stringResource(R.string.about_app), style = MaterialTheme.typography.headlineSmall)
 				Text(
-					text = stringResource(R.string.about_desc, versionName),
+					text = stringResource(R.string.about_desc, about.versionName),
 					style = MaterialTheme.typography.bodyLarge,
 					modifier = Modifier.padding(top = 16.dp),
 				)

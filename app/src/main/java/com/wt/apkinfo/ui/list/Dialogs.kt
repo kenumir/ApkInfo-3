@@ -17,31 +17,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.di.LocalAppActions
-import com.wt.apkinfo.core.di.LocalAppContainer
-import com.wt.apkinfo.core.model.ThemeMode
-import com.wt.apkinfo.core.ui.labelRes
-
-private const val AUTHOR_URL = "https://twitter.com/kenumir"
+import com.wt.apkinfo.core.domain.model.ThemeMode
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.settings.AboutUi
+import com.wt.apkinfo.core.ui.settings.ThemeOptionUi
+import com.wt.apkinfo.core.ui.text.asString
 
 @Composable
-fun ThemeDialog(current: ThemeMode, onSelect: (ThemeMode) -> Unit, onDismiss: () -> Unit) {
+fun ThemeDialog(
+	options: List<ThemeOptionUi>,
+	current: ThemeMode,
+	onSelect: (ThemeMode) -> Unit,
+	onDismiss: () -> Unit,
+) {
 	AlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.app_theme)) },
 		text = {
 			Column(Modifier.selectableGroup()) {
-				ThemeMode.entries.forEach { mode ->
+				options.forEach { option ->
+					val selected = option.mode == current
 					Row(
 						modifier = Modifier
 							.fillMaxWidth()
 							.heightIn(min = 48.dp)
-							.selectable(selected = mode == current, role = Role.RadioButton, onClick = { onSelect(mode) }),
+							.selectable(selected = selected, role = Role.RadioButton, onClick = { onSelect(option.mode) }),
 						verticalAlignment = Alignment.CenterVertically,
 					) {
-						RadioButton(selected = mode == current, onClick = null)
-						Text(stringResource(mode.labelRes), modifier = Modifier.padding(start = 16.dp))
+						RadioButton(selected = selected, onClick = null)
+						Text(option.label.asString(), modifier = Modifier.padding(start = 16.dp))
 					}
 				}
 			}
@@ -53,21 +57,16 @@ fun ThemeDialog(current: ThemeMode, onSelect: (ThemeMode) -> Unit, onDismiss: ()
 }
 
 @Composable
-fun AboutDialog(onDismiss: () -> Unit) {
-	val actions = LocalAppActions.current
-	val versionName = LocalAppContainer.current.config.versionName
+fun AboutDialog(about: AboutUi, onOpenAuthor: () -> Unit, onDismiss: () -> Unit) {
 	AlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.about_app)) },
-		text = { Text(stringResource(R.string.about_desc, versionName)) },
+		text = { Text(stringResource(R.string.about_desc, about.versionName)) },
 		confirmButton = {
 			TextButton(onClick = onDismiss) { Text(stringResource(R.string.label_ok)) }
 		},
 		dismissButton = {
-			TextButton(onClick = {
-				onDismiss()
-				actions.openUrl(AUTHOR_URL)
-			}) { Text(stringResource(R.string.about_open)) }
+			TextButton(onClick = onOpenAuthor) { Text(stringResource(R.string.about_open)) }
 		},
 	)
 }

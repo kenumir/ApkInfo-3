@@ -37,7 +37,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Icon
@@ -45,74 +44,65 @@ import androidx.tv.material3.ListItem
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.di.LocalAppActions
-import com.wt.apkinfo.core.di.LocalAppContainer
-import com.wt.apkinfo.core.icons.AppIcon
-import com.wt.apkinfo.core.model.AppDetails
-import com.wt.apkinfo.core.model.DetailSection
-import com.wt.apkinfo.core.ui.AppDetailsUiState
-import com.wt.apkinfo.core.ui.AppDetailsViewModel
-import com.wt.apkinfo.core.ui.Formatters
-import com.wt.apkinfo.core.ui.titleRes
+import com.wt.apkinfo.core.domain.platform.AppLauncher
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.details.AppDetailsUi
+import com.wt.apkinfo.core.ui.details.AppDetailsUiState
+import com.wt.apkinfo.core.ui.details.AppDetailsViewModel
+import com.wt.apkinfo.core.ui.details.DetailSectionUi
+import com.wt.apkinfo.core.ui.icons.AppIcon
+import com.wt.apkinfo.core.ui.platform.LocalAppLauncher
+import com.wt.apkinfo.core.ui.text.asString
 import com.wt.apkinfo.tv.ui.common.TvListDialog
 import com.wt.apkinfo.tv.ui.common.TvScreenPadding
 import com.wt.apkinfo.tv.ui.common.TvSectionLabel
 import com.wt.apkinfo.tv.ui.theme.BrandColor
+
+@Composable
+fun TvAppDetailsScreen(viewModel: AppDetailsViewModel, onBack: () -> Unit) {
+	val state by viewModel.uiState.collectAsStateWithLifecycle()
+	when (val current = state) {
+		AppDetailsUiState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+			Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyLarge)
+		}
+		AppDetailsUiState.NotFound -> LaunchedEffect(Unit) { onBack() }
+		is AppDetailsUiState.Success -> TvAppDetailsContent(current.details, LocalAppLauncher.current)
+	}
+}
 
 /**
  * TV details: app header and actions on the left, properties and "More info" sections on the right.
  * Copy / share actions from mobile are left out - they make no sense with a remote.
  */
 @Composable
-fun TvAppDetailsScreen(packageName: String, onBack: () -> Unit) {
-	val container = LocalAppContainer.current
-	val viewModel: AppDetailsViewModel = viewModel(factory = container.appDetailsViewModelFactory(packageName))
-	val state by viewModel.uiState.collectAsStateWithLifecycle()
-	var openSection by rememberSaveable { mutableStateOf<DetailSection?>(null) }
-
-	when (val current = state) {
-		AppDetailsUiState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-			Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyLarge)
-		}
-		AppDetailsUiState.NotFound -> LaunchedEffect(Unit) { onBack() }
-		is AppDetailsUiState.Success -> {
-			val details = current.details
-			Row(
-				Modifier
-					.fillMaxSize()
-					.padding(TvScreenPadding)
-			) {
-				HeaderPanel(details, Modifier.width(320.dp))
-				Spacer(Modifier.width(32.dp))
-				InfoList(details, onSectionClick = { openSection = it }, modifier = Modifier.weight(1f))
-			}
-			openSection?.let { section ->
-				val items = details.items(section)
-				TvListDialog(title = sectionTitle(section, items.size), onDismiss = { openSection = null }, width = 720.dp) {
-					items(items) { item ->
-						ListItem(
-							selected = false,
-							onClick = {},
-							overlineContent = item.caption?.let { { Text(it) } },
-							headlineContent = { Text(item.value) },
-							supportingContent = item.extra?.let { { Text(it) } },
-						)
-					}
-				}
+fun TvAppDetailsContent(details: AppDetailsUi, launcher: AppLauncher) {
+	var openSectionId by rememberSaveable { mutableStateOf<String?>(null) }
+	Row(
+		Modifier
+			.fillMaxSize()
+			.padding(TvScreenPadding)
+	) {
+		HeaderPanel(details, launcher, Modifier.width(320.dp))
+		Spacer(Modifier.width(32.dp))
+		InfoList(details, onSectionClick = { openSectionId = it.id }, modifier = Modifier.weight(1f))
+	}
+	details.sections.firstOrNull { it.id == openSectionId }?.let { section ->
+		TvListDialog(title = section.title.asString(), onDismiss = { openSectionId = null }, width = 720.dp) {
+			items(section.rows) { row ->
+				ListItem(
+					selected = false,
+					onClick = {},
+					overlineContent = row.caption?.let { { Text(it.asString()) } },
+					headlineContent = { Text(row.value.asString()) },
+					supportingContent = row.extra?.let { { Text(it.asString()) } },
+				)
 			}
 		}
 	}
 }
 
 @Composable
-private fun sectionTitle(section: DetailSection, count: Int): String =
-	if (section == DetailSection.OTHER_PROPERTIES) stringResource(section.titleRes)
-	else stringResource(section.titleRes, count)
-
-@Composable
-private fun HeaderPanel(details: AppDetails, modifier: Modifier = Modifier) {
-	val actions = LocalAppActions.current
+private fun HeaderPanel(details: AppDetailsUi, launcher: AppLauncher, modifier: Modifier = Modifier) {
 	val firstAction = remember { FocusRequester() }
 	LaunchedEffect(Unit) { runCatching { firstAction.requestFocus() } }
 
@@ -124,17 +114,12 @@ private fun HeaderPanel(details: AppDetails, modifier: Modifier = Modifier) {
 			AppIcon(
 				packageName = details.packageName,
 				size = 96.dp,
-				version = details.lastUpdateTime,
+				version = details.iconVersion,
 				modifier = Modifier.align(Alignment.Center),
 			)
-			val badge = when {
-				details.isDebuggable -> R.string.app_type_debug
-				details.isSystem -> R.string.app_type_system
-				else -> null
-			}
-			if (badge != null) {
+			details.badge?.let { badge ->
 				Text(
-					text = stringResource(badge).uppercase(),
+					text = badge.asString().uppercase(),
 					fontSize = 10.sp,
 					color = Color.White,
 					modifier = Modifier
@@ -174,23 +159,22 @@ private fun HeaderPanel(details: AppDetails, modifier: Modifier = Modifier) {
 				.padding(top = 24.dp)
 				.fillMaxWidth(),
 		) {
-			val canLaunch = details.hasLeanbackLauncher || details.hasLauncher
-			if (canLaunch) {
+			if (details.canLaunch) {
 				Button(
-					onClick = { actions.launch(details.packageName, preferLeanback = true) },
+					onClick = { launcher.launch(details.packageName, preferLeanback = true) },
 					modifier = Modifier.fillMaxWidth().focusRequester(firstAction),
 				) { ActionContent(R.drawable.ic_launch_action, stringResource(R.string.launch)) }
 			}
 			OutlinedButton(
-				onClick = { actions.openSystemDetails(details.packageName) },
-				modifier = Modifier.fillMaxWidth().let { if (canLaunch) it else it.focusRequester(firstAction) },
+				onClick = { launcher.openSystemDetails(details.packageName) },
+				modifier = Modifier.fillMaxWidth().let { if (details.canLaunch) it else it.focusRequester(firstAction) },
 			) { ActionContent(R.drawable.ic_info_outline_action, stringResource(R.string.more_info)) }
 			OutlinedButton(
-				onClick = { actions.uninstall(details.packageName) },
+				onClick = { launcher.uninstall(details.packageName) },
 				modifier = Modifier.fillMaxWidth(),
 			) { ActionContent(R.drawable.outline_delete, stringResource(R.string.action_uninstall)) }
 			OutlinedButton(
-				onClick = { actions.openInStore(details.packageName) },
+				onClick = { launcher.openInStore(details.packageName) },
 				modifier = Modifier.fillMaxWidth(),
 			) { ActionContent(R.drawable.ic_search_suggest, stringResource(R.string.find_in_market)) }
 		}
@@ -205,41 +189,28 @@ private fun ActionContent(@DrawableRes icon: Int, label: String) {
 }
 
 @Composable
-private fun InfoList(details: AppDetails, onSectionClick: (DetailSection) -> Unit, modifier: Modifier = Modifier) {
-	val properties = listOf(
-		stringResource(R.string.version_code) to details.versionCode.toString(),
-		stringResource(R.string.sdk) to stringResource(R.string.details_sdk, details.minSdk, details.targetSdk),
-		stringResource(R.string.time) to stringResource(
-			R.string.details_time,
-			Formatters.fullDate(details.firstInstallTime),
-			Formatters.fullDate(details.lastUpdateTime),
-		),
-		stringResource(R.string.installer_package) to (details.installerPackage ?: stringResource(R.string.not_set)),
-	)
-	val sections = DetailSection.entries.filter { details.items(it).isNotEmpty() }
-	val sectionTitles = sections.map { sectionTitle(it, details.items(it).size) }
-
+private fun InfoList(details: AppDetailsUi, onSectionClick: (DetailSectionUi) -> Unit, modifier: Modifier = Modifier) {
 	LazyColumn(
 		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		contentPadding = PaddingValues(bottom = 16.dp),
 	) {
 		item { TvSectionLabel(stringResource(R.string.properties), Modifier.padding(top = 0.dp)) }
-		items(properties) { (key, value) ->
+		items(details.properties) { property ->
 			// Focusable (no action) so the D-pad can scroll through the list.
 			ListItem(
 				selected = false,
 				onClick = {},
-				overlineContent = { Text(key) },
-				headlineContent = { Text(value) },
+				overlineContent = { Text(property.label.asString()) },
+				headlineContent = { Text(property.value.asString()) },
 			)
 		}
 		item { TvSectionLabel(stringResource(R.string.more_info)) }
-		items(sections.size) { index ->
+		items(details.sections, key = { it.id }) { section ->
 			ListItem(
 				selected = false,
-				onClick = { onSectionClick(sections[index]) },
-				headlineContent = { Text(sectionTitles[index]) },
+				onClick = { onSectionClick(section) },
+				headlineContent = { Text(section.title.asString()) },
 				trailingContent = { Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null) },
 			)
 		}

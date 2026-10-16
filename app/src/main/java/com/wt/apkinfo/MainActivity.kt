@@ -8,30 +8,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.tappableElement
-import androidx.compose.foundation.layout.windowInsetsBottomHeight
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.wt.apkinfo.core.di.LocalAppActions
-import com.wt.apkinfo.core.di.LocalAppContainer
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.wt.apkinfo.core.di.appContainer
-import com.wt.apkinfo.core.icons.LocalAppIconLoader
-import com.wt.apkinfo.core.model.ThemeMode
-import com.wt.apkinfo.ui.ApkInfoNavigation
+import com.wt.apkinfo.core.domain.model.ThemeMode
+import com.wt.apkinfo.core.ui.icons.LocalAppIconLoader
+import com.wt.apkinfo.core.ui.platform.ProvidePlatformActions
+import com.wt.apkinfo.core.ui.settings.AppSettingsViewModel
+import com.wt.apkinfo.ui.ApkInfoApp
 import com.wt.apkinfo.ui.theme.ApkInfoTheme
 
 class MainActivity : ComponentActivity() {
@@ -43,7 +33,8 @@ class MainActivity : ComponentActivity() {
 		val container = appContainer
 
 		setContent {
-			val themeMode by container.settings.themeMode.collectAsStateWithLifecycle()
+			val settingsViewModel: AppSettingsViewModel = viewModel(factory = container.appSettings())
+			val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
 			val darkTheme = when (themeMode) {
 				ThemeMode.SYSTEM -> isSystemInDarkTheme()
 				ThemeMode.LIGHT -> false
@@ -59,21 +50,13 @@ class MainActivity : ComponentActivity() {
 				onDispose { }
 			}
 
-			CompositionLocalProvider(
-				LocalAppContainer provides container,
-				LocalAppIconLoader provides container.iconLoader,
-				LocalAppActions provides remember { container.appActions(this) },
-			) {
-				ApkInfoTheme(darkTheme = darkTheme) {
-					Box(Modifier.fillMaxSize()) {
-						ApkInfoNavigation()
-						// Translucent bar behind 3-button navigation (tappable insets are 0 with gestures).
-						Spacer(
-							Modifier
-								.align(Alignment.BottomCenter)
-								.fillMaxWidth()
-								.windowInsetsBottomHeight(WindowInsets.tappableElement)
-								.background(MaterialTheme.colorScheme.background.copy(alpha = 0.9f))
+			ProvidePlatformActions(remember { container.platformActions(this) }) {
+				CompositionLocalProvider(LocalAppIconLoader provides container.iconLoader) {
+					ApkInfoTheme(darkTheme = darkTheme) {
+						ApkInfoApp(
+							viewModelFactories = container,
+							settingsViewModel = settingsViewModel,
+							apkExportEnabled = BuildConfig.FEATURE_APK_EXPORT,
 						)
 					}
 				}

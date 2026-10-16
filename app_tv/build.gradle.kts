@@ -92,6 +92,10 @@ android {
 	}
 }
 
+composeCompiler {
+	stabilityConfigurationFiles.add(rootProject.layout.projectDirectory.file("compose-stability.conf"))
+}
+
 bugsnag {
 	uploadNdkMappings = false
 	// -PskipBugsnagUpload: release build without uploading the R8 mapping / build report to Bugsnag
@@ -101,7 +105,7 @@ bugsnag {
 }
 
 dependencies {
-	implementation(project(":core"))
+	implementation(project(":core:di"))
 	implementation(project(":userinfo"))
 	implementation(libs.androidx.activity.compose)
 	implementation(libs.androidx.tv.material)

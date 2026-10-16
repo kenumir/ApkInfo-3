@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -46,41 +47,62 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.wt.apkinfo.core.R
-import com.wt.apkinfo.core.di.LocalAppContainer
-import com.wt.apkinfo.core.icons.AppIcon
-import com.wt.apkinfo.core.model.AppEntry
-import com.wt.apkinfo.core.model.AppFilters
-import com.wt.apkinfo.core.ui.AppListUiState
-import com.wt.apkinfo.core.ui.AppListViewModel
-import com.wt.apkinfo.core.ui.FilterKind
-import com.wt.apkinfo.core.ui.Formatters
-import com.wt.apkinfo.core.ui.filterChipLabel
-import com.wt.apkinfo.core.ui.filterOptions
-import com.wt.apkinfo.core.ui.selectFilterOption
+import com.wt.apkinfo.core.domain.filter.FilterChoice
+import com.wt.apkinfo.core.domain.filter.FilterKind
+import com.wt.apkinfo.core.domain.model.AppEntry
+import com.wt.apkinfo.core.domain.model.AppType
+import com.wt.apkinfo.core.domain.model.InstallerType
+import com.wt.apkinfo.core.ui.R
+import com.wt.apkinfo.core.ui.format.Formatters
+import com.wt.apkinfo.core.ui.icons.AppIcon
+import com.wt.apkinfo.core.ui.list.AppListUiState
+import com.wt.apkinfo.core.ui.list.AppListViewModel
+import com.wt.apkinfo.core.ui.list.FilterUi
+import com.wt.apkinfo.core.ui.text.asString
+import com.wt.apkinfo.ui.theme.ApkInfoTheme
 import com.wt.apkinfo.ui.theme.LocalExtraColors
+
+@Composable
+fun AppListScreen(
+	viewModel: AppListViewModel,
+	onAppClick: (String) -> Unit,
+	onThemeClick: () -> Unit,
+	onAboutClick: () -> Unit,
+) {
+	val state by viewModel.uiState.collectAsStateWithLifecycle()
+	val query by viewModel.query.collectAsStateWithLifecycle()
+	AppListContent(
+		state = state,
+		query = query,
+		onQueryChange = viewModel::onQueryChange,
+		onFilterChoice = viewModel::onFilterChoice,
+		onAppClick = onAppClick,
+		onThemeClick = onThemeClick,
+		onAboutClick = onAboutClick,
+	)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppListScreen(onAppClick: (String) -> Unit) {
-	val container = LocalAppContainer.current
-	val viewModel: AppListViewModel = viewModel(factory = container.appListViewModelFactory())
-	val state by viewModel.uiState.collectAsStateWithLifecycle()
-	val query by viewModel.query.collectAsStateWithLifecycle()
-	val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
-
+fun AppListContent(
+	state: AppListUiState,
+	query: String,
+	onQueryChange: (String) -> Unit,
+	onFilterChoice: (FilterChoice) -> Unit,
+	onAppClick: (String) -> Unit,
+	onThemeClick: () -> Unit,
+	onAboutClick: () -> Unit,
+) {
 	var searchActive by rememberSaveable { mutableStateOf(query.isNotEmpty()) }
 	var openFilter by rememberSaveable { mutableStateOf<FilterKind?>(null) }
-	var showThemeDialog by rememberSaveable { mutableStateOf(false) }
-	var showAboutDialog by rememberSaveable { mutableStateOf(false) }
 
 	val closeSearch = {
 		searchActive = false
-		viewModel.onQueryChange("")
+		onQueryChange("")
 	}
 	BackHandler(enabled = searchActive, onBack = closeSearch)
 
@@ -104,9 +126,9 @@ fun AppListScreen(onAppClick: (String) -> Unit) {
 					query = query,
 					onActivate = { searchActive = true },
 					onClose = closeSearch,
-					onQueryChange = viewModel::onQueryChange,
-					onThemeClick = { showThemeDialog = true },
-					onAboutClick = { showAboutDialog = true },
+					onQueryChange = onQueryChange,
+					onThemeClick = onThemeClick,
+					onAboutClick = onAboutClick,
 				)
 				FiltersHeader(filters = state.filters, onFilterClick = { openFilter = it })
 			}
@@ -115,42 +137,28 @@ fun AppListScreen(onAppClick: (String) -> Unit) {
 		AppList(state = state, contentPadding = padding, onAppClick = onAppClick)
 	}
 
-	openFilter?.let { kind ->
+	state.filters.firstOrNull { it.kind == openFilter }?.let { filter ->
 		FilterBottomSheet(
-			title = stringResource(kind.titleRes),
-			options = filterOptions(kind, state.filters),
-			onSelect = { index ->
-				viewModel.selectFilterOption(kind, index)
+			filter = filter,
+			onSelect = { choice ->
+				onFilterChoice(choice)
 				openFilter = null
 			},
 			onDismiss = { openFilter = null },
 		)
 	}
-	if (showThemeDialog) {
-		ThemeDialog(
-			current = themeMode,
-			onSelect = {
-				viewModel.setThemeMode(it)
-				showThemeDialog = false
-			},
-			onDismiss = { showThemeDialog = false },
-		)
-	}
-	if (showAboutDialog) {
-		AboutDialog(onDismiss = { showAboutDialog = false })
-	}
 }
 
 @Composable
-private fun FiltersHeader(filters: AppFilters, onFilterClick: (FilterKind) -> Unit) {
+private fun FiltersHeader(filters: List<FilterUi>, onFilterClick: (FilterKind) -> Unit) {
 	Column {
 		SectionLabel(stringResource(R.string.filters_and_sort))
 		LazyRow(
-			contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+			contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
 			horizontalArrangement = Arrangement.spacedBy(8.dp),
 		) {
-			items(FilterKind.entries) { kind ->
-				FilterChipButton(text = filterChipLabel(kind, filters), onClick = { onFilterClick(kind) })
+			items(filters, key = { it.kind }) { filter ->
+				FilterChipButton(text = filter.chipLabel.asString(), onClick = { onFilterClick(filter.kind) })
 			}
 		}
 		SectionLabel(stringResource(R.string.applications))
@@ -192,17 +200,16 @@ private fun FilterChipButton(text: String, onClick: () -> Unit) {
 @Composable
 private fun AppList(
 	state: AppListUiState,
-	contentPadding: androidx.compose.foundation.layout.PaddingValues,
+	contentPadding: PaddingValues,
 	onAppClick: (String) -> Unit,
 ) {
 	val listState = rememberLazyListState()
 
 	// Jump to the top when the result of a new filter or query arrives (not on package changes).
-	val resultKey = (state.filters to state.query).hashCode()
-	var scrolledForKey by rememberSaveable { mutableIntStateOf(resultKey) }
-	LaunchedEffect(resultKey, state.isLoading) {
-		if (!state.isLoading && resultKey != scrolledForKey) {
-			scrolledForKey = resultKey
+	var scrolledForKey by rememberSaveable { mutableIntStateOf(state.resultKey) }
+	LaunchedEffect(state.resultKey, state.isLoading) {
+		if (!state.isLoading && state.resultKey != scrolledForKey) {
+			scrolledForKey = state.resultKey
 			listState.scrollToItem(0)
 		}
 	}
@@ -291,6 +298,28 @@ private fun NoResults() {
 			fontSize = 16.sp,
 			textAlign = TextAlign.Center,
 			color = MaterialTheme.colorScheme.onSurface,
+		)
+	}
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AppListContentPreview() {
+	ApkInfoTheme(darkTheme = false) {
+		AppListContent(
+			state = AppListUiState(
+				isLoading = false,
+				apps = listOf(
+					AppEntry("com.android.chrome", "Chrome", 1_700_000_000_000, AppType.SYSTEM, InstallerType.PLAY_STORE, 35),
+					AppEntry("com.wt.apkinfo", "Apk Info", 1_760_000_000_000, AppType.USER, InstallerType.PLAY_STORE, 37),
+				),
+			),
+			query = "",
+			onQueryChange = {},
+			onFilterChoice = {},
+			onAppClick = {},
+			onThemeClick = {},
+			onAboutClick = {},
 		)
 	}
 }

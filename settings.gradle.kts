@@ -23,7 +23,10 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "ApkInfo"
-include(":core")
+include(":core:domain")
+include(":core:data")
+include(":core:ui")
+include(":core:di")
 include(":userinfo")
 include(":app")
 include(":app_tv")
