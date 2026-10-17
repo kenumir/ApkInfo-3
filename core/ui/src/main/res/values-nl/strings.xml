@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Eigenschappen</string>
 	<string name="details_version_code">Versiecode</string>
 	<string name="details_sdk_value">Min: %1$d, Doel: %2$d</string>
+	<string name="details_signature">Handtekening</string>
 	<string name="details_time">Tijd</string>
 	<string name="details_time_value">Geïnstalleerd: %1$s\nBijgewerkt: %2$s</string>
 	<string name="details_installer">Installatiepakket</string>

@@ -1,0 +1,62 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      # Caches Gradle and validates the wrapper checksum.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # No secrets.properties on CI: debug uses the default debug key, release APKs are unsigned
+      # and nothing is uploaded to Bugsnag.
+      - name: Unit tests
+        run: ./gradlew test -PskipBugsnagUpload
+
+      - name: Lint
+        run: ./gradlew lint -PskipBugsnagUpload
+
+      # Release builds run R8, which catches missing keep rules (e.g. for Hilt) that debug would hide.
+      - name: Build debug and release APKs
+        run: ./gradlew assembleDebug assembleRelease -PskipBugsnagUpload
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          retention-days: 14
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: apks
+          path: "**/build/outputs/apk/**/*.apk"
+          retention-days: 14

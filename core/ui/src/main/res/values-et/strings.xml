@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Atribuudid</string>
 	<string name="details_version_code">Versioonikood</string>
 	<string name="details_sdk_value">Min: %1$d, Siht: %2$d</string>
+	<string name="details_signature">Allkiri</string>
 	<string name="details_time">Aeg</string>
 	<string name="details_time_value">Installitud: %1$s\nVärskendatud: %2$s</string>
 	<string name="details_installer">Installija pakett</string>

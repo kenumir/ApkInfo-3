@@ -48,6 +48,7 @@
 	<string name="details_properties_header">თვისებები</string>
 	<string name="details_version_code">ვერსიის კოდი</string>
 	<string name="details_sdk_value">მინ.: %1$d, სამიზნე: %2$d</string>
+	<string name="details_signature">ხელმოწერა</string>
 	<string name="details_time">დრო</string>
 	<string name="details_time_value">დაინსტალირდა: %1$s\nგანახლდა: %2$s</string>
 	<string name="details_installer">ინსტალერის პაკეტი</string>

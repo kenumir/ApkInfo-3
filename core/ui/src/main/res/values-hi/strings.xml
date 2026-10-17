@@ -48,6 +48,7 @@
 	<string name="details_properties_header">गुण</string>
 	<string name="details_version_code">वर्जन कोड</string>
 	<string name="details_sdk_value">न्यूनतम: %1$d, लक्ष्य: %2$d</string>
+	<string name="details_signature">हस्ताक्षर</string>
 	<string name="details_time">समय</string>
 	<string name="details_time_value">इंस्टॉल करें: %1$s\nUpdate: %2$s</string>
 	<string name="details_installer">इंस्टॉलर पैकेज</string>

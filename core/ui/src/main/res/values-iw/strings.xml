@@ -48,6 +48,7 @@
 	<string name="details_properties_header">מאפיינים</string>
 	<string name="details_version_code">קוד גרסה</string>
 	<string name="details_sdk_value">מינימום: %1$d, יעד: %2$d</string>
+	<string name="details_signature">חתימה</string>
 	<string name="details_time">זמן</string>
 	<string name="details_time_value">התקנה: %1$s\nעדכון: %2$s</string>
 	<string name="details_installer">חבילת המתקין</string>

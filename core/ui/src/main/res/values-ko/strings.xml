@@ -48,6 +48,7 @@
 	<string name="details_properties_header">속성</string>
 	<string name="details_version_code">버전 코드</string>
 	<string name="details_sdk_value">최소: %1$d, 대상: %2$d</string>
+	<string name="details_signature">서명</string>
 	<string name="details_time">시간</string>
 	<string name="details_time_value">설치: %1$s\n업데이트: %2$s</string>
 	<string name="details_installer">설치 프로그램 패키지</string>

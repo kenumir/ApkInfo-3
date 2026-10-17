@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Ιδιότητες</string>
 	<string name="details_version_code">Κωδικός έκδοσης</string>
 	<string name="details_sdk_value">Ελάχ.: %1$d, Στόχος: %2$d</string>
+	<string name="details_signature">Υπογραφή</string>
 	<string name="details_time">Χρόνος</string>
 	<string name="details_time_value">Εγκατάσταση: %1$s\nΕνημέρωση: %2$s</string>
 	<string name="details_installer">Πακέτο προγράμματος εγκατάστασης</string>

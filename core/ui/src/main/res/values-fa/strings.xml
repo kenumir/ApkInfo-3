@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ویژگی‌ها</string>
 	<string name="details_version_code">کد نسخه</string>
 	<string name="details_sdk_value">حداقل: %1$d، هدف: %2$d</string>
+	<string name="details_signature">امضا</string>
 	<string name="details_time">زمان</string>
 	<string name="details_time_value">نصب: %1$s\nبه‌روزرسانی: %2$s</string>
 	<string name="details_installer">بسته نصب‌کننده</string>

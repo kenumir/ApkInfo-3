@@ -48,6 +48,7 @@
 	<string name="details_properties_header">свойства</string>
 	<string name="details_version_code">Код версии</string>
 	<string name="details_sdk_value">Мин: %1$d, цель: %2$d</string>
+	<string name="details_signature">Подпись</string>
 	<string name="details_time">Время</string>
 	<string name="details_time_value">Установка: %1$s\nОбновить: %2$s</string>
 	<string name="details_installer">Пакет установщика</string>

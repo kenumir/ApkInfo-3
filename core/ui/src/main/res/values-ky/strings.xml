@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Касиеттер</string>
 	<string name="details_version_code">Версиянын коду</string>
 	<string name="details_sdk_value">Мин: %1$d, Максат: %2$d</string>
+	<string name="details_signature">Кол тамга</string>
 	<string name="details_time">Убакыт</string>
 	<string name="details_time_value">Орнотулду: %1$s\nЖаңыртылды: %2$s</string>
 	<string name="details_installer">Орнотуучунун пакети</string>

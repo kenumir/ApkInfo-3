@@ -48,6 +48,7 @@
 	<string name="details_properties_header">الخصائص</string>
 	<string name="details_version_code">كود الإصدار</string>
 	<string name="details_sdk_value">الحد الأدنى: %1$d، المستهدف: %2$d</string>
+	<string name="details_signature">التوقيع</string>
 	<string name="details_time">زمن</string>
 	<string name="details_time_value">التثبيت: %1$s\nالتحديث: %2$s</string>
 	<string name="details_installer">حزمة المثبِّت</string>

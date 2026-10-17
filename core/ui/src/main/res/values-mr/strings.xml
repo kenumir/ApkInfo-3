@@ -48,6 +48,7 @@
 	<string name="details_properties_header">गुणधर्म</string>
 	<string name="details_version_code">आवृत्ती कोड</string>
 	<string name="details_sdk_value">किमान: %1$d, लक्ष्य: %2$d</string>
+	<string name="details_signature">स्वाक्षरी</string>
 	<string name="details_time">वेळ</string>
 	<string name="details_time_value">इंस्टॉल: %1$s\nअपडेट: %2$s</string>
 	<string name="details_installer">इंस्टॉलर पॅकेज</string>

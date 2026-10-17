@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ಗುಣಲಕ್ಷಣಗಳು</string>
 	<string name="details_version_code">ಆವೃತ್ತಿ ಕೋಡ್</string>
 	<string name="details_sdk_value">ಕನಿಷ್ಠ: %1$d, ಗುರಿ: %2$d</string>
+	<string name="details_signature">ಸಹಿ</string>
 	<string name="details_time">ಸಮಯ</string>
 	<string name="details_time_value">ಇನ್‌ಸ್ಟಾಲ್: %1$s\nಅಪ್‌ಡೇಟ್: %2$s</string>
 	<string name="details_installer">ಇನ್‌ಸ್ಟಾಲರ್ ಪ್ಯಾಕೇಜ್</string>

@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Ypatybės</string>
 	<string name="details_version_code">Versijos kodas</string>
 	<string name="details_sdk_value">Min.: %1$d, Tikslinis: %2$d</string>
+	<string name="details_signature">Parašas</string>
 	<string name="details_time">Laikas</string>
 	<string name="details_time_value">Įdiegta: %1$s\nAtnaujinta: %2$s</string>
 	<string name="details_installer">Diegimo programos paketas</string>

@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Vetitë</string>
 	<string name="details_version_code">Kodi i versionit</string>
 	<string name="details_sdk_value">Min: %1$d, Synimi: %2$d</string>
+	<string name="details_signature">Nënshkrimi</string>
 	<string name="details_time">Koha</string>
 	<string name="details_time_value">Instaluar: %1$s\nPërditësuar: %2$s</string>
 	<string name="details_installer">Paketa e instaluesit</string>

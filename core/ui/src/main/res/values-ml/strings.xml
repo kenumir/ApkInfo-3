@@ -48,6 +48,7 @@
 	<string name="details_properties_header">സവിശേഷതകൾ</string>
 	<string name="details_version_code">പതിപ്പ് കോഡ്</string>
 	<string name="details_sdk_value">കുറഞ്ഞത്: %1$d, ടാർഗെറ്റ്: %2$d</string>
+	<string name="details_signature">ഒപ്പ്</string>
 	<string name="details_time">സമയം</string>
 	<string name="details_time_value">ഇൻസ്റ്റാൾ: %1$s\nഅപ്ഡേറ്റ്: %2$s</string>
 	<string name="details_installer">ഇൻസ്റ്റാളർ പാക്കേജ്</string>

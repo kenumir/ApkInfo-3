@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Rekvizīti</string>
 	<string name="details_version_code">Versijas kods</string>
 	<string name="details_sdk_value">Min.: %1$d, Mērķis: %2$d</string>
+	<string name="details_signature">Paraksts</string>
 	<string name="details_time">Laiks</string>
 	<string name="details_time_value">Instalēta: %1$s\nAtjaunināta: %2$s</string>
 	<string name="details_installer">Instalētāja pakotne</string>

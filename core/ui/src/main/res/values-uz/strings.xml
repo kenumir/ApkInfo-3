@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Xususiyatlar</string>
 	<string name="details_version_code">Versiya kodi</string>
 	<string name="details_sdk_value">Min: %1$d, Maqsad: %2$d</string>
+	<string name="details_signature">Imzo</string>
 	<string name="details_time">Vaqt</string>
 	<string name="details_time_value">O‘rnatildi: %1$s\nYangilandi: %2$s</string>
 	<string name="details_installer">O‘rnatuvchi paketi</string>

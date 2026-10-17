@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Ominaisuudet</string>
 	<string name="details_version_code">Versiokoodi</string>
 	<string name="details_sdk_value">Min: %1$d, Kohde: %2$d</string>
+	<string name="details_signature">Allekirjoitus</string>
 	<string name="details_time">Aika</string>
 	<string name="details_time_value">Asennettu: %1$s\nPäivitetty: %2$s</string>
 	<string name="details_installer">Asentajapaketti</string>

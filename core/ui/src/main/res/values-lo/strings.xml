@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ຄຸນສົມບັດ</string>
 	<string name="details_version_code">ລະຫັດເວີຊັນ</string>
 	<string name="details_sdk_value">ຕ່ຳສຸດ: %1$d, ເປົ້າໝາຍ: %2$d</string>
+	<string name="details_signature">ລາຍເຊັນ</string>
 	<string name="details_time">ເວລາ</string>
 	<string name="details_time_value">ຕິດຕັ້ງ: %1$s\nອັບເດດ: %2$s</string>
 	<string name="details_installer">ແພັກເກດຕົວຕິດຕັ້ງ</string>

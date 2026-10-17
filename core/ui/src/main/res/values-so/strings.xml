@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Astaamaha</string>
 	<string name="details_version_code">Koodhka nooca</string>
 	<string name="details_sdk_value">Ugu yar: %1$d, Bartilmaameed: %2$d</string>
+	<string name="details_signature">Saxiix</string>
 	<string name="details_time">Waqti</string>
 	<string name="details_time_value">La rakibay: %1$s\nLa cusboonaysiiyay: %2$s</string>
 	<string name="details_installer">Xirmada rakibaha</string>

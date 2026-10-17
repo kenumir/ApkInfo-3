@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Уласцівасці</string>
 	<string name="details_version_code">Код версіі</string>
 	<string name="details_sdk_value">Мін.: %1$d, Мэтавая: %2$d</string>
+	<string name="details_signature">Подпіс</string>
 	<string name="details_time">Час</string>
 	<string name="details_time_value">Усталявана: %1$s\nАбноўлена: %2$s</string>
 	<string name="details_installer">Пакет усталёўшчыка</string>

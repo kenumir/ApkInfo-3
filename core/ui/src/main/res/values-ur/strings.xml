@@ -48,6 +48,7 @@
 	<string name="details_properties_header">خصوصیات</string>
 	<string name="details_version_code">ورژن کوڈ</string>
 	<string name="details_sdk_value">کم از کم: %1$d، ہدف: %2$d</string>
+	<string name="details_signature">دستخط</string>
 	<string name="details_time">وقت</string>
 	<string name="details_time_value">انسٹال: %1$s\nاپ ڈیٹ: %2$s</string>
 	<string name="details_installer">انسٹالر پیکیج</string>

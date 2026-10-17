@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Właściwości</string>
 	<string name="details_version_code">Kod wersji</string>
 	<string name="details_sdk_value">Min: %1$d, Docelowe: %2$d</string>
+	<string name="details_signature">Sygnatura</string>
 	<string name="details_time">Czas</string>
 	<string name="details_time_value">Instalacja: %1$s\nAktualizacja: %2$s</string>
 	<string name="details_installer">Pakiet instalatora</string>

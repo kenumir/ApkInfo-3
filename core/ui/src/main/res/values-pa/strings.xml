@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
 	<string name="details_version_code">ਵਰਜਨ ਕੋਡ</string>
 	<string name="details_sdk_value">ਘੱਟੋ-ਘੱਟ: %1$d, ਟੀਚਾ: %2$d</string>
+	<string name="details_signature">ਦਸਤਖਤ</string>
 	<string name="details_time">ਸਮਾਂ</string>
 	<string name="details_time_value">ਇੰਸਟਾਲ: %1$s\nਅੱਪਡੇਟ: %2$s</string>
 	<string name="details_installer">ਇੰਸਟਾਲਰ ਪੈਕੇਜ</string>

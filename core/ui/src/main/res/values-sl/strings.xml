@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Lastnosti</string>
 	<string name="details_version_code">Koda različice</string>
 	<string name="details_sdk_value">Min.: %1$d, Cilj: %2$d</string>
+	<string name="details_signature">Podpis</string>
 	<string name="details_time">Čas</string>
 	<string name="details_time_value">Nameščeno: %1$s\nPosodobljeno: %2$s</string>
 	<string name="details_installer">Paket namestitvenega programa</string>

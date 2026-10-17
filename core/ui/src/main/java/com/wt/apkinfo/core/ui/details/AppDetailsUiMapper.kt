@@ -29,9 +29,10 @@ class AppDetailsUiMapper(private val formatDate: (Long) -> String = Formatters::
 		)
 	}
 
-	private fun AppDetails.properties() = listOf(
+	private fun AppDetails.properties() = listOfNotNull(
 		PropertyUi(UiText.res(R.string.details_version_code), UiText.Plain(versionCode.toString())),
 		PropertyUi(UiText.res(R.string.details_sdk), UiText.res(R.string.details_sdk_value, minSdk, targetSdk)),
+		signature?.let { PropertyUi(UiText.res(R.string.details_signature), UiText.Plain(it)) },
 		PropertyUi(
 			UiText.res(R.string.details_time),
 			UiText.res(R.string.details_time_value, formatDate(firstInstallTime), formatDate(lastUpdateTime)),

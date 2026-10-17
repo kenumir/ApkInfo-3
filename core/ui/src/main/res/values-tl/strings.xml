@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Mga Katangian</string>
 	<string name="details_version_code">Version code</string>
 	<string name="details_sdk_value">Min: %1$d, Target: %2$d</string>
+	<string name="details_signature">Lagda</string>
 	<string name="details_time">Oras</string>
 	<string name="details_time_value">Na-install: %1$s\nNa-update: %2$s</string>
 	<string name="details_installer">Installer Package</string>

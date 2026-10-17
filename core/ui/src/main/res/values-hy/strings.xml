@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Հատկություններ</string>
 	<string name="details_version_code">Տարբերակի կոդ</string>
 	<string name="details_sdk_value">Նվազ.՝ %1$d, Թիրախ՝ %2$d</string>
+	<string name="details_signature">Ստորագրություն</string>
 	<string name="details_time">Ժամանակ</string>
 	<string name="details_time_value">Տեղադրվել է՝ %1$s\nԹարմացվել է՝ %2$s</string>
 	<string name="details_installer">Տեղադրիչի փաթեթ</string>

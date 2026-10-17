@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Özellikler</string>
 	<string name="details_version_code">Sürüm kodu</string>
 	<string name="details_sdk_value">Min: %1$d, Hedef: %2$d</string>
+	<string name="details_signature">İmza</string>
 	<string name="details_time">Zaman</string>
 	<string name="details_time_value">Kurulum: %1$s\nGüncelleme: %2$s</string>
 	<string name="details_installer">Yükleyici Paketi</string>

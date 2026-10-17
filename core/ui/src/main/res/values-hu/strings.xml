@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Tulajdonságok</string>
 	<string name="details_version_code">Verzió kód</string>
 	<string name="details_sdk_value">Min: %1$d, Cél: %2$d</string>
+	<string name="details_signature">Aláírás</string>
 	<string name="details_time">Idő</string>
 	<string name="details_time_value">Telepítve ekkor: %1$s\nFrissítve ekkor: %2$s</string>
 	<string name="details_installer">Telepítő csomag</string>

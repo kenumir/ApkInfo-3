@@ -48,6 +48,7 @@
 	<string name="details_properties_header">లక్షణాలు</string>
 	<string name="details_version_code">వెర్షన్ కోడ్</string>
 	<string name="details_sdk_value">కనిష్ఠం: %1$d, టార్గెట్: %2$d</string>
+	<string name="details_signature">సంతకం</string>
 	<string name="details_time">సమయం</string>
 	<string name="details_time_value">ఇన్‌స్టాల్: %1$s\nఅప్‌డేట్: %2$s</string>
 	<string name="details_installer">ఇన్‌స్టాలర్ ప్యాకేజీ</string>

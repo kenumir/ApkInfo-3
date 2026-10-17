@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Својства</string>
 	<string name="details_version_code">Кôд верзије</string>
 	<string name="details_sdk_value">Мин: %1$d, Циљ: %2$d</string>
+	<string name="details_signature">Потпис</string>
 	<string name="details_time">Време</string>
 	<string name="details_time_value">Инсталирано: %1$s\nАжурирано: %2$s</string>
 	<string name="details_installer">Пакет инсталатера</string>

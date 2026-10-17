@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ગુણધર્મો</string>
 	<string name="details_version_code">વર્ઝન કોડ</string>
 	<string name="details_sdk_value">ન્યૂનતમ: %1$d, લક્ષ્ય: %2$d</string>
+	<string name="details_signature">સહી</string>
 	<string name="details_time">સમય</string>
 	<string name="details_time_value">ઇન્સ્ટૉલ: %1$s\nઅપડેટ: %2$s</string>
 	<string name="details_installer">ઇન્સ્ટૉલર પૅકેજ</string>

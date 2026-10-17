@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Sifa</string>
 	<string name="details_version_code">Msimbo wa toleo</string>
 	<string name="details_sdk_value">Kima cha chini: %1$d, Lengo: %2$d</string>
+	<string name="details_signature">Sahihi</string>
 	<string name="details_time">Muda</string>
 	<string name="details_time_value">Kusakinishwa: %1$s\nKusasishwa: %2$s</string>
 	<string name="details_installer">Kifurushi cha kisakinishi</string>

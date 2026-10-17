@@ -48,6 +48,7 @@
 	<string name="details_properties_header">屬性</string>
 	<string name="details_version_code">版本代碼</string>
 	<string name="details_sdk_value">最低：%1$d，目標：%2$d</string>
+	<string name="details_signature">簽署</string>
 	<string name="details_time">時間</string>
 	<string name="details_time_value">安裝：%1$s\n更新：%2$s</string>
 	<string name="details_installer">安裝程式套件</string>

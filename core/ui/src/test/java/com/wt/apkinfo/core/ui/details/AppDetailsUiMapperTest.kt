@@ -35,8 +35,18 @@ class AppDetailsUiMapperTest {
 	fun `properties are formatted with fallbacks`() {
 		val properties = mapper.map(appDetails()).properties
 		assertEquals(UiText.Plain("123"), properties[0].value)
-		assertEquals(UiText.res(R.string.details_time_value, "date-1", "date-2"), properties[2].value)
-		assertEquals(UiText.res(R.string.details_installer_not_set), properties[3].value)
+		assertEquals(UiText.res(R.string.details_time_value, "date-1", "date-2"), properties[3].value)
+		assertEquals(UiText.res(R.string.details_installer_not_set), properties[4].value)
+	}
+
+	@Test
+	fun `signature is listed after sdk only when known`() {
+		val signature = mapper.map(appDetails()).properties[2]
+		assertEquals(UiText.res(R.string.details_signature), signature.label)
+		assertEquals(UiText.Plain("aa:bb"), signature.value)
+
+		val labels = mapper.map(appDetails().copy(signature = null)).properties.map { it.label }
+		assertTrue(UiText.res(R.string.details_signature) !in labels)
 	}
 
 	@Test

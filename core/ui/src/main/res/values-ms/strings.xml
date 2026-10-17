@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Sifat</string>
 	<string name="details_version_code">Kod versi</string>
 	<string name="details_sdk_value">Min: %1$d, Sasaran: %2$d</string>
+	<string name="details_signature">Tandatangan</string>
 	<string name="details_time">Masa</string>
 	<string name="details_time_value">Dipasang: %1$s\nDikemas kini: %2$s</string>
 	<string name="details_installer">Pakej Pemasang</string>

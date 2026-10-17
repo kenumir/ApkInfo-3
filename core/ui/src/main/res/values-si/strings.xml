@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ගුණාංග</string>
 	<string name="details_version_code">අනුවාද කේතය</string>
 	<string name="details_sdk_value">අවම: %1$d, ඉලක්කය: %2$d</string>
+	<string name="details_signature">අත්සන</string>
 	<string name="details_time">කාලය</string>
 	<string name="details_time_value">ස්ථාපනය: %1$s\nයාවත්කාලීන: %2$s</string>
 	<string name="details_installer">ස්ථාපක පැකේජය</string>

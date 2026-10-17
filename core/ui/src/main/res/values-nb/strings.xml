@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Egenskaper</string>
 	<string name="details_version_code">Versjonskode</string>
 	<string name="details_sdk_value">Min: %1$d, Mål: %2$d</string>
+	<string name="details_signature">Signatur</string>
 	<string name="details_time">Tid</string>
 	<string name="details_time_value">Installert: %1$s\nOppdatert: %2$s</string>
 	<string name="details_installer">Installasjonspakke</string>

@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Шинж чанар</string>
 	<string name="details_version_code">Хувилбарын код</string>
 	<string name="details_sdk_value">Доод: %1$d, Зорилтот: %2$d</string>
+	<string name="details_signature">Гарын үсэг</string>
 	<string name="details_time">Хугацаа</string>
 	<string name="details_time_value">Суулгасан: %1$s\nШинэчилсэн: %2$s</string>
 	<string name="details_installer">Суулгагч багц</string>

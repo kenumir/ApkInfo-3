@@ -48,6 +48,7 @@
 	<string name="details_properties_header">プロパティ</string>
 	<string name="details_version_code">バージョンコード</string>
 	<string name="details_sdk_value">最小：%1$d、 ターゲット： %2$d</string>
+	<string name="details_signature">署名</string>
 	<string name="details_time">日時</string>
 	<string name="details_time_value">インストール日時： %1$s \n最終更新日時： %2$s</string>
 	<string name="details_installer">インストーラーパッケージ</string>

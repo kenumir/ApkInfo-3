@@ -48,6 +48,7 @@
 	<string name="details_properties_header">பண்புகள்</string>
 	<string name="details_version_code">பதிப்புக் குறியீடு</string>
 	<string name="details_sdk_value">குறைந்தபட்சம்: %1$d, இலக்கு: %2$d</string>
+	<string name="details_signature">கையொப்பம்</string>
 	<string name="details_time">நேரம்</string>
 	<string name="details_time_value">நிறுவல்: %1$s\nபுதுப்பிப்பு: %2$s</string>
 	<string name="details_installer">நிறுவி தொகுப்பு</string>

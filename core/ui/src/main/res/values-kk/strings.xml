@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Қасиеттер</string>
 	<string name="details_version_code">Нұсқа коды</string>
 	<string name="details_sdk_value">Ең аз: %1$d, Мақсатты: %2$d</string>
+	<string name="details_signature">Қолтаңба</string>
 	<string name="details_time">Уақыт</string>
 	<string name="details_time_value">Орнату: %1$s\nЖаңарту: %2$s</string>
 	<string name="details_installer">Орнатушы бумасы</string>

@@ -48,6 +48,7 @@
 	<string name="details_properties_header">លក្ខណៈសម្បត្តិ</string>
 	<string name="details_version_code">លេខកូដកំណែ</string>
 	<string name="details_sdk_value">អប្បបរមា៖ %1$d, គោលដៅ៖ %2$d</string>
+	<string name="details_signature">ហត្ថលេខា</string>
 	<string name="details_time">ពេលវេលា</string>
 	<string name="details_time_value">ដំឡើង៖ %1$s\nធ្វើបច្ចុប្បន្នភាព៖ %2$s</string>
 	<string name="details_installer">កញ្ចប់កម្មវិធីដំឡើង</string>

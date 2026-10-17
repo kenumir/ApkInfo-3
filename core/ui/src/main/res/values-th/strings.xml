@@ -48,6 +48,7 @@
 	<string name="details_properties_header">คุณสมบัติ</string>
 	<string name="details_version_code">รหัสเวอร์ชัน</string>
 	<string name="details_sdk_value">ต่ำสุด: %1$d, เป้าหมาย: %2$d</string>
+	<string name="details_signature">ลายเซ็น</string>
 	<string name="details_time">เวลา</string>
 	<string name="details_time_value">ติดตั้ง: %1$s\nอัปเดต: %2$s</string>
 	<string name="details_installer">แพ็กเกจผู้ติดตั้ง</string>

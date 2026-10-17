@@ -48,6 +48,7 @@
 	<string name="details_properties_header">বৈশিষ্ট্য</string>
 	<string name="details_version_code">ভার্সন কোড</string>
 	<string name="details_sdk_value">ন্যূনতম: %1$d, টার্গেট: %2$d</string>
+	<string name="details_signature">স্বাক্ষর</string>
 	<string name="details_time">সময়</string>
 	<string name="details_time_value">ইনস্টল করুন: %1$s\nহালনাগাদ: %2$s</string>
 	<string name="details_installer">ইনস্টলার প্যাকেজ</string>

@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Propietats</string>
 	<string name="details_version_code">Codi de versió</string>
 	<string name="details_sdk_value">Mín.: %1$d, Objectiu: %2$d</string>
+	<string name="details_signature">Signatura</string>
 	<string name="details_time">Temps</string>
 	<string name="details_time_value">Instal·lació: %1$s\nActualització: %2$s</string>
 	<string name="details_installer">Paquet de l\'instal·lador</string>

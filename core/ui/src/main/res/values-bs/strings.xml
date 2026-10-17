@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Svojstva</string>
 	<string name="details_version_code">Kôd verzije</string>
 	<string name="details_sdk_value">Min: %1$d, Cilj: %2$d</string>
+	<string name="details_signature">Potpis</string>
 	<string name="details_time">Vrijeme</string>
 	<string name="details_time_value">Instalirano: %1$s\nAžurirano: %2$s</string>
 	<string name="details_installer">Paket instalatera</string>

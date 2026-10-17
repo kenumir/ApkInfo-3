@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ባሕሪያት</string>
 	<string name="details_version_code">የስሪት ኮድ</string>
 	<string name="details_sdk_value">ዝቅተኛ፦ %1$d፣ ዒላማ፦ %2$d</string>
+	<string name="details_signature">ፊርማ</string>
 	<string name="details_time">ጊዜ</string>
 	<string name="details_time_value">ተጭኗል፦ %1$s\nተዘምኗል፦ %2$s</string>
 	<string name="details_installer">የጫኝ ጥቅል</string>

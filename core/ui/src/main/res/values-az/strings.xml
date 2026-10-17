@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Xüsusiyyətlər</string>
 	<string name="details_version_code">Versiya kodu</string>
 	<string name="details_sdk_value">Min: %1$d, Hədəf: %2$d</string>
+	<string name="details_signature">İmza</string>
 	<string name="details_time">Vaxt</string>
 	<string name="details_time_value">Quraşdırılıb: %1$s\nYenilənib: %2$s</string>
 	<string name="details_installer">Quraşdırıcı paketi</string>

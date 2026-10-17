@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Izakhiwo</string>
 	<string name="details_version_code">Ikhodi yenguqulo</string>
 	<string name="details_sdk_value">Okuncane: %1$d, Okuqondiwe: %2$d</string>
+	<string name="details_signature">Isiginesha</string>
 	<string name="details_time">Isikhathi</string>
 	<string name="details_time_value">Kufakwe: %1$s\nKubuyekeziwe: %2$s</string>
 	<string name="details_installer">Iphakheji yesifaki</string>

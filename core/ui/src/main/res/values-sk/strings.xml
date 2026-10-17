@@ -48,6 +48,7 @@
 	<string name="details_properties_header">vlastnosti</string>
 	<string name="details_version_code">Kód verzie</string>
 	<string name="details_sdk_value">Min: %1$d, Cieľ: %2$d</string>
+	<string name="details_signature">Podpis</string>
 	<string name="details_time">čas</string>
 	<string name="details_time_value">Inštalácia: %1$s\nAktualizácia: %2$s</string>
 	<string name="details_installer">Inštalačný balík</string>

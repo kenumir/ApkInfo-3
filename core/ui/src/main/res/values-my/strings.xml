@@ -48,6 +48,7 @@
 	<string name="details_properties_header">ဂုဏ်သတ္တိများ</string>
 	<string name="details_version_code">ဗားရှင်း ကုဒ်</string>
 	<string name="details_sdk_value">အနည်းဆုံး: %1$d၊ ပစ်မှတ်: %2$d</string>
+	<string name="details_signature">လက်မှတ်</string>
 	<string name="details_time">အချိန်</string>
 	<string name="details_time_value">ထည့်သွင်းချိန်: %1$s\nအပ်ဒိတ်: %2$s</string>
 	<string name="details_installer">ထည့်သွင်းသူ ပက်ကေ့ဂျ်</string>

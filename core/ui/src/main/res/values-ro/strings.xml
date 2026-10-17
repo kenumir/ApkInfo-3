@@ -48,6 +48,7 @@
 	<string name="details_properties_header">Proprietăți</string>
 	<string name="details_version_code">Cod versiune</string>
 	<string name="details_sdk_value">Min: %1$d, Țintă: %2$d</string>
+	<string name="details_signature">Semnătură</string>
 	<string name="details_time">Timp</string>
 	<string name="details_time_value">Instalare: %1$s\nActualizare: %2$s</string>
 	<string name="details_installer">Pachet program de instalare</string>
