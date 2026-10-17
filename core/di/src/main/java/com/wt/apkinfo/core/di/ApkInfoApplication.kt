@@ -5,6 +5,7 @@ import android.os.StrictMode
 import com.wt.apkinfo.core.domain.model.AppConfig
 import com.wt.apkinfo.core.domain.platform.CrashReporter
 import com.wt.apkinfo.core.domain.repository.ThemeSettingsRepository
+import dagger.Lazy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
