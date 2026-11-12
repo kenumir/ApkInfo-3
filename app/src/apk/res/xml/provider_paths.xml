@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- APK files of installed apps: user apps under data/app, system apps on the read-only partitions. -->
     <root-path path="data/app/" name="external_files"/>
+    <root-path path="system/" name="system"/>
+    <root-path path="system_ext/" name="system_ext"/>
+    <root-path path="product/" name="product"/>
+    <root-path path="vendor/" name="vendor"/>
+    <root-path path="apex/" name="apex"/>
+    <!-- Apps moved to adoptable SD storage. -->
+    <root-path path="mnt/expand/" name="expand"/>
     <cache-path path="archives/" name="shared_archives" />
 </resources>

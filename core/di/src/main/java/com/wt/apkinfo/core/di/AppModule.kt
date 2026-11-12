@@ -70,7 +70,9 @@ internal object AppModule {
 	@Provides
 	@Singleton
 	fun settings(@ApplicationContext context: Context): SharedPrefsSettingsRepository =
-		SharedPrefsSettingsRepository(context)
+		SharedPrefsSettingsRepository(
+			context.getSharedPreferences(SharedPrefsSettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
+		)
 
 	@Provides
 	fun filterSettings(settings: SharedPrefsSettingsRepository): FilterSettingsRepository = settings

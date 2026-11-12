@@ -3,7 +3,6 @@ package com.wt.apkinfo.core.data
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
-import android.os.Build
 import com.wt.apkinfo.core.domain.model.AppDetails
 import com.wt.apkinfo.core.domain.repository.AppDetailsRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -52,7 +51,7 @@ class PackageManagerAppDetailsRepository(
 			name = name,
 			versionName = info.versionName,
 			versionCode = info.versionCodeCompat,
-			minSdk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) appInfo.minSdkVersion else 0,
+			minSdk = appInfo.minSdkVersion,
 			targetSdk = appInfo.targetSdkVersion,
 			signature = certificateReader.sha1(packageName),
 			installerPackage = pm.installerPackageCompat(packageName),

@@ -1,6 +1,5 @@
 package com.wt.apkinfo.core.data
 
-import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.wt.apkinfo.core.domain.model.AppFilters
@@ -19,10 +18,7 @@ import kotlinx.coroutines.flow.update
  * Settings stored in the same SharedPreferences file and with the same keys as v2,
  * so user choices survive the update to v3.
  */
-class SharedPrefsSettingsRepository(context: Context) : FilterSettingsRepository, ThemeSettingsRepository {
-
-	private val prefs: SharedPreferences =
-		context.getSharedPreferences("com.wt.apkinfo.preferences", Context.MODE_PRIVATE)
+class SharedPrefsSettingsRepository(private val prefs: SharedPreferences) : FilterSettingsRepository, ThemeSettingsRepository {
 
 	private val _filters = MutableStateFlow(readFilters())
 	override val filters: StateFlow<AppFilters> = _filters.asStateFlow()
@@ -73,12 +69,13 @@ class SharedPrefsSettingsRepository(context: Context) : FilterSettingsRepository
 	private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =
 		enumValues<T>().firstOrNull { it.name == name } ?: default
 
-	private companion object {
-		const val KEY_SORT = "sort_order"
-		const val KEY_TYPE = "filter_app_type"
-		const val KEY_INSTALLER = "filter_installer"
-		const val KEY_TARGET_SDK = "filter_target_sdk"
-		const val KEY_THEME = "app_theme"
-		const val TARGET_SDK_PREFIX = "API_"
+	companion object {
+		private const val KEY_SORT = "sort_order"
+		private const val KEY_TYPE = "filter_app_type"
+		private const val KEY_INSTALLER = "filter_installer"
+		private const val KEY_TARGET_SDK = "filter_target_sdk"
+		private const val KEY_THEME = "app_theme"
+		const val PREFS_NAME = "com.wt.apkinfo.preferences"
+		private const val TARGET_SDK_PREFIX = "API_"
 	}
 }

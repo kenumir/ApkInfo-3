@@ -10,7 +10,7 @@ przepisana z XML/View (v2) na Jetpack Compose, MVVM i osobne UI dla telefonu i T
 | `:core:domain` | Czysty Kotlin (bez Androida i Compose): modele, interfejsy repozytoriów i akcji platformy, `AppListFilter`, `FilterKind`/`FilterChoice`, `ContentPolicy` |
 | `:core:data` | Implementacje repozytoriów: PackageManager, SharedPreferences (klucze z v2), pliki APK/ZIP, Bugsnag |
 | `:core:ui` | ViewModele + modele UI (`UiText`), mappery, implementacje akcji platformy (intencje), ikony aplikacji, wspólne zasoby (tłumaczenia, ikony) |
-| `:core:di` | Composition root: `AppContainer` (fabryki ViewModeli), bazowa `ApkInfoApplication` |
+| `:core:di` | Composition root: moduł Hilt `AppModule` (wszystkie bindingi, `:core:data` i domena bez adnotacji DI), bazowa `ApkInfoApplication` |
 | `:userinfo` | Anonimowe statystyki instalacji (UUID, wersja, install referrer) — ten sam serwer i te same klucze prefs co v2 |
 | `:app` | Aplikacja mobilna — Compose Material 3 |
 | `:app_tv` | Aplikacja Android TV — Compose for TV, obsługa pilota (D-pad) |
@@ -27,8 +27,8 @@ Warstwy pilnuje kompilator: `core:ui` nie widzi `core:data`, a domena nie zna An
 - ViewModel wystawia `StateFlow` z gotowym modelem UI (teksty jako `UiText`, bez dostępu do zasobów),
   ekran tylko go rysuje i przekazuje zdarzenia (`onQueryChange`, `onFilterChoice`, …).
 - Ekrany są dzielone na stanowe `XxxScreen(viewModel)` i bezstanowe `XxxContent(state, callbacki)` z `@Preview`.
-- ViewModele tworzy wpis nawigacji (Navigation 3, ViewModel per wpis) przez `ViewModelFactories` — ekrany
-  nie sięgają po zależności same.
+- ViewModele tworzy wpis nawigacji (Navigation 3, ViewModel per wpis) przez `hiltViewModel()`;
+  `packageName` trafia do ViewModelu przez assisted injection — ekrany nie sięgają po zależności same.
 - Akcje platformy (uruchom, odinstaluj, schowek, udostępnianie, URL) to osobne interfejsy z domeny,
   dostarczane jako `CompositionLocal` tylko tam, gdzie są potrzebne.
 - Wspólne dla telefonu i TV: `AppListViewModel`, `AppDetailsViewModel`, `AppSettingsViewModel`;
@@ -40,7 +40,7 @@ Warstwy pilnuje kompilator: `core:ui` nie widzi `core:data`, a domena nie zna An
 - Jetpack Compose (BOM 2026.09), Material 3, Compose for TV (`tv-material`)
 - Navigation 3 (back stack zapisywany przez `rememberSaveable`, ViewModel per wpis)
 - Coroutines + `StateFlow`, `collectAsStateWithLifecycle`
-- Bez Hilt / Picasso / OkHttp / Gson / WorkManager / AppCompat — ręczne DI, własny loader ikon
+- Hilt (KSP) jako DI; bez Picasso / OkHttp / Gson / WorkManager / AppCompat — własny loader ikon
   (`AppIconLoader` + `LruCache`), `HttpURLConnection` + `org.json` w `userinfo`
 - R8 + shrink zasobów; Bugsnag (crash reporting, upload mappingu przez plugin Gradle)
 
@@ -85,8 +85,13 @@ Brak pliku = buildy release bez podpisu.
 `-PskipBugsnagUpload` — build release bez wysyłania mappingu R8 do Bugsnag (np. lokalne testy).
 
 ```bash
-./gradlew :core:domain:test :core:ui:testDebugUnitTest
+./gradlew test
 ```
+
+## CI
+
+GitHub Actions (`.github/workflows/android.yml`): testy jednostkowe, lint i buildy debug + release obu aplikacji
+przy pushu na `main`, w pull requestach i ręcznie. Działa bez `secrets.properties` (release niepodpisany, bez wysyłki do Bugsnaga).
 
 ## Zgodność z v2
 

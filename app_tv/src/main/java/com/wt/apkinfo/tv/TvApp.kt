@@ -15,7 +15,7 @@ import javax.inject.Singleton
 class TvApp : ApkInfoApplication() {
 
 	override suspend fun onBackgroundInit() {
-		UserInfoStartup.run(this, BuildConfig.APP_VERSION_NAME, crashReporter::setUser)
+		UserInfoStartup.run(this, BuildConfig.APP_VERSION_NAME, config.market == Market.GOOGLE, crashReporter::setUser)
 	}
 }
 

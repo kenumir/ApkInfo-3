@@ -23,4 +23,6 @@ dependencies {
 	implementation(libs.androidx.core.ktx)
 	implementation(libs.kotlinx.coroutines.android)
 	implementation(libs.bugsnag.android)
+
+	testImplementation(libs.junit)
 }
