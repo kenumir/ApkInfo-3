@@ -16,7 +16,6 @@ class FilterKindTest {
 			kind.choices.forEach { choice ->
 				val applied = choice.applyTo(AppFilters())
 				assertTrue("$choice", choice.isSelectedIn(applied))
-				assertEquals(choice, kind.selectedChoice(applied))
 			}
 		}
 	}
@@ -31,7 +30,7 @@ class FilterKindTest {
 	@Test
 	fun `default filters select the first option of every kind`() {
 		FilterKind.entries.forEach { kind ->
-			assertEquals(kind.choices.first(), kind.selectedChoice(AppFilters()))
+			assertTrue("$kind", kind.choices.first().isSelectedIn(AppFilters()))
 		}
 	}
 }

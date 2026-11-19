@@ -41,7 +41,4 @@ enum class FilterKind(val choices: List<FilterChoice>) {
 	TYPE(AppTypeFilter.entries.map(FilterChoice::Type)),
 	INSTALLER(InstallerFilter.entries.map(FilterChoice::Installer)),
 	TARGET_SDK(AppFilters.TARGET_SDK_OPTIONS.map(FilterChoice::TargetSdk));
-
-	fun selectedChoice(filters: AppFilters): FilterChoice =
-		choices.firstOrNull { it.isSelectedIn(filters) } ?: choices.first()
 }

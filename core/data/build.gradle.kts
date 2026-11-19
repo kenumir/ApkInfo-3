@@ -16,6 +16,10 @@ android {
 		sourceCompatibility = JavaVersion.VERSION_17
 		targetCompatibility = JavaVersion.VERSION_17
 	}
+	lint {
+		// False positives: the apps declare QUERY_ALL_PACKAGES, so package queries see every app.
+		disable += "QueryPermissionsNeeded"
+	}
 }
 
 dependencies {
