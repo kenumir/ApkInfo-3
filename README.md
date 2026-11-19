@@ -42,7 +42,7 @@ Warstwy pilnuje kompilator: `core:ui` nie widzi `core:data`, a domena nie zna An
 - Coroutines + `StateFlow`, `collectAsStateWithLifecycle`
 - Hilt (KSP) jako DI; bez Picasso / OkHttp / Gson / WorkManager / AppCompat — własny loader ikon
   (`AppIconLoader` + `LruCache`), `HttpURLConnection` + `org.json` w `userinfo`
-- R8 + shrink zasobów; Bugsnag (crash reporting, upload mappingu przez plugin Gradle)
+- R8 + shrink zasobów; Bugsnag (crash reporting; mapping R8 i build wysyłane przez `bugsnag-cli`, patrz niżej)
 
 ## Wersjonowanie (zgodne z konsolą Google Play)
 
@@ -82,7 +82,17 @@ Brak pliku = buildy release bez podpisu.
 ./gradlew :app:assembleApkRelease :app_tv:assembleApkRelease
 ```
 
-`-PskipBugsnagUpload` — build release bez wysyłania mappingu R8 do Bugsnag (np. lokalne testy).
+## Bugsnag
+
+Wtyczka Bugsnag do Gradle nie działa z AGP 9, dlatego build release wywołuje [bugsnag-cli](https://docs.bugsnag.com/build-integrations/bugsnag-cli/)
+(musi być w `PATH`, np. `x86_64-windows-bugsnag-cli.exe` z GitHub Releases zapisany jako `bugsnag-cli.exe`):
+
+- `bundle<Flavor>Release` → `bugsnagUpload<Flavor>ReleaseBundle` (mapping z AAB + rejestracja buildu),
+- `assemble<Flavor>Release` → `bugsnagUpload<Flavor>ReleaseApk` (mapping + rejestracja buildu).
+
+Klucz API, wersję i commit CLI bierze z manifestu i z gita. Działa też przy „Generate Signed App Bundle” w Android Studio.
+
+`-PskipBugsnagUpload` — build release bez wysyłania czegokolwiek do Bugsnag (lokalne testy, CI).
 
 ```bash
 ./gradlew test

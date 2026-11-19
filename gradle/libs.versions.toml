@@ -10,7 +10,6 @@ navigation3 = "1.2.0"
 tvMaterial = "1.1.0"
 installReferrer = "2.2"
 bugsnag = "6.28.0"
-bugsnagGradle = "8.2.0"
 hilt = "2.60.1"
 hiltAndroidx = "1.4.0"
 ksp = "2.3.12"
@@ -46,6 +45,5 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-bugsnag = { id = "com.bugsnag.android.gradle", version.ref = "bugsnagGradle" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

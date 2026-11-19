@@ -39,3 +39,9 @@ _work
 
 # Built APKs for manual distribution
 dist/
+
+# Signed bundles / APKs exported from Android Studio (Build > Generate Signed App Bundle)
+/app/gms/
+/app/apk/
+/app_tv/gms/
+/app_tv/apk/

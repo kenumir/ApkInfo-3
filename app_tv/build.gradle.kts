@@ -3,7 +3,6 @@ import java.util.Properties
 plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.compose)
-	alias(libs.plugins.bugsnag)
 	alias(libs.plugins.ksp)
 	alias(libs.plugins.hilt)
 }
@@ -101,14 +100,6 @@ android {
 
 composeCompiler {
 	stabilityConfigurationFiles.add(rootProject.layout.projectDirectory.file("compose-stability.conf"))
-}
-
-bugsnag {
-	uploadNdkMappings = false
-	// -PskipBugsnagUpload: release build without uploading the R8 mapping / build report to Bugsnag
-	val upload = !providers.gradleProperty("skipBugsnagUpload").isPresent
-	uploadJvmMappings = upload
-	reportBuilds = upload
 }
 
 dependencies {
