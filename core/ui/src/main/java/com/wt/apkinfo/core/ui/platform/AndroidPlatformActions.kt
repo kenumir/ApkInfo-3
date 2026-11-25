@@ -27,11 +27,10 @@ internal class AndroidAppLauncher(
 	private val pm = starter.context.packageManager
 
 	override fun launch(packageName: String, preferLeanback: Boolean) {
-		val intent = if (preferLeanback) {
-			pm.getLeanbackLaunchIntentForPackage(packageName) ?: pm.getLaunchIntentForPackage(packageName)
-		} else {
-			pm.getLaunchIntentForPackage(packageName) ?: pm.getLeanbackLaunchIntentForPackage(packageName)
-		} ?: return
+		// Both calls can throw an NPE for packages with a malformed launcher entry.
+		val leanback = { runCatching { pm.getLeanbackLaunchIntentForPackage(packageName) }.getOrNull() }
+		val launcher = { runCatching { pm.getLaunchIntentForPackage(packageName) }.getOrNull() }
+		val intent = (if (preferLeanback) leanback() ?: launcher() else launcher() ?: leanback()) ?: return
 		starter.start(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), report = true)
 	}
 

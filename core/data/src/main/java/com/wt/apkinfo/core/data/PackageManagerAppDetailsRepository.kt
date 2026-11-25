@@ -39,8 +39,9 @@ class PackageManagerAppDetailsRepository(
 			return null
 		}
 		val appInfo = info.applicationInfo ?: pm.applicationInfoCompat(packageName)
-		val launcherIntent = pm.getLaunchIntentForPackage(packageName)
-		val leanbackIntent = pm.getLeanbackLaunchIntentForPackage(packageName)
+		// Some packages ship a launcher entry without a class name, which makes the platform throw an NPE.
+		val launcherIntent = runCatching { pm.getLaunchIntentForPackage(packageName) }.getOrNull()
+		val leanbackIntent = runCatching { pm.getLeanbackLaunchIntentForPackage(packageName) }.getOrNull()
 		val name = (leanbackIntent ?: launcherIntent)
 			?.let { pm.queryActivitiesCompat(it).firstOrNull()?.loadLabel(pm)?.cleanLabel() }
 			?: appInfo.loadLabel(pm).cleanLabel()
