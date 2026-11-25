@@ -97,7 +97,9 @@ class PackageManagerInstalledAppsRepository(
 		}
 		return AppEntry(
 			packageName = packageName,
-			name = (launcher?.loadLabel(pm) ?: appInfo?.loadLabel(pm))?.cleanLabel() ?: packageName,
+			// loadLabel can throw for broken resources; keep the app listed under its package name.
+			name = runCatching { (launcher?.loadLabel(pm) ?: appInfo?.loadLabel(pm))?.cleanLabel() }.getOrNull()
+				?: packageName,
 			lastUpdateTime = info.lastUpdateTime,
 			type = type,
 			installer = InstallerType.fromInstallerPackage(pm.installerPackageCompat(packageName)),

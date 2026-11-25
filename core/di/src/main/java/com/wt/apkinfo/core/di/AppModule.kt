@@ -111,6 +111,7 @@ internal object AppModule {
 		packageChanges = packageChanges,
 		componentsReader = PackageComponentsReader(context, crashReporter),
 		certificateReader = SigningCertificateReader(context),
+		crashReporter = crashReporter,
 	)
 
 	@Provides
